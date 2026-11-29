@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Maximize } from 'lucide-react';
 import { useSitzung, type Sitzung } from '../kern/sitzung';
 import { BuehnenInhalt } from './BuehnenInhalt';
+import { useGespraech } from '../dolmetscher/dolmetscher';
+import { BuehnenGespraech } from '../dolmetscher/Gespraech';
 
 /**
  * Der Patientenbildschirm: zeigt nur an. Einzige Eingabe sind die Pfeiltasten, die an die
@@ -9,6 +11,7 @@ import { BuehnenInhalt } from './BuehnenInhalt';
  */
 export function BuehnenAnsicht({ sitzung }: { sitzung: Sitzung }) {
   const { zustand } = useSitzung(sitzung);
+  const gespraech = useGespraech(sitzung);
   const [vollbild, setVollbild] = useState(Boolean(document.fullscreenElement));
   const [mausAktiv, setMausAktiv] = useState(true);
 
@@ -61,6 +64,7 @@ export function BuehnenAnsicht({ sitzung }: { sitzung: Sitzung }) {
       onClick={insVollbild}
     >
       <BuehnenInhalt zustand={zustand} vorschau={false} />
+      {zustand.dolmetscher && gespraech.verfuegbar && <BuehnenGespraech gespraech={gespraech} />}
       {!vollbild && (
         <button
           type="button"

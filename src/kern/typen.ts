@@ -25,6 +25,11 @@ export interface SitzungsZustand {
    * Ständen; dann gilt Deutsch. Die Steuerung bleibt immer deutsch.
    */
   sprache?: string;
+  /**
+   * true: Der Dolmetscher läuft (src/dolmetscher) – das Mikrofon hört mit, und beide
+   * Bildschirme blenden das übersetzte Gespräch über dem Bild ein.
+   */
+  dolmetscher?: boolean;
 }
 
 /** Was die Steuerung eines Moduls (Arztseite) bekommt. */

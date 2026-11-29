@@ -1,8 +1,10 @@
 import { copyFileSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Server as HttpServer } from 'node:http';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { haengeRelayAn } from './server/relay.mjs';
+import { liesEinstellungen } from './server/einstellungen.mjs';
 import { LIZENZ_ERLAUBT, WURZEL, bildErlaubt, liesGesperrt } from './werkzeuge/demo-regeln.mjs';
 
 // Zwei Fassungen aus einem Quelltext:
@@ -21,10 +23,11 @@ function syncRelay(): Plugin {
   return {
     name: 'aufklaerung-sync-relay',
     configureServer(server) {
-      if (server.httpServer) haengeRelayAn(server.httpServer);
+      if (server.httpServer)
+        haengeRelayAn(server.httpServer as HttpServer, { dolmetscher: liesEinstellungen().dolmetscher });
     },
     configurePreviewServer(server) {
-      haengeRelayAn(server.httpServer);
+      haengeRelayAn(server.httpServer as HttpServer, { dolmetscher: liesEinstellungen().dolmetscher });
     },
   };
 }

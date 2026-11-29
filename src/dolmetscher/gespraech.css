@@ -1,0 +1,360 @@
+/* Dolmetscher: das übersetzte Gespräch als Einblendung über dem laufenden Bild. */
+
+.gespraech ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aeusserung {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7em;
+  align-items: start;
+  animation: aeusserung-ein 320ms var(--raus) both;
+}
+
+@keyframes aeusserung-ein {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.aeusserung__wer {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+}
+
+.aeusserung__wer svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.aeusserung__text {
+  display: grid;
+  gap: 0.15em;
+  min-width: 0;
+}
+
+.aeusserung__gross,
+.aeusserung__klein {
+  overflow-wrap: anywhere;
+  /* Arabisch und Persisch laufen von rechts; dir="auto" richtet den Absatz danach aus. */
+  text-align: start;
+}
+
+.aeusserung__klein {
+  font-size: 0.72em;
+}
+
+.aeusserung__punkte {
+  display: inline-flex;
+  gap: 0.28em;
+  padding: 0.35em 0;
+}
+
+.aeusserung__punkte i {
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: punkt 1100ms ease-in-out infinite;
+}
+
+.aeusserung__punkte i:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.aeusserung__punkte i:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@keyframes punkt {
+  40% {
+    opacity: 1;
+    translate: 0 -0.15em;
+  }
+}
+
+/* ---------- Arztfenster ---------- */
+
+.gespraech--arzt {
+  position: fixed;
+  z-index: 20;
+  left: 248px;
+  right: 408px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: min(46vh, 460px);
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  background: var(--flaeche);
+  box-shadow: 0 18px 50px -14px rgb(1 44 55 / 0.45);
+  animation: leiste-ein 320ms var(--raus) both;
+}
+
+@keyframes leiste-ein {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/* Platz schaffen, damit das Ende der Steuerung nicht unter der Leiste verschwindet. */
+.arzt[data-dolmetscher='true'] .arbeit {
+  padding-bottom: min(52vh, 520px);
+}
+
+.gespraech__kopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--linie);
+}
+
+.gespraech__lage {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--text-hell);
+}
+
+.gespraech__lage[data-lage='hoert'] {
+  color: var(--petrol);
+}
+
+.gespraech__lage[data-lage='spricht'] {
+  color: var(--kupfer);
+}
+
+.gespraech__sprachen {
+  margin-right: auto;
+  padding-left: 10px;
+  border-left: 1px solid var(--linie);
+  font-size: 14px;
+  color: var(--text-hell);
+}
+
+.gespraech__knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--linie);
+  border-radius: 7px;
+  background: none;
+  font-size: 14px;
+  color: var(--petrol);
+}
+
+.gespraech__knopf:hover:not(:disabled) {
+  background: var(--petrol-hauch);
+}
+
+.gespraech__knopf:disabled {
+  color: #8a97a3;
+  cursor: default;
+}
+
+.gespraech__knopf kbd {
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.gespraech__stoerung {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 12px 16px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fbeee8;
+  color: var(--kupfer-dunkel);
+  font-size: 14px;
+}
+
+.gespraech__stoerung svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.gespraech__stoerung:last-child {
+  margin-bottom: 14px;
+}
+
+.gespraech__leer {
+  padding: 16px;
+  color: var(--text-hell);
+}
+
+.gespraech--arzt .gespraech__liste {
+  display: grid;
+  gap: 12px;
+  padding: 14px 12px 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gespraech__reihe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.gespraech--arzt .aeusserung__wer {
+  background: var(--petrol-hauch);
+  color: var(--petrol);
+}
+
+.gespraech--arzt .aeusserung[data-sprecher='patient'] .aeusserung__wer {
+  background: #fbeee8;
+  color: var(--kupfer-dunkel);
+}
+
+.gespraech--arzt .aeusserung__klein {
+  color: var(--text-hell);
+}
+
+.gespraech__tausch {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
+  color: var(--text-hell);
+  opacity: 0.55;
+}
+
+.gespraech__tausch:hover,
+.gespraech__tausch:focus-visible {
+  border-color: var(--linie);
+  color: var(--petrol);
+  opacity: 1;
+}
+
+/* Schmale Fenster: Die Vorschau rutscht unter die Steuerung (siehe arzt.css). */
+@media (max-width: 1100px) {
+  .gespraech--arzt {
+    left: 224px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .gespraech--arzt {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+/* ---------- Patientenbildschirm ---------- */
+
+.gespraech--buehne {
+  position: absolute;
+  z-index: 10;
+  inset: auto 0 0 0;
+  padding: 8vh 6vw 4vh;
+  /* Dunkler Verlauf, damit die Schrift auf jedem Bild lesbar bleibt. */
+  background: linear-gradient(
+    to top,
+    rgb(1 28 36 / 0.96) 0%,
+    rgb(1 28 36 / 0.9) 62%,
+    rgb(1 28 36 / 0) 100%
+  );
+  color: #fff;
+  font-family: var(--schrift-text);
+  font-size: clamp(22px, 4.3vh, 64px);
+  line-height: 1.3;
+  pointer-events: none;
+  animation: leiste-ein 420ms var(--raus) both;
+}
+
+.gespraech--buehne .gespraech__liste {
+  display: grid;
+  gap: 0.55em;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* Das Neueste groß, Älteres tritt zurück. */
+.gespraech--buehne .aeusserung:not(:last-child) {
+  font-size: 0.68em;
+  opacity: 0.65;
+}
+
+.gespraech--buehne .aeusserung__wer {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--auf-petrol);
+}
+
+.gespraech--buehne .aeusserung[data-sprecher='patient'] .aeusserung__wer {
+  background: var(--kupfer);
+  color: #fff;
+}
+
+.gespraech--buehne .aeusserung__klein {
+  font-size: 0.66em;
+  color: var(--auf-petrol-leise);
+}
+
+.gespraech__ohr {
+  position: absolute;
+  right: 2.2vw;
+  bottom: 3vh;
+  display: grid;
+  place-items: center;
+  width: 5vh;
+  height: 5vh;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--auf-petrol-leise);
+  transition:
+    background 200ms,
+    color 200ms;
+}
+
+.gespraech__ohr svg {
+  width: 2.6vh;
+  height: 2.6vh;
+}
+
+.gespraech__ohr[data-lage='spricht'] {
+  background: var(--kupfer);
+  color: #fff;
+  animation: ohr 1200ms ease-in-out infinite;
+}
+
+@keyframes ohr {
+  50% {
+    box-shadow: 0 0 0 1.2vh rgb(212 113 63 / 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aeusserung,
+  .gespraech--arzt,
+  .gespraech--buehne,
+  .gespraech__ohr,
+  .aeusserung__punkte i {
+    animation: none;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "https": {
+    "zertifikat": "",
+    "schluessel": ""
+  },
+  "dolmetscher": {
+    "an": true,
+    "erkennung": {
+      "url": "http://127.0.0.1:8178/v1/audio/transcriptions",
+      "modell": "whisper-large-v3-turbo",
+      "schluessel": ""
+    },
+    "uebersetzung": {
+      "url": "http://127.0.0.1:11434/v1/chat/completions",
+      "modell": "gemma4:12b",
+      "schluessel": "",
+      "zusatz": { "reasoning_effort": "none" }
+    },
+    "pauseMs": 700,
+    "hoechstdauerMs": 25000
+  }
+}

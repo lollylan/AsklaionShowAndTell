@@ -94,6 +94,36 @@ Der Server hat keine Anmeldung – er gehört in ein geschütztes Netz, nicht in
 Ohne Server: Die Demo erwartet den Unterpfad `/AsklaionShowAndTell/`. Für einen anderen Ort
 `VITE_BASE` setzen, z. B. `VITE_BASE=/ npm run build:demo`; ansehen mit `npm run preview:demo`.
 
+### Dolmetscher (Live-Übersetzung, nur mit Server)
+
+Für Patienten, die kein Deutsch sprechen: Das Mikrofon am Arztrechner hört mit, und beide
+Bildschirme blenden über dem laufenden Bild ein, was gesagt wurde – jeder in seiner Sprache,
+darunter klein die andere Fassung. Ein- und ausschalten mit dem Knopf **Dolmetscher** oder der
+Taste **D**. In der Online-Demo ist der Knopf ausgegraut: Der Dolmetscher läuft aus
+Datenschutzgründen nur in einer selbst betriebenen Fassung, in der Ton und Text das eigene Netz
+nicht verlassen.
+
+Dafür müssen auf dem Server zwei Dienste laufen; die Rechner in den Zimmern reichen nur den Ton
+weiter:
+
+1. Spracherkennung: `npm run erkennung`. Braucht nur [uv](https://docs.astral.sh/uv/); Python,
+   Pakete und das Whisper-Modell (large-v3-turbo, rund 1,6 GB) kommen beim ersten Start von
+   selbst. Mac mit Apple-Chip: MLX, sonst faster-whisper (NVIDIA-Karte, ersatzweise Prozessor).
+2. Übersetzung: [Ollama](https://ollama.com) mit einem Sprachmodell, Vorgabe `gemma4:12b`.
+
+Auf dem Mac startet ein Doppelklick auf `Aufklaerung starten.command` alles zusammen.
+
+Einstellungen: `einstellungen.beispiel.json` nach `einstellungen.json` kopieren und nur ändern,
+was abweicht (`server/einstellungen.mjs` erklärt jedes Feld) – Adressen und Modelle von
+Erkennung und Übersetzung (beide sprechen die übliche OpenAI-Schnittstelle) und das Zertifikat
+für https. **Im eigenen Netz ist https nötig**, weil Browser das Mikrofon sonst nur auf
+`localhost` freigeben.
+
+Ton und Text liegen nur im Arbeitsspeicher des Servers; gespeichert oder protokolliert wird
+nichts. Die Übersetzung ist maschinell und kann falsch sein – für Aufklärungen, die eine wirksame
+Einwilligung tragen sollen, ersetzt sie keinen Dolmetscher. Code: `server/sprache.mjs`,
+`sprachdienst/erkennung.py`, `src/dolmetscher/`.
+
 ## Anpassen
 
 - **Name, Logo, Begrüßung:** `src/kern/marke.ts`, das Bild dazu unter `public/`; Fenstertitel

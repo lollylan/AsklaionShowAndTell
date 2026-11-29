@@ -31,7 +31,16 @@ export interface Sitzung {
    * auch blättern kann, während das Patientenfenster den Tastaturfokus hat.
    */
   meldeTaste: (taste: Blaettertaste) => void;
+  /**
+   * Nebenkanal für den Dolmetscher (src/dolmetscher): Nachrichten außerhalb des
+   * Sitzungszustands, als JSON-Objekt oder als Ton (binär). Ohne Server wirkungslos.
+   */
+  sende: (daten: object | ArrayBuffer) => void;
+  /** Hört auf Nachrichten des Nebenkanals (alle, deren Art mit „sprache-“ beginnt). */
+  beiNachricht: (hoerer: (nachricht: Nebennachricht) => void) => () => void;
 }
+
+export type Nebennachricht = { t: string } & Record<string, unknown>;
 
 export type Blaettertaste = 'ArrowLeft' | 'ArrowRight';
 
@@ -75,6 +84,10 @@ function starteMitRelay(rolle: Rolle, raum: string): Sitzung {
     verbindung: 'verbindet',
   };
   const hoerer = new Set<() => void>();
+  const nebenhoerer = new Set<(nachricht: Nebennachricht) => void>();
+  // Der Server meldet den Stand des Dolmetschers sofort nach der Anmeldung – oft bevor die
+  // Oberfläche zuhört. Was bis dahin ankommt, wird aufgehoben und dann nachgereicht.
+  let verpasst: Nebennachricht[] = [];
   let socket: WebSocket | null = null;
   let versuch = 0;
 
@@ -112,7 +125,10 @@ function starteMitRelay(rolle: Rolle, raum: string): Sitzung {
       } catch {
         return;
       }
-      if (nachricht.t === 'taste') {
+      if (nachricht.t?.startsWith('sprache-')) {
+        if (nebenhoerer.size === 0) verpasst.push(nachricht as Nebennachricht);
+        else nebenhoerer.forEach((h) => h(nachricht as Nebennachricht));
+      } else if (nachricht.t === 'taste') {
         if (rolle === 'arzt') loeseTasteAus(nachricht.taste);
       } else if (nachricht.t === 'praesenz') {
         setze({ praesenz: { arzt: nachricht.arzt ?? 0, buehne: nachricht.buehne ?? 0 } });
@@ -157,6 +173,21 @@ function starteMitRelay(rolle: Rolle, raum: string): Sitzung {
     meldeTaste: (taste) => {
       if (rolle !== 'buehne' || socket?.readyState !== WebSocket.OPEN) return;
       socket.send(JSON.stringify({ t: 'taste', taste }));
+    },
+    sende: (daten) => {
+      if (socket?.readyState !== WebSocket.OPEN) return;
+      socket.send(daten instanceof ArrayBuffer ? daten : JSON.stringify(daten));
+    },
+    beiNachricht: (h) => {
+      nebenhoerer.add(h);
+      if (verpasst.length > 0) {
+        queueMicrotask(() => {
+          const nachzureichen = verpasst;
+          verpasst = [];
+          nachzureichen.forEach((n) => nebenhoerer.forEach((hoerer) => hoerer(n)));
+        });
+      }
+      return () => nebenhoerer.delete(h);
     },
   };
 }
@@ -265,6 +296,9 @@ function starteOhneServer(rolle: Rolle, raum: string): Sitzung {
       const spruch: Funkspruch = { t: 'taste', von: ich, rolle, taste };
       kanal.postMessage(spruch);
     },
+    // Der Dolmetscher braucht den Server; in der Demo gibt es ihn nicht.
+    sende: () => {},
+    beiNachricht: () => () => {},
   };
 }
 

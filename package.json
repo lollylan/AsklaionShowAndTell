@@ -10,6 +10,7 @@
     "build:demo": "tsc --noEmit && node werkzeuge/baue_demo.mjs",
     "preview:demo": "vite preview --outDir dist-demo --base /AsklaionShowAndTell/ --port 4180 --strictPort",
     "start": "npm run build && node server/start.mjs",
+    "erkennung": "uv run sprachdienst/erkennung.py",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -9,10 +9,12 @@
 // Stand des Raums und reicht ihn an alle anderen Fenster im Raum weiter. Ein
 // Fenster, das neu dazukommt oder neu lädt, bekommt sofort den aktuellen Stand.
 //
-// Es fließen nur Anzeigebefehle (welches Modul, welche Auswahl), keine
-// Patientendaten.
+// Über den Sitzungszustand fließen nur Anzeigebefehle (welches Modul, welche Auswahl).
+// Ist der Dolmetscher eingeschaltet, kommen Ton und Text des Gesprächs dazu – nur im
+// Arbeitsspeicher und nur innerhalb des Raums (server/sprache.mjs).
 
 import { WebSocketServer } from 'ws';
+import { erzeugeDolmetscher } from './sprache.mjs';
 
 export const SYNC_PFAD = '/sync';
 export const STANDARD_RAUM = 'standard';
@@ -44,11 +46,27 @@ export function normalisiereRaum(roh) {
  * @property {ReturnType<typeof setTimeout> | null} aufraeumen
  */
 
-/** @param {import('node:http').Server} httpServer */
-export function haengeRelayAn(httpServer) {
+/**
+ * @param {import('node:http').Server | import('node:https').Server} httpServer
+ * @param {{ dolmetscher?: typeof import('./einstellungen.mjs').VORGABEN.dolmetscher }} [optionen]
+ */
+export function haengeRelayAn(httpServer, optionen = {}) {
   const wss = new WebSocketServer({ noServer: true });
   /** @type {Map<string, Raum>} */
   const raeume = new Map();
+
+  /** An alle Fenster eines Raums. */
+  const sendeAnRaum = (name, nachricht) => {
+    const raum = raeume.get(name);
+    if (!raum) return;
+    const text = JSON.stringify(nachricht);
+    for (const socket of raum.rollen.keys()) {
+      if (socket.readyState === socket.OPEN) socket.send(text);
+    }
+  };
+  const dolmetscher = optionen.dolmetscher?.an
+    ? erzeugeDolmetscher(optionen.dolmetscher, sendeAnRaum)
+    : null;
 
   /** @param {string} name */
   const holeRaum = (name) => {
@@ -90,7 +108,12 @@ export function haengeRelayAn(httpServer) {
     const raum = holeRaum(raumName);
     raum.rollen.set(ws, null);
 
-    ws.on('message', (roh) => {
+    ws.on('message', (roh, binaer) => {
+      // Binär kommt nur der Ton des Mikrofons.
+      if (binaer) {
+        if (raum.rollen.get(ws) === 'arzt') dolmetscher?.beiTon(raumName, ws, roh);
+        return;
+      }
       let nachricht;
       try {
         nachricht = JSON.parse(roh.toString());
@@ -102,8 +125,11 @@ export function haengeRelayAn(httpServer) {
         raum.rollen.set(ws, nachricht.rolle === 'arzt' ? 'arzt' : 'buehne');
         if (raum.letzterZustand) ws.send(raum.letzterZustand);
         sendePraesenz(raum);
+        dolmetscher?.beiHallo(raumName, ws);
         return;
       }
+
+      if (dolmetscher?.beiNachricht(raumName, ws, raum.rollen.get(ws), nachricht)) return;
 
       // Pfeiltaste aus dem Patientenfenster: nur an die Steuerung weiterreichen. Ob und wie
       // geblättert wird, entscheidet weiterhin das Arztfenster.
@@ -132,10 +158,14 @@ export function haengeRelayAn(httpServer) {
 
     const abmelden = () => {
       if (!raum.rollen.delete(ws)) return;
+      dolmetscher?.beiAbmeldung(raumName, ws);
       sendePraesenz(raum);
       if (raum.rollen.size === 0 && !raum.aufraeumen) {
         raum.aufraeumen = setTimeout(() => {
-          if (raum.rollen.size === 0 && raeume.get(raumName) === raum) raeume.delete(raumName);
+          if (raum.rollen.size === 0 && raeume.get(raumName) === raum) {
+            raeume.delete(raumName);
+            dolmetscher?.vergiss(raumName);
+          }
         }, RAUM_HALTEZEIT_MS);
         raum.aufraeumen.unref?.();
       }

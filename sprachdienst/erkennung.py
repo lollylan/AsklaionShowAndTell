@@ -1,0 +1,195 @@
+# /// script
+# requires-python = ">=3.10,<3.13"
+# dependencies = [
+#   "fastapi>=0.110",
+#   "uvicorn>=0.29",
+#   "python-multipart>=0.0.9",
+#   "numpy>=1.26",
+#   "mlx-whisper>=0.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
+#   "faster-whisper>=1.1; sys_platform != 'darwin' or platform_machine != 'arm64'",
+# ]
+# ///
+"""Spracherkennung für den Dolmetscher (server/sprache.mjs).
+
+Ein kleiner Dienst, der Whisper lädt und Sprachschnipsel in Text verwandelt. Start:
+
+    uv run sprachdienst/erkennung.py
+
+uv besorgt Python und alle Pakete selbst. Beim ersten Start wird das Modell geladen
+(large-v3-turbo, rund 1,6 GB). Auf einem Mac mit Apple-Chip rechnet MLX auf dem Grafikchip,
+auf allen anderen Rechnern faster-whisper (mit NVIDIA-Karte auf der Karte, sonst im Prozessor).
+
+Die Schnittstelle ist die übliche von OpenAI (POST /v1/audio/transcriptions), damit sich
+stattdessen jeder andere Whisper-Server eintragen lässt. Eine Erweiterung gibt es: das Feld
+`languages` (z. B. "de,fr") beschränkt die Spracherkennung auf diese Sprachen. Daran erkennt
+der Dolmetscher, ob Arzt oder Patient gesprochen hat.
+
+Es wird nichts gespeichert und nichts protokolliert: Ton rein, Text raus.
+
+Einstellungen über Umgebungsvariablen:
+    ERKENNUNG_PORT     Port (Standard 8178)
+    ERKENNUNG_HOST     127.0.0.1 (Standard) oder 0.0.0.0, wenn der Aufklärungsserver
+                       auf einem anderen Rechner läuft
+    ERKENNUNG_MODELL   Modellname; Standard je nach Rechner (siehe unten)
+"""
+
+from __future__ import annotations
+
+import io
+import os
+import platform
+import sys
+import threading
+import wave
+
+import numpy as np
+import uvicorn
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+
+ABTASTRATE = 16000
+AUF_MAC = sys.platform == "darwin" and platform.machine() == "arm64"
+MODELL = os.environ.get("ERKENNUNG_MODELL") or (
+    "mlx-community/whisper-large-v3-turbo" if AUF_MAC else "large-v3-turbo"
+)
+
+# Ein Gespräch nach dem anderen: Das Modell rechnet nicht parallel.
+sperre = threading.Lock()
+
+
+def lies_wav(daten: bytes) -> np.ndarray:
+    """WAV (PCM 16 Bit) → Mono, 16 kHz, Werte zwischen -1 und 1."""
+    try:
+        with wave.open(io.BytesIO(daten)) as w:
+            if w.getsampwidth() != 2:
+                raise ValueError("nur 16-Bit-PCM")
+            rate, kanaele = w.getframerate(), w.getnchannels()
+            roh = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+    except (wave.Error, EOFError, ValueError) as fehler:
+        raise HTTPException(400, f"Bitte WAV mit 16-Bit-PCM schicken ({fehler}).") from fehler
+    ton = roh.astype(np.float32) / 32768.0
+    if kanaele > 1:
+        ton = ton.reshape(-1, kanaele).mean(axis=1)
+    if rate != ABTASTRATE and len(ton):
+        ziel = np.linspace(0, len(ton) - 1, int(len(ton) * ABTASTRATE / rate))
+        ton = np.interp(ziel, np.arange(len(ton)), ton).astype(np.float32)
+    return ton
+
+
+class MlxWhisper:
+    """Apple-Chip: mlx-whisper."""
+
+    def __init__(self) -> None:
+        import importlib
+
+        import mlx.core as mx
+        import mlx_whisper
+        from mlx_whisper import audio
+
+        self._mlx_whisper = mlx_whisper
+        self._audio = audio
+        self._dtype = mx.float16
+        halter = importlib.import_module("mlx_whisper.transcribe").ModelHolder
+        self._modell = halter.get_model(MODELL, self._dtype)
+
+    def waehle_sprache(self, ton: np.ndarray, erlaubt: list[str]) -> str:
+        mel = self._audio.log_mel_spectrogram(ton, n_mels=self._modell.dims.n_mels)
+        mel = self._audio.pad_or_trim(mel, self._audio.N_FRAMES, axis=-2).astype(self._dtype)
+        _, wahrscheinlich = self._modell.detect_language(mel)
+        return max(erlaubt, key=lambda code: wahrscheinlich.get(code, 0.0))
+
+    def erkenne(self, ton: np.ndarray, sprache: str | None, hinweis: str | None):
+        ergebnis = self._mlx_whisper.transcribe(
+            ton,
+            path_or_hf_repo=MODELL,
+            language=sprache,
+            initial_prompt=hinweis,
+            condition_on_previous_text=False,
+            temperature=0.0,
+            verbose=None,
+        )
+        teile = [
+            s["text"]
+            for s in ergebnis.get("segments", [])
+            if not (s.get("no_speech_prob", 0) > 0.6 and s.get("avg_logprob", 0) < -1.0)
+        ]
+        return "".join(teile).strip(), ergebnis.get("language") or sprache or ""
+
+
+class FasterWhisper:
+    """Alle anderen Rechner: faster-whisper (CTranslate2)."""
+
+    def __init__(self) -> None:
+        from faster_whisper import WhisperModel
+
+        try:
+            self._modell = WhisperModel(MODELL, device="cuda", compute_type="float16")
+        except Exception:  # keine NVIDIA-Karte oder kein CUDA eingerichtet
+            self._modell = WhisperModel(MODELL, device="cpu", compute_type="int8")
+
+    def waehle_sprache(self, ton: np.ndarray, erlaubt: list[str]) -> str:
+        _, _, alle = self._modell.detect_language(ton)
+        wahrscheinlich = dict(alle)
+        return max(erlaubt, key=lambda code: wahrscheinlich.get(code, 0.0))
+
+    def erkenne(self, ton: np.ndarray, sprache: str | None, hinweis: str | None):
+        segmente, info = self._modell.transcribe(
+            ton,
+            language=sprache,
+            initial_prompt=hinweis,
+            condition_on_previous_text=False,
+            temperature=0.0,
+            beam_size=5,
+        )
+        text = "".join(s.text for s in segmente if s.no_speech_prob <= 0.6 or s.avg_logprob >= -1.0)
+        return text.strip(), info.language
+
+
+print(f"Lade Whisper-Modell {MODELL} … (beim ersten Mal dauert das einige Minuten)", flush=True)
+whisper = MlxWhisper() if AUF_MAC else FasterWhisper()
+# Einmal warmlaufen, damit die erste echte Äußerung nicht warten muss.
+whisper.erkenne(np.zeros(ABTASTRATE, dtype=np.float32), "de", None)
+print("Spracherkennung bereit.", flush=True)
+
+app = FastAPI(title="Aufklärung – Spracherkennung", docs_url=None, redoc_url=None)
+
+
+@app.get("/")
+def bereit():
+    return {"bereit": True, "modell": MODELL}
+
+
+@app.post("/v1/audio/transcriptions")
+def transkribiere(
+    file: UploadFile = File(...),
+    language: str | None = Form(None),
+    languages: str | None = Form(None),
+    prompt: str | None = Form(None),
+    # Von OpenAI-Clients mitgeschickt, hier ohne Bedeutung:
+    model: str | None = Form(None),
+    response_format: str | None = Form(None),
+):
+    ton = lies_wav(file.file.read())
+    dauer = len(ton) / ABTASTRATE
+    if dauer < 0.2:
+        return {"text": "", "language": language or "", "duration": dauer}
+
+    with sperre:
+        sprache = language or None
+        erlaubt = [c.strip().lower() for c in (languages or "").split(",") if c.strip()]
+        if not sprache and len(erlaubt) == 1:
+            sprache = erlaubt[0]
+        elif not sprache and erlaubt:
+            sprache = whisper.waehle_sprache(ton, erlaubt)
+        text, erkannt = whisper.erkenne(ton, sprache, prompt or None)
+
+    return {"text": text, "language": erkannt, "duration": dauer}
+
+
+if __name__ == "__main__":
+    uvicorn.run(
+        app,
+        host=os.environ.get("ERKENNUNG_HOST", "127.0.0.1"),
+        port=int(os.environ.get("ERKENNUNG_PORT", "8178")),
+        log_level="warning",
+        access_log=False,
+    )

@@ -1,6 +1,6 @@
 import './arzt.css';
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
-import { Eye, EyeOff, Home, Info, Languages, MonitorUp, MousePointerClick, RotateCcw, Tablet, TriangleAlert } from 'lucide-react';
+import { Eye, EyeOff, Home, Info, Languages, Mic, MonitorUp, MousePointerClick, RotateCcw, Tablet, TriangleAlert } from 'lucide-react';
 import { LEERE_SITZUNG, useSitzung, type Schnappschuss, type Sitzung } from '../kern/sitzung';
 import { alleModule, findeModul, modulZustand } from '../kern/register';
 import { Fehlergrenze } from '../kern/Fehlergrenze';
@@ -17,6 +17,8 @@ import { IST_DEMO, seite } from '../kern/pfad';
 import { wechsleModus } from '../kern/modus';
 import { Sprachwahl } from '../sprachen/Sprachwahl';
 import { findeSprache, sprachSpeicher } from '../sprachen/sprachen';
+import { useGespraech, useMikrofon } from '../dolmetscher/dolmetscher';
+import { GespraechsLeiste } from '../dolmetscher/Gespraech';
 
 /** Das Arztfenster: Module wählen, steuern, sehen was der Patient sieht. */
 export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
@@ -94,8 +96,31 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
     return () => window.removeEventListener('keydown', beiTaste);
   }, [schalteVerdeckt]);
 
+  // Dolmetscher: Mikrofon hört mit, beide Bildschirme blenden das übersetzte Gespräch ein.
+  const gespraech = useGespraech(sitzung);
+  const dolmetscherAn = gespraech.verfuegbar && zustand.dolmetscher === true;
+  const mikrofon = useMikrofon(sitzung, dolmetscherAn, sprache, stand.verbindung === 'verbunden');
+  const schalteDolmetscher = useCallback(
+    () => sitzung.aendere((alt) => ({ ...alt, dolmetscher: !alt.dolmetscher })),
+    [sitzung],
+  );
+  const { verfuegbar } = gespraech;
+
+  // Taste D: Dolmetscher ein- und ausschalten.
+  useEffect(() => {
+    if (!verfuegbar) return;
+    const beiTaste = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== 'd' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const ziel = e.target as HTMLElement | null;
+      if (ziel?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      schalteDolmetscher();
+    };
+    window.addEventListener('keydown', beiTaste);
+    return () => window.removeEventListener('keydown', beiTaste);
+  }, [verfuegbar, schalteDolmetscher]);
+
   return (
-    <div className="arzt">
+    <div className="arzt" data-dolmetscher={dolmetscherAn}>
       <nav className="leiste" aria-label="Module">
         <div className="leiste__kopf">
           <img src={LOGO} alt="" className="leiste__logo" />
@@ -130,7 +155,13 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
         </ul>
 
         <div className="leiste__fuss">
-          <NeueSitzung beiBestaetigung={() => sitzung.aendere(() => ({ ...LEERE_SITZUNG }))} />
+          <NeueSitzung
+            beiBestaetigung={() => {
+              // Auch das mitgeschriebene Gespräch gehört zum alten Patienten.
+              sitzung.sende({ t: 'sprache-leeren' });
+              sitzung.aendere(() => ({ ...LEERE_SITZUNG }));
+            }}
+          />
           <button
             type="button"
             className="leiste__info leiste__modus"
@@ -166,6 +197,8 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
       <Monitor
         stand={stand}
         raum={sitzung.raum}
+        dolmetscher={verfuegbar ? dolmetscherAn : null}
+        beiDolmetscher={schalteDolmetscher}
         beiVerdecken={schalteVerdeckt}
         beiSprache={(code) =>
           sitzung.aendere((alt) => ((alt.sprache ?? 'de') === code ? alt : { ...alt, sprache: code }))
@@ -180,6 +213,17 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
           sitzung.aendere((alt) => ({ ...alt, gezeigt: alt.gezeigt.filter((g) => g !== weg) }))
         }
       />
+
+      {dolmetscherAn && (
+        <GespraechsLeiste
+          gespraech={gespraech}
+          mikrofon={mikrofon}
+          patient={sprache}
+          beiTausch={(id) => sitzung.sende({ t: 'sprache-tausch', id })}
+          beiLeeren={() => sitzung.sende({ t: 'sprache-leeren' })}
+          beiAus={schalteDolmetscher}
+        />
+      )}
     </div>
   );
 }
@@ -286,6 +330,8 @@ function Uebersicht({ beiWahl }: { beiWahl: (id: string) => void }) {
 function Monitor({
   stand,
   raum,
+  dolmetscher,
+  beiDolmetscher,
   beiVerdecken,
   beiSprache,
   beiZeiger,
@@ -294,6 +340,9 @@ function Monitor({
 }: {
   stand: Schnappschuss;
   raum: string;
+  /** null: Der Server bietet keinen Dolmetscher an. */
+  dolmetscher: boolean | null;
+  beiDolmetscher: () => void;
   beiVerdecken: () => void;
   beiSprache: (code: string) => void;
   beiZeiger: (zeiger: { x: number; y: number } | null) => void;
@@ -446,7 +495,34 @@ function Monitor({
           {zustand.verdeckt ? 'Bühne wieder zeigen' : 'Bühne verdecken'}
           <kbd>B</kbd>
         </button>
+        {dolmetscher !== null && (
+          <button
+            type="button"
+            className="knopf"
+            aria-pressed={dolmetscher}
+            title="Hört mit und übersetzt das Gespräch auf beiden Bildschirmen"
+            onClick={beiDolmetscher}
+          >
+            <Mic size={18} strokeWidth={1.75} aria-hidden="true" />
+            {dolmetscher ? 'Dolmetscher ausschalten' : 'Dolmetscher einschalten'}
+            <kbd>D</kbd>
+          </button>
+        )}
+        {dolmetscher === null && IST_DEMO && (
+          <button type="button" className="knopf" disabled aria-describedby="dolmetscher-hinweis">
+            <Mic size={18} strokeWidth={1.75} aria-hidden="true" />
+            Dolmetscher einschalten
+          </button>
+        )}
       </div>
+      {dolmetscher === null && IST_DEMO && (
+        <p className="monitor__tipp" id="dolmetscher-hinweis">
+          Der Dolmetscher hört über das Mikrofon mit und übersetzt das Gespräch live auf beiden
+          Bildschirmen. Aus Datenschutzgründen gibt es ihn nicht in dieser Online-Demo, sondern nur
+          in der Fassung, die lokal in der Praxis betrieben wird: Dort bleiben Ton und Text im
+          eigenen Netz.
+        </p>
+      )}
 
       {blockiert && (
         <p className="meldung" role="alert">

@@ -11,14 +11,21 @@
 // sehen nur einander.
 //
 // Port über die Umgebungsvariable PORT (Standard 4173).
+//
+// Dolmetscher (Live-Übersetzung) und https: siehe server/einstellungen.mjs. Mit Zertifikat in
+// den Einstellungen läuft der Server über https – nötig, damit Browser im Praxisnetz das
+// Mikrofon freigeben (auf localhost geht es auch ohne).
 
 import { exec } from 'node:child_process';
 import { createServer } from 'node:http';
+import { createServer as createHttpsServer } from 'node:https';
+import { readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { networkInterfaces } from 'node:os';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { haengeRelayAn } from './relay.mjs';
+import { liesEinstellungen } from './einstellungen.mjs';
 
 const wurzel = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
 const imNetz = process.argv.includes('--netz');
@@ -56,7 +63,21 @@ async function findeDatei(urlPfad) {
   return null;
 }
 
-const server = createServer(async (anfrage, antwort) => {
+const einstellungen = liesEinstellungen();
+let tls = null;
+if (einstellungen.https.zertifikat && einstellungen.https.schluessel) {
+  try {
+    tls = {
+      cert: readFileSync(einstellungen.https.zertifikat),
+      key: readFileSync(einstellungen.https.schluessel),
+    };
+  } catch (fehler) {
+    console.error(`Zertifikat nicht lesbar, der Server läuft ohne https: ${fehler.message}`);
+  }
+}
+const schema = tls ? 'https' : 'http';
+
+const bediene = async (anfrage, antwort) => {
   try {
     const pfad = new URL(anfrage.url ?? '/', 'http://localhost').pathname;
     // Unbekannte Pfade ohne Dateiendung (z. B. /buehne) bekommen die App selbst.
@@ -79,9 +100,11 @@ const server = createServer(async (anfrage, antwort) => {
     antwort.end('Serverfehler');
     console.error(fehler);
   }
-});
+};
 
-haengeRelayAn(server);
+const server = tls ? createHttpsServer(tls, bediene) : createServer(bediene);
+
+haengeRelayAn(server, { dolmetscher: einstellungen.dolmetscher });
 
 server.on('error', (fehler) => {
   if (fehler.code === 'EADDRINUSE') {
@@ -99,22 +122,26 @@ server.on('error', (fehler) => {
 
 server.listen(port, host, () => {
   console.log('\n  Aufklärung läuft.\n');
-  console.log(`  Arzt (Steuerung):   http://localhost:${port}/`);
-  console.log(`  Patient (Bühne):    http://localhost:${port}/buehne`);
+  console.log(`  Arzt (Steuerung):   ${schema}://localhost:${port}/`);
+  console.log(`  Patient (Bühne):    ${schema}://localhost:${port}/buehne`);
   if (imNetz) {
     const adressen = Object.values(networkInterfaces())
       .flat()
       .filter((a) => a && a.family === 'IPv4' && !a.internal)
       .map((a) => a.address);
     for (const adresse of adressen) {
-      console.log(`  Im Praxisnetz:      http://${adresse}:${port}/?raum=zimmer-1`);
+      console.log(`  Im Praxisnetz:      ${schema}://${adresse}:${port}/?raum=zimmer-1`);
     }
     console.log('                      (je Zimmer einen eigenen Raumnamen, einmal pro Rechner)');
+    if (einstellungen.dolmetscher.an && !tls) {
+      console.log('\n  Hinweis: Ohne https gibt der Browser das Mikrofon nur auf diesem Rechner frei.');
+      console.log('  Für den Dolmetscher im Praxisnetz ein Zertifikat eintragen (siehe README).');
+    }
   }
   console.log('\n  Beenden mit Strg+C oder dieses Fenster schließen.\n');
 
   if (process.argv.includes('--oeffnen')) {
-    const adresse = `http://localhost:${port}/`;
+    const adresse = `${schema}://localhost:${port}/`;
     const befehl =
       process.platform === 'win32'
         ? `start "" "${adresse}"`
