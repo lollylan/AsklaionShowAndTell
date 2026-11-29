@@ -41,6 +41,23 @@ const SPRACHNAMEN = {
   zh: 'Chinese (Simplified)',
   ja: 'Japanese',
   ko: 'Korean',
+  // Nur im Dolmetscher (DOLMETSCHER_SPRACHEN in src/sprachen/sprachen.ts).
+  es: 'Spanish',
+  it: 'Italian',
+  pt: 'Portuguese',
+  el: 'Greek',
+  bg: 'Bulgarian',
+  hr: 'Croatian',
+  sr: 'Serbian',
+  hu: 'Hungarian',
+  cs: 'Czech',
+  vi: 'Vietnamese',
+  hi: 'Hindi',
+  sq: 'Albanian',
+  ur: 'Urdu',
+  ta: 'Tamil',
+  so: 'Somali',
+  ps: 'Pashto',
 };
 
 // Fremde Whisper-Server nennen die Sprache teils beim Namen statt beim Kürzel.

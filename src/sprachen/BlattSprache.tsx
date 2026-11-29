@@ -1,12 +1,12 @@
 import './sprachwahl.css';
 import { useEffect, useState, type RefObject } from 'react';
 import { Sprachwahl } from './Sprachwahl';
-import { findeSprache, sprachSpeicher } from './sprachen';
+import { bildschirmSprache, findeSprache, sprachSpeicher } from './sprachen';
 import { useUebersetzung } from './uebersetzer';
 
 function liesSprache(raum: string): string {
   try {
-    return findeSprache(localStorage.getItem(sprachSpeicher(raum))).code;
+    return bildschirmSprache(localStorage.getItem(sprachSpeicher(raum))).code;
   } catch {
     return 'de';
   }

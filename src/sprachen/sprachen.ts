@@ -3,6 +3,7 @@
 // Übersetzt wird über Wörterbücher (src/sprachen/texte/<code>/*.json): deutscher Text →
 // Übersetzung. Was im Wörterbuch fehlt, erscheint auf Deutsch. Eine neue Sprache braucht nur
 // einen Eintrag hier, eine Flagge in Flagge.tsx und einen Ordner unter texte/.
+// Dazu kommen Sprachen, die nur der Dolmetscher kann (DOLMETSCHER_SPRACHEN, weiter unten).
 // Texte sammeln und Lücken finden: node werkzeuge/sammle_texte.mjs (siehe README).
 
 export type FlaggenId =
@@ -28,7 +29,12 @@ export interface Sprache {
   /** Name in der Sprache selbst, damit Patienten ihre Sprache wiedererkennen. */
   eigen: string;
   richtung: 'ltr' | 'rtl';
-  flagge: FlaggenId;
+  /** Fehlt bei den Sprachen, die es nur im Dolmetscher gibt: Dort steht das Kürzel. */
+  flagge?: FlaggenId;
+  /** Nur im Dolmetscher: Bildschirm und Handzettel bleiben deutsch. */
+  nurDolmetscher?: true;
+  /** Spracherkennung und Übersetzung sind hier deutlich unsicherer. */
+  eingeschraenkt?: true;
 }
 
 export const SPRACHEN: Sprache[] = [
@@ -47,10 +53,46 @@ export const SPRACHEN: Sprache[] = [
   { code: 'ko', name: 'Koreanisch', eigen: '한국어', richtung: 'ltr', flagge: 'kr' },
 ];
 
+/**
+ * Sprachen, die nur der Dolmetscher kann: Für sie gibt es keine Wörterbücher, also bleiben
+ * Bildschirm und Handzettel deutsch. Jeder Code muss auch in SPRACHNAMEN (server/sprache.mjs)
+ * stehen und von Whisper erkannt werden. `eingeschraenkt`: Whisper und das Übersetzungsmodell
+ * haben von dieser Sprache wenig gelernt – das Ergebnis ist nur ein Anhalt.
+ */
+export const DOLMETSCHER_SPRACHEN: Sprache[] = (
+  [
+    { code: 'es', name: 'Spanisch', eigen: 'Español' },
+    { code: 'it', name: 'Italienisch', eigen: 'Italiano' },
+    { code: 'pt', name: 'Portugiesisch', eigen: 'Português' },
+    { code: 'el', name: 'Griechisch', eigen: 'Ελληνικά' },
+    { code: 'bg', name: 'Bulgarisch', eigen: 'Български' },
+    { code: 'hr', name: 'Kroatisch', eigen: 'Hrvatski' },
+    { code: 'sr', name: 'Serbisch', eigen: 'Srpski' },
+    { code: 'hu', name: 'Ungarisch', eigen: 'Magyar' },
+    { code: 'cs', name: 'Tschechisch', eigen: 'Čeština' },
+    { code: 'vi', name: 'Vietnamesisch', eigen: 'Tiếng Việt' },
+    { code: 'hi', name: 'Hindi', eigen: 'हिन्दी' },
+    { code: 'sq', name: 'Albanisch', eigen: 'Shqip', eingeschraenkt: true },
+    { code: 'ur', name: 'Urdu', eigen: 'اردو', richtung: 'rtl', eingeschraenkt: true },
+    { code: 'ta', name: 'Tamil', eigen: 'தமிழ்', eingeschraenkt: true },
+    { code: 'so', name: 'Somali', eigen: 'Soomaali', eingeschraenkt: true },
+    { code: 'ps', name: 'Paschtu', eigen: 'پښتو', richtung: 'rtl', eingeschraenkt: true },
+  ] satisfies (Omit<Sprache, 'richtung' | 'nurDolmetscher'> & { richtung?: 'rtl' })[]
+).map((s) => ({ richtung: 'ltr', ...s, nurDolmetscher: true }));
+
 export const DEUTSCH = SPRACHEN[0];
 
+/** Findet auch die Sprachen, die es nur im Dolmetscher gibt. */
 export function findeSprache(code: string | null | undefined): Sprache {
-  return SPRACHEN.find((s) => s.code === code) ?? DEUTSCH;
+  return (
+    SPRACHEN.find((s) => s.code === code) ?? DOLMETSCHER_SPRACHEN.find((s) => s.code === code) ?? DEUTSCH
+  );
+}
+
+/** Die Sprache, in der Bildschirm und Handzettel erscheinen: Ohne Wörterbuch bleibt es Deutsch. */
+export function bildschirmSprache(code: string | null | undefined): Sprache {
+  const sprache = findeSprache(code);
+  return sprache.nurDolmetscher ? DEUTSCH : sprache;
 }
 
 /** Schlüssel, unter dem das Arztfenster die Sprache für die Handzettel-Seite ablegt. */

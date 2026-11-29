@@ -406,6 +406,7 @@ function Monitor({
         code={sprache.code}
         beiWahl={beiSprache}
         beschriftung="Sprache für Bildschirm und Handzettel"
+        mitDolmetscher={dolmetscher !== null}
       />
 
       <div
@@ -437,7 +438,17 @@ function Monitor({
             ? 'So sieht es der Patient gerade. Ins Bild klicken oder ziehen, um auf etwas zu zeigen.'
             : 'So sieht es der Patient gerade.'}
       </p>
-      {sprache.code !== 'de' && !zustand.verdeckt && fehlend.length > 0 && (
+      {sprache.nurDolmetscher && (
+        <p className="monitor__sprachluecke" role="status">
+          <Languages size={16} strokeWidth={1.75} aria-hidden="true" />
+          <span>
+            {sprache.name} gibt es nur im Dolmetscher. Bildschirm und Handzettel bleiben deutsch.
+            {sprache.eingeschraenkt &&
+              ' Erkennung und Übersetzung sind bei dieser Sprache unsicher – Wichtiges bitte rückfragen.'}
+          </span>
+        </p>
+      )}
+      {!sprache.nurDolmetscher && sprache.code !== 'de' && !zustand.verdeckt && fehlend.length > 0 && (
         <p className="monitor__sprachluecke" role="status">
           <Languages size={16} strokeWidth={1.75} aria-hidden="true" />
           <span>
@@ -447,7 +458,7 @@ function Monitor({
           </span>
         </p>
       )}
-      {IST_DEMO && sprache.code !== 'de' && (
+      {IST_DEMO && !sprache.nurDolmetscher && sprache.code !== 'de' && (
         <p className="monitor__sprachluecke">
           <Languages size={16} strokeWidth={1.75} aria-hidden="true" />
           <span>

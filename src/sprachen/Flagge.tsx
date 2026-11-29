@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { FlaggenId } from './sprachen';
+import type { FlaggenId, Sprache } from './sprachen';
 
 // Kleine, vereinfachte Flaggen als SVG (Seitenverhältnis 3 : 2). Emoji-Flaggen zeigt Windows
 // nicht an, deshalb gezeichnet. Die Flagge hilft beim Finden; maßgeblich ist der Sprachname.
@@ -133,5 +133,22 @@ export function Flagge({ id, breite = 24 }: { id: FlaggenId; breite?: number }) 
         strokeWidth="0.5"
       />
     </svg>
+  );
+}
+
+/**
+ * Flagge der Sprache – oder ihr Kürzel im gleichen Format, wo es keine gibt (Sprachen nur für
+ * den Dolmetscher: Tamil, Paschtu oder Urdu gehören zu keiner einzelnen Flagge).
+ */
+export function Sprachzeichen({ sprache, breite = 24 }: { sprache: Sprache; breite?: number }) {
+  if (sprache.flagge) return <Flagge id={sprache.flagge} breite={breite} />;
+  return (
+    <span
+      className="sprachkuerzel"
+      style={{ width: breite, height: (breite * 2) / 3, fontSize: breite * 0.42 }}
+      aria-hidden="true"
+    >
+      {sprache.code}
+    </span>
   );
 }

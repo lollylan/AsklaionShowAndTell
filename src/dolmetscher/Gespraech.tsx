@@ -150,6 +150,14 @@ export function GespraechsLeiste({ gespraech, mikrofon, patient, beiTausch, beiL
         </p>
       )}
 
+      {!stoerung && sprache.eingeschraenkt && (
+        <p className="gespraech__stoerung" role="note">
+          <TriangleAlert size={16} strokeWidth={1.75} aria-hidden="true" />
+          {sprache.name}: Erkennung und Übersetzung sind bei dieser Sprache unsicher. Kurze Sätze
+          sprechen und Wichtiges rückfragen.
+        </p>
+      )}
+
       {zeilen.length === 0 ? (
         !stoerung && (
           <p className="gespraech__leer">

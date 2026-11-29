@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
-import { findeSprache } from './sprachen';
+import { bildschirmSprache } from './sprachen';
 import { seitenSaetze } from './seiten';
 import { baueMuster, fuelleMuster, istMuster, liste, type Muster } from './muster';
 
@@ -99,14 +99,16 @@ interface Merker {
  * Übersetzt den Bereich unter `ref` in die Sprache `code` und hält ihn übersetzt.
  * Liefert die Texte, die im Wörterbuch fehlen (sie stehen weiter auf Deutsch).
  */
-export function useUebersetzung(ref: RefObject<HTMLElement>, code: string): string[] {
+export function useUebersetzung(ref: RefObject<HTMLElement>, gewaehlt: string): string[] {
+  // Sprachen, die nur der Dolmetscher kann, haben kein Wörterbuch: Der Bereich bleibt deutsch.
+  const code = bildschirmSprache(gewaehlt).code;
   const wb = useWoerterbuch(code);
   const [fehlend, setFehlend] = useState<string[]>([]);
 
   useLayoutEffect(() => {
     const wurzel = ref.current;
     if (!wurzel) return;
-    const sprache = findeSprache(code);
+    const sprache = bildschirmSprache(code);
     wurzel.lang = sprache.code;
     wurzel.dataset.richtung = sprache.richtung;
 

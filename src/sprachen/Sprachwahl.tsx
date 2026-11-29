@@ -1,18 +1,20 @@
 import './sprachwahl.css';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
-import { Flagge } from './Flagge';
-import { SPRACHEN, findeSprache } from './sprachen';
+import { Sprachzeichen } from './Flagge';
+import { DOLMETSCHER_SPRACHEN, SPRACHEN, findeSprache, type Sprache } from './sprachen';
 
 interface Props {
   code: string;
   beiWahl: (code: string) => void;
   /** Überschrift vor dem Knopf, z. B. „Sprache für den Patienten“. */
   beschriftung: string;
+  /** Auch die Sprachen anbieten, die nur der Dolmetscher kann (Arztfenster mit Dolmetscher). */
+  mitDolmetscher?: boolean;
 }
 
 /** Knopf mit Flagge und Sprachname; öffnet eine Liste aller Sprachen. */
-export function Sprachwahl({ code, beiWahl, beschriftung }: Props) {
+export function Sprachwahl({ code, beiWahl, beschriftung, mitDolmetscher = false }: Props) {
   const [offen, setOffen] = useState(false);
   const rahmen = useRef<HTMLDivElement>(null);
   const knopf = useRef<HTMLButtonElement>(null);
@@ -55,6 +57,34 @@ export function Sprachwahl({ code, beiWahl, beschriftung }: Props) {
     knoepfe[(i + schritt + knoepfe.length) % knoepfe.length].focus();
   };
 
+  const eintrag = (s: Sprache) => (
+    <button
+      key={s.code}
+      type="button"
+      role="radio"
+      aria-checked={s.code === aktuell.code}
+      tabIndex={s.code === aktuell.code ? 0 : -1}
+      className="sprachwahl__eintrag"
+      onClick={() => waehle(s.code)}
+    >
+      <Sprachzeichen sprache={s} breite={24} />
+      <span className="sprachwahl__texte">
+        <span className="sprachwahl__eintrag-eigen" lang={s.code} dir={s.richtung}>
+          {s.eigen}
+        </span>
+        {s.code !== 'de' && (
+          <span className="sprachwahl__eintrag-name">
+            {s.name}
+            {s.eingeschraenkt && <span className="sprachwahl__unsicher">eingeschränkt</span>}
+          </span>
+        )}
+      </span>
+      {s.code === aktuell.code && (
+        <Check size={16} strokeWidth={2} aria-hidden="true" className="sprachwahl__haken" />
+      )}
+    </button>
+  );
+
   return (
     <div className="sprachwahl" ref={rahmen}>
       <span className="sprachwahl__beschriftung" id={`${listenId}-titel`}>
@@ -71,7 +101,7 @@ export function Sprachwahl({ code, beiWahl, beschriftung }: Props) {
         data-fremd={aktuell.code !== 'de'}
         onClick={() => setOffen((o) => !o)}
       >
-        <Flagge id={aktuell.flagge} breite={22} />
+        <Sprachzeichen sprache={aktuell} breite={22} />
         <span className="sprachwahl__name">{aktuell.name}</span>
         {aktuell.code !== 'de' && (
           <span className="sprachwahl__eigen" lang={aktuell.code} dir={aktuell.richtung}>
@@ -88,28 +118,15 @@ export function Sprachwahl({ code, beiWahl, beschriftung }: Props) {
           aria-labelledby={`${listenId}-titel`}
           onKeyDown={pfeile}
         >
-          {SPRACHEN.map((s) => (
-            <button
-              key={s.code}
-              type="button"
-              role="radio"
-              aria-checked={s.code === aktuell.code}
-              tabIndex={s.code === aktuell.code ? 0 : -1}
-              className="sprachwahl__eintrag"
-              onClick={() => waehle(s.code)}
-            >
-              <Flagge id={s.flagge} breite={24} />
-              <span className="sprachwahl__texte">
-                <span className="sprachwahl__eintrag-eigen" lang={s.code} dir={s.richtung}>
-                  {s.eigen}
-                </span>
-                {s.code !== 'de' && <span className="sprachwahl__eintrag-name">{s.name}</span>}
-              </span>
-              {s.code === aktuell.code && (
-                <Check size={16} strokeWidth={2} aria-hidden="true" className="sprachwahl__haken" />
-              )}
-            </button>
-          ))}
+          {SPRACHEN.map(eintrag)}
+          {mitDolmetscher && (
+            <>
+              <p className="sprachwahl__abschnitt">
+                <strong>Nur Dolmetscher</strong> – Bildschirm und Handzettel bleiben deutsch
+              </p>
+              {DOLMETSCHER_SPRACHEN.map(eintrag)}
+            </>
+          )}
         </div>
       )}
     </div>
