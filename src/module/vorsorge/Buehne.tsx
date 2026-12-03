@@ -14,6 +14,13 @@ import {
   type Geschlecht,
   type Untersuchung,
 } from './daten';
+import { Zeigecursor, useZeigecursor, type Zeigeorte } from '../../buehne/Zeigecursor';
+
+/** Wo die Zeigestellen des Roboters auf der Erklärkarte liegen (data-zeig an den Elementen unten). */
+const ZEIGEORTE: Zeigeorte = {
+  satz: (nr) => `[data-zeig="satz-${nr}"]`,
+  warnung: '[data-zeig="warnung"]',
+};
 
 /** Die Zeitachse reicht von 18 bis 85 Jahren; wer älter ist, steht am rechten Ende. */
 const ACHSE_ENDE = 85;
@@ -24,9 +31,14 @@ export function Buehne({ zustand }: BuehneProps<VorsorgeZustand>) {
   const { geschlecht, alter, thema } = zustand;
   const hausarztmodell = Boolean(zustand.hausarztmodell);
   const offen = findeUntersuchung(thema);
+  const { blatt, ort } = useZeigecursor<HTMLDivElement>(
+    offen ? (zustand.zeige ?? null) : null,
+    `${thema}`,
+    ZEIGEORTE,
+  );
 
   return (
-    <div className="vorsbuehne" data-thema={Boolean(offen)}>
+    <div className="vorsbuehne" data-thema={Boolean(offen)} ref={blatt}>
       <div className="vorsbuehne__uebersicht">
         {alter === null ? (
           <p className="vorsbuehne__frage">Früh erkennen, gesund bleiben</p>
@@ -43,6 +55,7 @@ export function Buehne({ zustand }: BuehneProps<VorsorgeZustand>) {
       {offen && (
         <Karte key={offen.id} untersuchung={offen} alter={alter} hausarztmodell={hausarztmodell} />
       )}
+      <Zeigecursor ort={ort} />
     </div>
   );
 }
@@ -161,8 +174,10 @@ function Karte({
           {untersuchung.zusatz && <span className="vorskarte__zusatz">{untersuchung.zusatz}</span>}
         </h2>
         <ul className="vorskarte__was">
-          {untersuchung.was.map((satz) => (
-            <li key={satz}>{satz}</li>
+          {untersuchung.was.map((satz, i) => (
+            <li key={satz} data-zeig={`satz-${i + 1}`}>
+              {satz}
+            </li>
           ))}
         </ul>
         <dl className="vorskarte__daten">
@@ -178,7 +193,9 @@ function Karte({
           </div>
         </dl>
         {untersuchung.hinweis && !hausarztmodell && (
-          <p className="vorskarte__hinweis">{untersuchung.hinweis}</p>
+          <p className="vorskarte__hinweis" data-zeig="warnung">
+            {untersuchung.hinweis}
+          </p>
         )}
       </div>
     </article>

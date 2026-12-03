@@ -1,7 +1,7 @@
 import '../aufklaerungen/steuerung.css';
 import '../anatomie/buehne.css';
 import './steuerung.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import {
   Check,
   ChevronLeft,
@@ -41,6 +41,15 @@ function oeffneBlatt(ids: string[]) {
   window.open(`${seite('/uebungsblatt')}${suche}`, '_blank', 'noopener');
 }
 
+// Der Roboter gehört zur Praxisfassung: In der öffentlichen Demo ist diese Datei leer
+// (werkzeuge/gesperrt.txt), und die Knöpfe fehlen.
+const Vortragspult = Object.values(
+  import.meta.glob<{ Vortragspult?: ComponentType<SteuerungProps<OrthopaedieZustand>> }>(
+    '../../privat/module/roboter/VortragspultOrthopaedie.tsx',
+    { eager: true },
+  ),
+)[0]?.Vortragspult;
+
 export function Steuerung({ zustand, aendern }: SteuerungProps<OrthopaedieZustand>) {
   const [frage, setFrage] = useState('');
   const offen = findeKrankheitsbild(zustand.thema);
@@ -54,8 +63,8 @@ export function Steuerung({ zustand, aendern }: SteuerungProps<OrthopaedieZustan
   const waehle = (id: string) =>
     aendern((alt) =>
       alt.thema === id
-        ? { ...alt, thema: null, seite: 0, uebung: null, blick: null }
-        : { ...alt, thema: id, seite: 0, uebung: null, blick: null },
+        ? { ...alt, thema: null, seite: 0, uebung: null, blick: null, zeige: null }
+        : { ...alt, thema: id, seite: 0, uebung: null, blick: null, zeige: null },
     );
   const blaettere = (nr: number) => aendern({ seite: nr, uebung: null });
   const merke = (id: string) =>
@@ -128,6 +137,8 @@ export function Steuerung({ zustand, aendern }: SteuerungProps<OrthopaedieZustan
             </button>
           </div>
 
+          {Vortragspult && <Vortragspult zustand={zustand} aendern={aendern} />}
+
           <Spickzettel
             bild={offen}
             art={seiten[seite].id}
@@ -150,6 +161,7 @@ export function Steuerung({ zustand, aendern }: SteuerungProps<OrthopaedieZustan
               Schließen
             </button>
           </p>
+          {Vortragspult && <Vortragspult zustand={zustand} aendern={aendern} />}
           <UebungZeile uebung={einzeln} zustand={zustand} aendern={aendern} merke={merke} />
         </section>
       )}

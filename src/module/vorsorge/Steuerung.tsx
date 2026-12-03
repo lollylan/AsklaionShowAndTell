@@ -1,5 +1,5 @@
 import './steuerung.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { ChevronLeft, ChevronRight, Info, LayoutGrid, MonitorPlay } from 'lucide-react';
 import type { SteuerungProps } from '../../kern/typen';
 import type { VorsorgeZustand } from './index';
@@ -17,6 +17,15 @@ import {
   type Geschlecht,
   type Untersuchung,
 } from './daten';
+
+// Der Roboter gehört zur Praxisfassung: In der öffentlichen Demo ist diese Datei leer
+// (werkzeuge/gesperrt.txt), und der Knopf fehlt.
+const Vortragspult = Object.values(
+  import.meta.glob<{ Vortragspult?: ComponentType<SteuerungProps<VorsorgeZustand>> }>(
+    '../../privat/module/roboter/VortragspultVorsorge.tsx',
+    { eager: true },
+  ),
+)[0]?.Vortragspult;
 
 const GESCHLECHTER: { id: Geschlecht; name: string }[] = [
   { id: 'frau', name: 'Frau' },
@@ -171,6 +180,7 @@ export function Steuerung({ zustand, aendern }: SteuerungProps<VorsorgeZustand>)
             </button>
           </p>
         )}
+        {offen && Vortragspult && <Vortragspult zustand={zustand} aendern={aendern} />}
 
         <div className="vors__schritte">
           <button

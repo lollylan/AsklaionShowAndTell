@@ -1005,5 +1005,48 @@
       0.97
     ],
     "farbe": true
+  },
+  {
+    "ziel": "kraetze-milbe-1.jpg",
+    "datei": "Sarcopte scabiei under a microscope.jpg",
+    "zuschnitt": [
+      0.08,
+      0.08,
+      0.95,
+      0.95
+    ]
+  },
+  {
+    "ziel": "kraetze-1.jpg",
+    "datei": "Scabies hand and fingers 1.jpg",
+    "zuschnitt": [
+      0.0,
+      0.2,
+      0.9,
+      0.75
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "kraetze-2.jpg",
+    "datei": "Scabies-RechterFuss.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "kraetze-3.jpg",
+    "datei": "Scabies Thorax.JPG",
+    "zuschnitt": [
+      0.15,
+      0,
+      1,
+      0.9
+    ],
+    "farbe": true
   }
 ]

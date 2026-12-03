@@ -6,6 +6,7 @@ import { Buehne } from './Buehne';
 import { Handzettel } from './Handzettel';
 import { MESSGROESSEN, findeMessgroesse, ordneEin, werteText } from './daten';
 import { verpacke } from './paket';
+import { ZUSATZWERTE, findeZusatz, zusatzZustand } from './zusatz';
 
 export interface WerteZustand {
   /** Messgröße, die der Patient gerade sieht – oder null für die Startseite. */
@@ -14,21 +15,22 @@ export interface WerteZustand {
   eingaben: Record<string, string[]>;
   /** Gewähltes persönliches Ziel je Messgröße (id aus `ziele`). */
   ziel: Record<string, string | null>;
+  /** Zustand der Zusatzwerte (z. B. Eisenwerte) je id, siehe zusatz.ts. */
+  zusatz: Record<string, object>;
 }
 
 export default definiereModul<WerteZustand>({
   id: 'werte',
   titel: 'Werte einordnen',
-  beschreibung:
-    'Einen Messwert des Patienten auf einer Skala zeigen: Blutdruck, Cholesterin, Zucker, Niere, Gewicht, Schilddrüse – mit persönlichem Ziel.',
+  beschreibung: `Einen Messwert des Patienten auf einer Skala zeigen: Blutdruck, Cholesterin, Zucker, Niere, Gewicht, Schilddrüse${ZUSATZWERTE.map((w) => `, ${w.name}`).join('')} – mit persönlichem Ziel.`,
   symbol: Gauge,
   reihenfolge: 45,
-  startZustand: { groesse: null, eingaben: {}, ziel: {} },
+  startZustand: { groesse: null, eingaben: {}, ziel: {}, zusatz: {} },
   Steuerung,
   Buehne,
   verzeichnis: {
     art: 'Messwert',
-    eintraege: MESSGROESSEN.map((m) => ({
+    eintraege: [...MESSGROESSEN, ...ZUSATZWERTE].map((m) => ({
       id: m.id,
       titel: m.name,
       zusatz: m.zusatz,
@@ -39,6 +41,8 @@ export default definiereModul<WerteZustand>({
     Handzettel,
     Vorgabe,
     vorgabeText: (id, zustand) => {
+      const zusatzwert = findeZusatz(id);
+      if (zusatzwert) return zusatzwert.vorgabeText?.(zusatzZustand(zustand, zusatzwert)) ?? null;
       const groesse = findeMessgroesse(id);
       if (!groesse) return null;
       const lage = ordneEin(groesse, zustand.eingaben[id], zustand.ziel[id]);

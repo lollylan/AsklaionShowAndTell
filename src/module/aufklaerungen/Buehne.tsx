@@ -1,7 +1,7 @@
 import './buehne.css';
 import { Info, TriangleAlert } from 'lucide-react';
 import type { BuehneProps } from '../../kern/typen';
-import type { AufklaerungsZustand } from './index';
+import type { AufklaerungsZustand, Zeigestelle } from './index';
 import {
   bildgebungVon,
   findeKrankheit,
@@ -11,6 +11,7 @@ import {
 } from './daten';
 import { findeZeichnung } from './bilder';
 import { Aufnahmen } from '../../buehne/Aufnahmen';
+import { Zeigecursor, useZeigecursor, type Zeigeorte } from '../../buehne/Zeigecursor';
 import { findeManoever, type Ohr } from './manoever';
 import { ManoeverKarten } from './ManoeverKarten';
 
@@ -32,12 +33,31 @@ export function Buehne({ zustand }: BuehneProps<AufklaerungsZustand>) {
         krankheit={krankheit}
         seite={zustand.seite}
         ohr={zustand.ohr ?? 'rechts'}
+        zeige={zustand.zeige ?? null}
       />
     </div>
   );
 }
 
-function Blatt({ krankheit, seite, ohr }: { krankheit: Krankheit; seite: number; ohr: Ohr }) {
+/** Wo die Zeigestellen des Roboters auf einem Blatt liegen. */
+const ZEIGEORTE: Zeigeorte = {
+  satz: (nr) => `[data-satz="${nr}"]`,
+  bild: '.aufkblatt__bild',
+  aufnahme: { alle: '.aufnahme__rahmen' },
+  warnung: '.aufkblatt__warnung',
+};
+
+function Blatt({
+  krankheit,
+  seite,
+  ohr,
+  zeige,
+}: {
+  krankheit: Krankheit;
+  seite: number;
+  ohr: Ohr;
+  zeige: Zeigestelle | null;
+}) {
   const seiten = seitenVon(krankheit);
   const nr = Math.min(Math.max(seite, 0), seiten.length - 1);
   const aktuell = seiten[nr];
@@ -47,6 +67,7 @@ function Blatt({ krankheit, seite, ohr }: { krankheit: Krankheit; seite: number;
   const saetze = aktuell.saetze;
   const letzte = nr === seiten.length - 1;
   const manoever = findeManoever(aktuell.manoever);
+  const { blatt, ort } = useZeigecursor<HTMLElement>(manoever ? null : zeige, aktuell.id, ZEIGEORTE);
 
   if (manoever) {
     return (
@@ -61,7 +82,12 @@ function Blatt({ krankheit, seite, ohr }: { krankheit: Krankheit; seite: number;
   }
 
   return (
-    <article className="aufkblatt" data-bild={Boolean(Bild || gebung)} data-art={aktuell.art}>
+    <article
+      ref={blatt}
+      className="aufkblatt"
+      data-bild={Boolean(Bild || gebung)}
+      data-art={aktuell.art}
+    >
       {gebung && (
         <div className="aufkblatt__aufnahmen" key={aktuell.id}>
           <Aufnahmen gebung={gebung} ordner="aufklaerungen" />
@@ -85,7 +111,12 @@ function Blatt({ krankheit, seite, ohr }: { krankheit: Krankheit; seite: number;
           <h3>{aktuell.titel}</h3>
           <ul className="aufkblatt__saetze" data-viele={saetze.length > 4}>
             {saetze.map((satz, i) => (
-              <li key={satz} style={{ animationDelay: `${140 + i * 90}ms` }}>
+              <li
+                key={satz}
+                data-satz={i + 1}
+                data-gezeigt={zeige?.satz === i + 1}
+                style={{ animationDelay: `${140 + i * 90}ms` }}
+              >
                 {satz}
               </li>
             ))}
@@ -93,6 +124,7 @@ function Blatt({ krankheit, seite, ohr }: { krankheit: Krankheit; seite: number;
           {letzte && krankheit.warnung && (
             <p
               className="aufkblatt__warnung"
+              data-gezeigt={zeige?.warnung === true}
               style={{ animationDelay: `${140 + saetze.length * 90}ms` }}
             >
               {hinweisTitel(krankheit) === 'Wichtig.' ? (
@@ -107,6 +139,8 @@ function Blatt({ krankheit, seite, ohr }: { krankheit: Krankheit; seite: number;
       </div>
 
       <Weg seiten={seiten} nr={nr} />
+
+      <Zeigecursor ort={ort} />
     </article>
   );
 }

@@ -1,8 +1,9 @@
 import './steuerung.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { ChevronLeft, ChevronRight, MonitorPlay, Printer, Search } from 'lucide-react';
 import type { SteuerungProps } from '../../kern/typen';
 import type { AufklaerungsZustand } from './index';
+import type { Blattseite, Krankheit } from './daten';
 import {
   GEBIETE,
   KRANKHEITEN,
@@ -15,6 +16,23 @@ import {
 import { seite as appSeite } from '../../kern/pfad';
 import { findeManoever, mitSeite, seitig, type Ohr } from './manoever';
 
+/** Was die Knöpfe für den Roboter-Vortrag brauchen (nur Praxisfassung). */
+export type VortragspultProps = SteuerungProps<AufklaerungsZustand> & {
+  krankheit: Krankheit;
+  seiten: Blattseite[];
+  /** Aufgeschlagene Seite, ab 0. */
+  seite: number;
+};
+
+// Der Roboter gehört zur Praxisfassung: In der öffentlichen Demo ist diese Datei leer
+// (werkzeuge/gesperrt.txt), und die Knöpfe fehlen.
+const Vortragspult = Object.values(
+  import.meta.glob<{ Vortragspult?: ComponentType<VortragspultProps> }>(
+    '../../privat/module/roboter/Vortragspult.tsx',
+    { eager: true },
+  ),
+)[0]?.Vortragspult;
+
 export function Steuerung({ zustand, aendern }: SteuerungProps<AufklaerungsZustand>) {
   const [frage, setFrage] = useState('');
   const offen = findeKrankheit(zustand.thema);
@@ -26,7 +44,11 @@ export function Steuerung({ zustand, aendern }: SteuerungProps<AufklaerungsZusta
   const manoever = offen ? findeManoever(seiten[seite]?.manoever) : undefined;
 
   const waehle = (id: string) =>
-    aendern(zustand.thema === id ? { thema: null, seite: 0 } : { thema: id, seite: 0 });
+    aendern(
+      zustand.thema === id
+        ? { thema: null, seite: 0, zeige: null }
+        : { thema: id, seite: 0, zeige: null },
+    );
 
   // Pfeiltasten blättern, solange nicht gerade im Suchfeld getippt wird.
   useEffect(() => {
@@ -54,7 +76,7 @@ export function Steuerung({ zustand, aendern }: SteuerungProps<AufklaerungsZusta
             <button
               type="button"
               className="knopf"
-              onClick={() => aendern({ thema: null, seite: 0 })}
+              onClick={() => aendern({ thema: null, seite: 0, zeige: null })}
             >
               Schließen
             </button>
@@ -91,6 +113,16 @@ export function Steuerung({ zustand, aendern }: SteuerungProps<AufklaerungsZusta
               <ChevronRight size={18} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
+
+          {Vortragspult && (
+            <Vortragspult
+              zustand={zustand}
+              aendern={aendern}
+              krankheit={offen}
+              seiten={seiten}
+              seite={seite}
+            />
+          )}
 
           {manoever && (
             <div className="aufk__manoever">

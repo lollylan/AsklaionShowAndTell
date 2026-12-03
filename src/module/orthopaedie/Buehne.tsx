@@ -19,17 +19,35 @@ import { findeFigur } from './figuren';
 import { BLICKE, findeRegion, findeStruktur, QUELLE } from '../anatomie/daten';
 import Modell from '../anatomie/Modell';
 import { Aufnahmen } from '../../buehne/Aufnahmen';
+import { Zeigecursor, useZeigecursor, type Zeigeorte } from '../../buehne/Zeigecursor';
+
+/** Wo die Zeigestellen des Roboters auf den Seiten liegen (data-zeig an den Elementen unten). */
+const ZEIGEORTE: Zeigeorte = {
+  satz: (nr) => `[data-zeig="satz-${nr}"]`,
+  therapie: (nr) => `[data-zeig="therapie-${nr}"]`,
+  uebung: (nr) => `[data-zeig="uebung-${nr}"]`,
+  bild: '[data-zeig="bild"]',
+  modell: '[data-zeig="modell"]',
+  warnung: '[data-zeig="warnung"]',
+  aufnahme: { alle: '.aufnahme__rahmen' },
+};
 
 const verzoegert = (i: number, start = 140) => ({ animationDelay: `${start + i * 90}ms` });
 
 export function Buehne({ zustand, vorschau, aendern }: BuehneProps<OrthopaedieZustand>) {
   const bild = findeKrankheitsbild(zustand.thema);
   const uebung = findeUebung(zustand.uebung);
+  const { blatt, ort } = useZeigecursor<HTMLDivElement>(
+    zustand.zeige ?? null,
+    `${zustand.thema}/${zustand.seite}/${zustand.uebung}`,
+    ZEIGEORTE,
+  );
 
   if (!bild && uebung) {
     return (
-      <div className="orthobuehne">
+      <div className="orthobuehne" ref={blatt}>
         <UebungGross key={uebung.id} uebung={uebung} />
+        <Zeigecursor ort={ort} />
       </div>
     );
   }
@@ -47,7 +65,7 @@ export function Buehne({ zustand, vorschau, aendern }: BuehneProps<OrthopaedieZu
   const art = seiten[nr].id;
 
   return (
-    <div className="orthobuehne">
+    <div className="orthobuehne" ref={blatt}>
       <article className="orthoblatt" data-art={art}>
         <header className="orthoblatt__kopf">
           <h2 data-lang={bild.name.length >= 26}>{bild.name}</h2>
@@ -86,6 +104,7 @@ export function Buehne({ zustand, vorschau, aendern }: BuehneProps<OrthopaedieZu
           ))}
         </ol>
       </article>
+      <Zeigecursor ort={ort} />
     </div>
   );
 }
@@ -97,7 +116,7 @@ function Saetze({ titel, saetze }: { titel: string; saetze: string[] }) {
       <h3>{titel}</h3>
       <ul className="orthotext__saetze" data-viele={saetze.length > 4}>
         {saetze.map((satz, i) => (
-          <li key={satz} style={verzoegert(i)}>
+          <li key={satz} data-zeig={`satz-${i + 1}`} style={verzoegert(i)}>
             {satz}
           </li>
         ))}
@@ -111,7 +130,7 @@ function Vergleich({ bild, saetze, titel }: { bild: Krankheitsbild; saetze: stri
   return (
     <div className="orthozwei" data-bild={Boolean(Zeichnung)}>
       {Zeichnung && (
-        <div className="orthozwei__zeichnung">
+        <div className="orthozwei__zeichnung" data-zeig="bild">
           <Zeichnung />
         </div>
       )}
@@ -138,7 +157,7 @@ function ImModell({
   const b = blick ?? lage;
   return (
     <div className="orthomodell">
-      <div className="orthomodell__flaeche">
+      <div className="orthomodell__flaeche" data-zeig="modell">
         <Modell
           key={bild.id}
           fokus={bild.modell.fokus}
@@ -201,7 +220,9 @@ function WasHilft({ bild }: { bild: Krankheitsbild }) {
     <div className="orthohilft">
       <div className="orthohilft__kopf">
         <h3>Was hilft?</h3>
-        <p style={verzoegert(0, 80)}>{bild.verlauf}</p>
+        <p data-zeig="satz-1" style={verzoegert(0, 80)}>
+          {bild.verlauf}
+        </p>
       </div>
       <div className="orthohilft__gruppen">
         {STUFEN.map((stufe) => {
@@ -215,7 +236,7 @@ function WasHilft({ bild }: { bild: Krankheitsbild }) {
               </h4>
               <ul>
                 {liste.map((t) => (
-                  <li key={t.name} style={verzoegert(zeile++, 200)}>
+                  <li key={t.name} data-zeig={`therapie-${zeile + 1}`} style={verzoegert(zeile++, 200)}>
                     <strong>{t.name}</strong>
                     <span>{t.text}</span>
                   </li>
@@ -236,7 +257,7 @@ function Uebungen({ bild }: { bild: Krankheitsbild }) {
       <div className="orthouebungen__kopf">
         <h3>Das können Sie selbst tun</h3>
         {bild.alltag.map((satz, i) => (
-          <p key={satz} style={verzoegert(i, 80)}>
+          <p key={satz} data-zeig={`satz-${i + 1}`} style={verzoegert(i, 80)}>
             {satz}
           </p>
         ))}
@@ -246,14 +267,16 @@ function Uebungen({ bild }: { bild: Krankheitsbild }) {
           const Figur = findeFigur(u.id);
           return (
             <li key={u.id} style={verzoegert(i, 200)}>
-              <div className="orthouebungen__figur">{Figur && <Figur />}</div>
+              <div className="orthouebungen__figur" data-zeig={`uebung-${i + 1}`}>
+                {Figur && <Figur />}
+              </div>
               <strong>{u.name}</strong>
               <span>{u.dosis}</span>
             </li>
           );
         })}
       </ul>
-      <p className="orthowarnung" style={verzoegert(liste.length, 260)}>
+      <p className="orthowarnung" data-zeig="warnung" style={verzoegert(liste.length, 260)}>
         <TriangleAlert size={34} strokeWidth={1.75} aria-hidden="true" />
         <span>{bild.warnung}</span>
       </p>
@@ -265,14 +288,16 @@ function UebungGross({ uebung }: { uebung: Uebung }) {
   const Figur = findeFigur(uebung.id);
   return (
     <div className="orthoeinzel">
-      <div className="orthoeinzel__figur">{Figur && <Figur />}</div>
+      <div className="orthoeinzel__figur" data-zeig="uebung-1">
+        {Figur && <Figur />}
+      </div>
       <div className="orthoeinzel__text">
         <h3>{uebung.name}</h3>
         <p className="orthoeinzel__ziel">{uebung.ziel}</p>
         <p className="orthoeinzel__ausgang">{uebung.ausgang}</p>
         <ol>
           {uebung.schritte.map((s, i) => (
-            <li key={s} style={verzoegert(i, 200)}>
+            <li key={s} data-zeig={`satz-${i + 1}`} style={verzoegert(i, 200)}>
               {s}
             </li>
           ))}

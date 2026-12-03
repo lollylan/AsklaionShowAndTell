@@ -1,15 +1,16 @@
 // Für den Handzettel reisen Wert und Ziel hinter dem „@“ der Eintrags-id mit:
 // „blutdruck@148/92~140“. Ohne vollständigen Wert bleibt es bei der bloßen id.
 
+import type { WerteZustand } from './index';
 import { findeMessgroesse, liesZahl } from './daten';
+import { findeZusatz, zusatzZustand } from './zusatz';
 
-interface Eingabe {
-  groesse: string | null;
-  eingaben: Record<string, string[]>;
-  ziel: Record<string, string | null>;
-}
-
-export function verpacke(zustand: Eingabe): string | null {
+export function verpacke(zustand: WerteZustand): string | null {
+  const zusatzwert = findeZusatz(zustand.groesse);
+  if (zusatzwert) {
+    const paket = zusatzwert.verpacke?.(zusatzZustand(zustand, zusatzwert));
+    return paket ? `${zusatzwert.id}@${paket}` : zusatzwert.id;
+  }
   const groesse = findeMessgroesse(zustand.groesse);
   if (!groesse) return null;
   const eingaben = zustand.eingaben[groesse.id] ?? [];

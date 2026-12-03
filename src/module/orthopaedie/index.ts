@@ -3,6 +3,7 @@ import { definiereModul } from '../../kern/typen';
 import { Steuerung } from './Steuerung';
 import { Buehne } from './Buehne';
 import { Handzettel } from './Handzettel';
+import type { Zeigestelle } from '../../buehne/Zeigecursor';
 import { GEBIETE, KRANKHEITSBILDER, UEBUNGEN, findeKrankheitsbild, seitenVon } from './daten';
 
 export interface Blicklage {
@@ -22,6 +23,8 @@ export interface OrthopaedieZustand {
   blick: Blicklage | null;
   /** Für das Übungsblatt vorgemerkte Übungen. */
   blatt: string[];
+  /** Worauf der Roboter gerade zeigt, solange er die Seite erklärt – sonst null. */
+  zeige?: Zeigestelle | null;
 }
 
 /** Präfix der Übungen im Verzeichnis (Suche, Verlauf, Handzettel). */
@@ -56,8 +59,8 @@ export default definiereModul<OrthopaedieZustand>({
     aktuell: (z) => (z.uebung ? UEBUNG + z.uebung : z.thema),
     oeffne: (id, alt) =>
       id.startsWith(UEBUNG)
-        ? { ...alt, thema: null, seite: 0, uebung: id.slice(UEBUNG.length), blick: null }
-        : { ...alt, thema: id, seite: 0, uebung: null, blick: null },
+        ? { ...alt, thema: null, seite: 0, uebung: id.slice(UEBUNG.length), blick: null, zeige: null }
+        : { ...alt, thema: id, seite: 0, uebung: null, blick: null, zeige: null },
     schritte: (id) => {
       const bild = findeKrankheitsbild(id);
       return (bild ? seitenVon(bild) : []).map((s, i) => ({

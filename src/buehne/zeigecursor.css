@@ -1,0 +1,59 @@
+/* Cursor des Roboters: zeigt beim Vortragen auf Satz, Zeichnung, Aufnahme oder Hinweis. */
+
+.zeigecursor {
+  position: absolute;
+  z-index: 4;
+  /* Die Pfeilspitze sitzt oben links im Symbol und zeigt genau auf die Stelle. */
+  margin: -8px 0 0 -8px;
+  color: var(--kupfer-hell);
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgb(0 20 26 / 0.7));
+  transition:
+    left 700ms var(--raus),
+    top 700ms var(--raus);
+  animation: zeigecursor-ein 500ms var(--raus) both;
+}
+
+.zeigecursor svg {
+  display: block;
+  fill: var(--kupfer);
+  stroke: #fff;
+}
+
+.zeigecursor::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--kupfer-hell);
+  border-radius: 50%;
+  animation: zeigecursor-ring 1800ms var(--raus) infinite;
+}
+
+@keyframes zeigecursor-ein {
+  from {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+
+@keyframes zeigecursor-ring {
+  from {
+    opacity: 0.9;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zeigecursor,
+  .zeigecursor::before {
+    animation: none;
+    transition: none;
+  }
+}

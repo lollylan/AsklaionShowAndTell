@@ -396,3 +396,25 @@
   display: inline-block;
   margin-top: 10px;
 }
+
+/* ---------- Roboter zeigt auf Satz oder Hinweis (Cursor selbst: src/buehne/zeigecursor.css) ---------- */
+
+.aufkblatt__saetze li {
+  transition: color 400ms var(--raus);
+}
+
+.aufkblatt__saetze li[data-gezeigt='true'] {
+  color: #fff;
+}
+
+.aufkblatt__saetze li[data-gezeigt='true']::before {
+  background: var(--kupfer-hell);
+}
+
+.aufkblatt__warnung {
+  transition: box-shadow 400ms var(--raus);
+}
+
+.aufkblatt__warnung[data-gezeigt='true'] {
+  box-shadow: 0 0 0 3px var(--kupfer-hell);
+}

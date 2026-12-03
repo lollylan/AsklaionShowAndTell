@@ -27,6 +27,9 @@ const ABLAGERUNG_GEDRUECKT =
   "M505 525 L505 470 C525 440 563 410 565 345 L564 312 C557 322 552 340 550 365 C545 410 525 445 505 500 Z";
 /** Der Teil der Wand, der bei der Operation geöffnet und wieder vernäht wird. */
 const NAHT = "M562 290 L565 345 C563 410 525 440 505 470 L505 545";
+/** Die innere Wand ober- und unterhalb des Schnitts; das Stück dazwischen (NAHT) klappt auf. */
+const WAND_INNEN_OBEN = "M560 230 L562 290";
+const WAND_INNEN_UNTEN = "M505 545 L505 600";
 const STENT =
   "M470 560 L470 470 C474 440 505 420 518 392 C526 370 533 330 535 250";
 const FLUSS_AUSSEN = "M465 600 L465 470 C462 430 420 400 410 350 L393 235";
@@ -107,8 +110,8 @@ export default function KarotisstenoseBehandlung() {
             strokeDasharray="2.5 12"
           />
         </Folge>
-        <path d={WAND_INNEN} {...KONTUR} />
-        {/* Die herausgeschälte Ablagerung liegt neben dem Gefäß; in Bewegung wird sie herausgehoben. */}
+        {/* Die herausgeschälte Ablagerung liegt neben dem Gefäß; in Bewegung wird sie durch die
+            geöffnete Wand herausgehoben. Sie liegt unter der Wand, damit das Aufklappen sichtbar ist. */}
         <g className="karotisstenose-behandlung-ausschaelen">
           <g transform="translate(78 40)">
             <path
@@ -120,6 +123,14 @@ export default function KarotisstenoseBehandlung() {
             />
           </g>
         </g>
+        <path d={WAND_INNEN_OBEN} {...KONTUR} />
+        <path d={WAND_INNEN_UNTEN} {...KONTUR} />
+        {/* In Bewegung klappt dieses Wandstück auf und schließt sich erst beim Vernähen wieder. */}
+        <path
+          className="karotisstenose-behandlung-wand"
+          d={NAHT}
+          {...KONTUR}
+        />
       </g>
 
       {/* Rechts: Stent */}

@@ -7,6 +7,7 @@ import {
   type Bereich,
 } from './daten';
 import { entpacke } from './paket';
+import { findeZusatz } from './zusatz';
 
 /** „unter 120“, „120 bis 129“ … – die Spannen eines Teilwerts als Text. */
 function spannen(bereiche: Bereich[], stellen: number): Array<{ name: string; spanne: string }> {
@@ -22,6 +23,11 @@ function spannen(bereiche: Bereich[], stellen: number): Array<{ name: string; sp
 
 /** Druckfassung: der heutige Wert, das Ziel und die Bereiche als kleine Liste. */
 export function Handzettel({ id }: { id: string }) {
+  const [kopf, ...rest] = id.split('@');
+  const zusatzwert = findeZusatz(kopf);
+  if (zusatzwert) {
+    return zusatzwert.Handzettel ? <zusatzwert.Handzettel paket={rest.join('@')} /> : null;
+  }
   const paket = entpacke(id);
   const groesse = findeMessgroesse(paket.groesse);
   if (!groesse) return null;

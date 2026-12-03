@@ -1437,8 +1437,12 @@
     animation: karotisstenose-schlaganfall-bereich 7s ease-out 0.8s both;
   }
 
-  /* karotisstenose-behandlung: links wird die Ablagerung herausgehoben, rechts dehnt sich der Stent;
-     danach fließt in beiden Gefäßen Blut. */
+  /* karotisstenose-behandlung: links klappt die Wand auf, die Ablagerung wird herausgehoben und
+     die Wand vernäht; rechts dehnt sich der Stent; danach fließt in beiden Gefäßen Blut. */
+  .aufkblatt__bild .karotisstenose-behandlung-wand {
+    transform-origin: 505px 545px;
+    animation: karotisstenose-behandlung-wand 4s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
+  }
   .aufkblatt__bild .karotisstenose-behandlung-ausschaelen {
     animation: karotisstenose-behandlung-ausschaelen 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.8s both;
   }
@@ -1501,7 +1505,24 @@
   }
 }
 
-/* Die Ablagerung liegt erst in der Wand, wird angehoben und neben das Gefäß gelegt. */
+/* Das Wandstück über der Ablagerung klappt nach außen weg (bis 1,2 s) und kommt mit der Naht
+   (ab 3,6 s) zurück. */
+@keyframes karotisstenose-behandlung-wand {
+  0% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  20%,
+  80% {
+    opacity: 0;
+    transform: rotate(12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+/* Die Ablagerung liegt erst in der Wand, wird durch die Öffnung gehoben und neben das Gefäß gelegt. */
 @keyframes karotisstenose-behandlung-ausschaelen {
   0%,
   20% {

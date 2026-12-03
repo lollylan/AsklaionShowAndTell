@@ -13,20 +13,29 @@ import {
   zeigeZahl,
   type Messgroesse,
 } from './daten';
+import { ZUSATZWERTE, findeZusatz, zusatzAendern, zusatzZustand } from './zusatz';
 
 export function Steuerung({ zustand, aendern }: SteuerungProps<WerteZustand>) {
   const groesse = findeMessgroesse(zustand.groesse);
+  const zusatzwert = findeZusatz(zustand.groesse);
 
   const waehle = (id: string) => aendern({ groesse: zustand.groesse === id ? null : id });
 
   return (
     <div className="wert">
       {groesse && <Pult groesse={groesse} zustand={zustand} aendern={aendern} />}
+      {zusatzwert && (
+        <zusatzwert.Steuerung
+          zustand={zusatzZustand(zustand, zusatzwert)}
+          aendern={zusatzAendern(zusatzwert, aendern)}
+          schliessen={() => aendern({ groesse: null })}
+        />
+      )}
 
       <section aria-labelledby="wert-wahl">
         <h2 id="wert-wahl">Messwert wählen</h2>
         <ul className="wert__liste">
-          {MESSGROESSEN.map((m) => (
+          {[...MESSGROESSEN, ...ZUSATZWERTE].map((m) => (
             <li key={m.id}>
               <button
                 type="button"

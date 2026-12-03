@@ -2547,5 +2547,104 @@
       "Mit diesem schmerzlosen Ultraschall messen wir, wie stark die Verengung ist, und kontrollieren sie im Verlauf.",
       "Rechts eine bei der Operation ausgeschälte Ablagerung: Die bräunlich-krümelige Masse an der Gabelung engte das Gefäß ein."
     ]
+  },
+  "kraetze--milbe": {
+    "nach": "was",
+    "titel": "So sieht die Krätzmilbe aus",
+    "kurz": "Milbe",
+    "aufnahmen": [
+      {
+        "datei": "kraetze-milbe-1.jpg",
+        "titel": "Krätzmilbe unter dem Mikroskop",
+        "art": "Mikroskop",
+        "urheber": "Arthur Goldstein",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Sarcopte_scabiei_under_a_microscope.jpg",
+        "marken": [
+          {
+            "x": 0.47,
+            "y": 0.5,
+            "text": "Körper, kaum ½ mm"
+          },
+          {
+            "x": 0.86,
+            "y": 0.63,
+            "text": "Beinchen"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Die Krätzmilbe ist mit bloßem Auge kaum zu sehen: rund, hell und weniger als einen halben Millimeter groß.",
+      "Mit ihren kurzen Beinchen gräbt sich das Weibchen in die Haut und lebt dort etwa vier bis sechs Wochen.",
+      "Bei Krätze leben meist nur zehn bis fünfzehn Milben auf dem ganzen Körper. Der starke Juckreiz ist eine Abwehrreaktion auf Milben, Eier und Kot."
+    ]
+  },
+  "kraetze": {
+    "nach": "im-bild-milbe",
+    "titel": "So sieht Krätze auf der Haut aus",
+    "kurz": "Haut",
+    "aufnahmen": [
+      {
+        "datei": "kraetze-1.jpg",
+        "titel": "Knötchen zwischen den Fingern",
+        "art": "Foto",
+        "urheber": "Gzzz",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Scabies_hand_and_fingers_1.jpg",
+        "marken": [
+          {
+            "x": 0.72,
+            "y": 0.29,
+            "text": "Knötchen in der Fingerfalte"
+          },
+          {
+            "x": 0.74,
+            "y": 0.59,
+            "text": "aufgekratzt"
+          }
+        ]
+      },
+      {
+        "datei": "kraetze-2.jpg",
+        "titel": "Milbengang",
+        "art": "Foto",
+        "urheber": "Penarc",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Scabies-RechterFuss.jpg",
+        "marken": [
+          {
+            "x": 0.44,
+            "y": 0.47,
+            "text": "feiner Gang, wenige Millimeter"
+          }
+        ]
+      },
+      {
+        "datei": "kraetze-3.jpg",
+        "titel": "Ausschlag am Oberkörper",
+        "art": "Foto",
+        "urheber": "Fhgd",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Scabies_Thorax.JPG",
+        "marken": [
+          {
+            "x": 0.36,
+            "y": 0.57,
+            "text": "Kratzspuren"
+          },
+          {
+            "x": 0.72,
+            "y": 0.42,
+            "text": "kleine rote Knötchen"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Zwischen den Fingern sitzen kleine Knötchen, oft schon aufgekratzt.",
+      "Manchmal sieht man einen Milbengang: einen feinen, leicht geschwungenen Strich von wenigen Millimetern, am Ende ein dunkler Punkt – die Milbe.",
+      "Am Körper zeigt sich oft ein juckender Ausschlag mit vielen kleinen Knötchen und Kratzspuren, auch dort, wo gar keine Milben sitzen."
+    ]
   }
 }

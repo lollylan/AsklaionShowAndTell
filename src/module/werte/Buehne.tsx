@@ -4,9 +4,15 @@ import type { BuehneProps } from '../../kern/typen';
 import type { WerteZustand } from './index';
 import { findeMessgroesse, ordneEin, werteText } from './daten';
 import { Skala } from './Skala';
+import { findeZusatz, zusatzZustand } from './zusatz';
 
-export function Buehne({ zustand }: BuehneProps<WerteZustand>) {
+export function Buehne({ zustand, vorschau }: BuehneProps<WerteZustand>) {
   const groesse = findeMessgroesse(zustand.groesse);
+  const zusatzwert = findeZusatz(zustand.groesse);
+
+  if (zusatzwert) {
+    return <zusatzwert.Buehne zustand={zusatzZustand(zustand, zusatzwert)} vorschau={vorschau} />;
+  }
 
   if (!groesse) {
     return (

@@ -177,6 +177,7 @@ const GRUPPEN: string[][] = [
   [A + 'altersflecken', A + 'melanom', A + 'weisser-hautkrebs', V + 'hautkrebs'],
   [A + 'vitaminwerte', A + 'vitamin-d-mangel', A + 'vitamin-b12-mangel', A + 'blutwerte', M + 'vitamin-d', A + 'osteoporose', M + 'metformin', A + 'polyneuropathie'],
   [A + 'warzen', A + 'fusspilz', A + 'diabetes-typ-2', K + 'fuss'],
+  [A + 'kraetze', A + 'kontaktekzem', A + 'neurodermitis', A + 'nesselsucht', K + 'hand'],
   [A + 'lippenherpes', A + 'guertelrose'],
   [A + 'wunden', I + 'tetanus', P + 'notfall', M + 'ibuprofen', M + 'paracetamol'],
 

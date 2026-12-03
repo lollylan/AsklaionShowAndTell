@@ -33,6 +33,7 @@ import { SEELE_ALTER } from './daten/seele-alter';
 import { STOFFWECHSEL_WEITERE } from './daten/stoffwechsel-weitere';
 import { VERSORGUNG } from './daten/versorgung';
 import { LID_HAUT } from './daten/lid-haut';
+import { KRAETZE } from './daten/kraetze';
 import { GESCHLECHTSKRANKHEITEN } from './daten/geschlechtskrankheiten';
 
 export { GEBIETE, SEITEN } from './daten/typen';
@@ -59,6 +60,7 @@ const gruppen: Krankheit[][] = [
   HAUT_ENTZUENDLICH,
   HAUT_WEITERE,
   LID_HAUT,
+  KRAETZE,
   BESCHWERDEN,
   BESCHWERDEN_WEITERE,
   ARBEIT,

@@ -4,6 +4,7 @@ import { UNTERSUCHUNGEN, type Geschlecht } from './daten';
 import { Steuerung } from './Steuerung';
 import { Buehne } from './Buehne';
 import { Handzettel } from './Handzettel';
+import type { Zeigestelle } from '../../buehne/Zeigecursor';
 
 export interface VorsorgeZustand {
   geschlecht: Geschlecht | null;
@@ -13,6 +14,8 @@ export interface VorsorgeZustand {
   hausarztmodell: boolean;
   /** Untersuchung, deren Erklärkarte der Patient gerade sieht. */
   thema: string | null;
+  /** Worauf der Roboter gerade zeigt, solange er die Untersuchung erklärt – sonst null. */
+  zeige?: Zeigestelle | null;
 }
 
 export default definiereModul<VorsorgeZustand>({
@@ -34,7 +37,7 @@ export default definiereModul<VorsorgeZustand>({
       begriffe: u.begriffe,
     })),
     aktuell: (zustand) => zustand.thema,
-    oeffne: (id, alt) => ({ ...alt, thema: id }),
+    oeffne: (id, alt) => ({ ...alt, thema: id, zeige: null }),
     Handzettel,
   },
 });
