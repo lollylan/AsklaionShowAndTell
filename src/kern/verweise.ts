@@ -5,6 +5,7 @@
 // Moduls. Schlüssel, die es (noch) nicht gibt, werden übergangen und in der Konsole gemeldet.
 
 import { findeFundstelle, stammVon, type Fundstelle } from './verzeichnis';
+import { istModulAn } from './zuschaltung';
 
 const A = 'aufklaerungen:';
 const M = 'medikamente:';
@@ -230,6 +231,6 @@ export function verwandteVon(schluessel: string | null, hoechstens = 8): Fundste
   if (!schluessel) return [];
   return (verwandte.get(stammVon(schluessel)) ?? [])
     .map(findeFundstelle)
-    .filter((f): f is Fundstelle => Boolean(f))
+    .filter((f): f is Fundstelle => Boolean(f) && istModulAn(f!.modul.id))
     .slice(0, hoechstens);
 }

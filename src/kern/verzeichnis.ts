@@ -3,6 +3,7 @@
 
 import { alleModule, findeModul, modulZustand } from './register';
 import type { BeliebigesModul, SitzungsZustand, VerzeichnisEintrag } from './typen';
+import { istModulAn } from './zuschaltung';
 
 /** Ein Eintrag samt Modul. Der Schlüssel „modul:eintrag“ ist überall die Adresse. */
 export interface Fundstelle {
@@ -62,6 +63,7 @@ export function sucheUeberall(frage: string, hoechstens = 12): Fundstelle[] {
   if (teile.length === 0) return [];
   const gewertet: Array<[number, Karteikarte]> = [];
   for (const karte of KARTEI) {
+    if (!istModulAn(karte.modul.id)) continue;
     if (!teile.every((t) => karte.heu.includes(t))) continue;
     const rang = karte.titelGlatt.startsWith(teile[0])
       ? 0

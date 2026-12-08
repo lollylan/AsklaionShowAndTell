@@ -127,6 +127,16 @@ export interface Modul<Z extends object> {
   Buehne: ComponentType<BuehneProps<Z>>;
   /** Für Suche, Querverweise und Handzettel – siehe Verzeichnis. */
   verzeichnis?: Verzeichnis<Z>;
+  /**
+   * Zusatzmodul: lässt sich je Gerät unter „Einstellungen“ ein- und ausblenden
+   * (siehe zuschaltung.ts). Ohne dieses Feld ist das Modul immer da.
+   */
+  zuschaltbar?: {
+    /** Gilt, solange an diesem Gerät noch nichts gewählt wurde. */
+    vorgabe: boolean;
+    /** Was das Ausblenden sonst noch bewirkt; erscheint unter dem Schalter. */
+    hinweis?: string;
+  };
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

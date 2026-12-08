@@ -16,7 +16,8 @@ import {
   Tablet,
   X,
 } from 'lucide-react';
-import { alleModule } from '../kern/register';
+import { sichtbareModule } from '../kern/register';
+import { useZuschaltung } from '../kern/zuschaltung';
 import { findeFundstelle, schluesselVon, sucheUeberall, type Fundstelle } from '../kern/verzeichnis';
 import { LOGO, MARKE, ZWECK } from '../kern/marke';
 import { IST_DEMO, seite } from '../kern/pfad';
@@ -24,7 +25,9 @@ import { wechsleModus } from '../kern/modus';
 import { Sprachwahl } from '../sprachen/Sprachwahl';
 import type { Thema } from './ablauf';
 
-const MODULE = alleModule.filter((m) => (m.verzeichnis?.eintraege.length ?? 0) > 0);
+/** Module mit Einträgen, soweit an diesem Gerät eingeblendet (Einstellungen im Arztfenster). */
+const mitEintraegen = () =>
+  sichtbareModule().filter((m) => (m.verzeichnis?.eintraege.length ?? 0) > 0);
 
 interface Props {
   raum: string;
@@ -55,6 +58,8 @@ export function Auswahl({
   beiNeu,
 }: Props) {
   const [frage, setFrage] = useState('');
+  const zuschaltung = useZuschaltung();
+  const MODULE = useMemo(mitEintraegen, [zuschaltung]);
   const [modulId, setModulId] = useState(
     (MODULE.find((m) => m.id === 'aufklaerungen') ?? MODULE[0])?.id ?? '',
   );
@@ -72,7 +77,7 @@ export function Auswahl({
     return (modul?.verzeichnis?.eintraege ?? [])
       .map((e) => findeFundstelle(schluesselVon(modul!.id, e.id)))
       .filter((f): f is Fundstelle => Boolean(f));
-  }, [sucht, frage, modulId]);
+  }, [sucht, frage, modulId, MODULE]);
 
   const stelleImAblauf = (schluessel: string) => ablauf.findIndex((t) => t.schluessel === schluessel);
   const schalte = (schluessel: string) =>

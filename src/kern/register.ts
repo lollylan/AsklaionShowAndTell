@@ -1,4 +1,5 @@
 import type { BeliebigesModul, SitzungsZustand } from './typen';
+import { istModulAn, meldeZuschaltbare } from './zuschaltung';
 
 // Jeder Ordner unter src/module/ mit einer index.ts(x) ist automatisch ein Modul.
 // Ordner, die mit einem Unterstrich beginnen (z. B. _vorlage), werden übersprungen.
@@ -28,6 +29,14 @@ export const alleModule: BeliebigesModul[] = Object.entries(dateien)
     (a, b) =>
       (a.reihenfolge ?? 100) - (b.reihenfolge ?? 100) || a.titel.localeCompare(b.titel, 'de'),
   );
+
+meldeZuschaltbare(alleModule);
+
+/** Die Module, die an diesem Gerät gerade eingeblendet sind (siehe zuschaltung.ts). */
+export const sichtbareModule = () => alleModule.filter((m) => istModulAn(m.id));
+
+/** Zusatzmodule, die sich unter „Einstellungen“ ein- und ausblenden lassen. */
+export const zuschaltbareModule = alleModule.filter((m) => m.zuschaltbar);
 
 const nachId = new Map<string, BeliebigesModul>();
 for (const modul of alleModule) {

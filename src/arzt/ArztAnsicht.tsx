@@ -1,8 +1,10 @@
 import './arzt.css';
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
-import { Eye, EyeOff, Home, Info, Languages, Mic, MonitorUp, MousePointerClick, RotateCcw, Tablet, TriangleAlert } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
+import { Eye, EyeOff, Home, Info, Languages, Mic, MonitorUp, MousePointerClick, RotateCcw, Settings, Tablet, TriangleAlert } from 'lucide-react';
 import { LEERE_SITZUNG, useSitzung, type Schnappschuss, type Sitzung } from '../kern/sitzung';
-import { alleModule, findeModul, modulZustand } from '../kern/register';
+import { findeModul, modulZustand, sichtbareModule, zuschaltbareModule } from '../kern/register';
+import { istModulAn, useZuschaltung } from '../kern/zuschaltung';
+import { Einstellungen } from './Einstellungen';
 import { Fehlergrenze } from '../kern/Fehlergrenze';
 import type { BeliebigesModul } from '../kern/typen';
 import { BuehnenInhalt } from '../buehne/BuehnenInhalt';
@@ -26,11 +28,30 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
   const { zustand } = stand;
   const modul = findeModul(zustand.aktivesModul);
 
-  const waehleModul = (id: string | null) =>
+  // Einstellungen gelten nur für dieses Gerät und ändern nichts am Patientenbildschirm;
+  // deshalb ein eigener Zustand hier statt eines Moduls in der Sitzung.
+  const [einstellungen, setEinstellungen] = useState(false);
+
+  const zuschaltung = useZuschaltung();
+  const module = useMemo(sichtbareModule, [zuschaltung]);
+
+  const waehleModul = (id: string | null) => {
+    setEinstellungen(false);
     sitzung.aendere((alt) => (alt.aktivesModul === id ? alt : { ...alt, aktivesModul: id }));
+  };
+
+  // Wird das gerade offene Modul ausgeblendet, zurück zur Übersicht (Patient: Ruhebild).
+  useEffect(() => {
+    if (zustand.aktivesModul && !istModulAn(zustand.aktivesModul)) {
+      sitzung.aendere((alt) => ({ ...alt, aktivesModul: null }));
+    }
+  }, [zustand.aktivesModul, zuschaltung, sitzung]);
 
   const springe = useCallback(
-    (schluessel: string) => sitzung.aendere((alt) => springeZu(alt, schluessel)),
+    (schluessel: string) => {
+      setEinstellungen(false);
+      sitzung.aendere((alt) => springeZu(alt, schluessel));
+    },
     [sitzung],
   );
 
@@ -132,19 +153,19 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
             <button
               type="button"
               className="leiste__eintrag"
-              aria-current={zustand.aktivesModul === null ? 'page' : undefined}
+              aria-current={!einstellungen && zustand.aktivesModul === null ? 'page' : undefined}
               onClick={() => waehleModul(null)}
             >
               <Home size={18} strokeWidth={1.75} aria-hidden="true" />
               Übersicht
             </button>
           </li>
-          {alleModule.map((m) => (
+          {module.map((m) => (
             <li key={m.id}>
               <button
                 type="button"
                 className="leiste__eintrag"
-                aria-current={zustand.aktivesModul === m.id ? 'page' : undefined}
+                aria-current={!einstellungen && zustand.aktivesModul === m.id ? 'page' : undefined}
                 onClick={() => waehleModul(m.id)}
               >
                 <m.symbol size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -152,6 +173,19 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
               </button>
             </li>
           ))}
+          {zuschaltbareModule.length > 0 && (
+            <li className="leiste__abgesetzt">
+              <button
+                type="button"
+                className="leiste__eintrag"
+                aria-current={einstellungen ? 'page' : undefined}
+                onClick={() => setEinstellungen(true)}
+              >
+                <Settings size={18} strokeWidth={1.75} aria-hidden="true" />
+                Einstellungen
+              </button>
+            </li>
+          )}
         </ul>
 
         <div className="leiste__fuss">
@@ -181,7 +215,9 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
 
       <main className="arbeit">
         <Suche beiWahl={springe} />
-        {modul ? (
+        {einstellungen ? (
+          <Einstellungen />
+        ) : modul ? (
           <ModulSteuerung
             key={modul.id}
             modul={modul}
@@ -190,7 +226,7 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
             beiSprung={springe}
           />
         ) : (
-          <Uebersicht beiWahl={waehleModul} />
+          <Uebersicht module={module} beiWahl={waehleModul} />
         )}
       </main>
 
@@ -294,7 +330,13 @@ function ModulSteuerung({
   );
 }
 
-function Uebersicht({ beiWahl }: { beiWahl: (id: string) => void }) {
+function Uebersicht({
+  module,
+  beiWahl,
+}: {
+  module: BeliebigesModul[];
+  beiWahl: (id: string) => void;
+}) {
   return (
     <>
       <header className="arbeit__kopf">
@@ -303,14 +345,14 @@ function Uebersicht({ beiWahl }: { beiWahl: (id: string) => void }) {
           Solange kein Modul gewählt ist, sieht der Patient {MARKE.ruhebild}.
         </p>
       </header>
-      {alleModule.length === 0 ? (
+      {module.length === 0 ? (
         <p className="meldung">
           Noch keine Module vorhanden. Ein neues Modul entsteht als Ordner unter{' '}
           <code>src/module/</code> – siehe <code>src/module/_vorlage</code>.
         </p>
       ) : (
         <ul className="modulwahl">
-          {alleModule.map((m) => (
+          {module.map((m) => (
             <li key={m.id}>
               <button type="button" className="modulwahl__eintrag" onClick={() => beiWahl(m.id)}>
                 <m.symbol size={26} strokeWidth={1.5} aria-hidden="true" />
