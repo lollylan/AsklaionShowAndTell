@@ -22,6 +22,7 @@ export const VORGABEN: {
     abschnittS: number;
     abschnittHoechstS: number;
     formate: string;
+    normbefunde: string;
   };
 };
 export function liesEinstellungen(): typeof VORGABEN;

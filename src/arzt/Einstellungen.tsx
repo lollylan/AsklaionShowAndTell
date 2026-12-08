@@ -4,6 +4,7 @@ import { setzeModulAn, useModulAn } from '../kern/zuschaltung';
 import { IST_DEMO } from '../kern/pfad';
 import type { Sitzung } from '../kern/sitzung';
 import { Formate } from '../transkription/Formate';
+import { NormbefundEditor } from '../transkription/NormbefundEditor';
 import { TRANSKRIPTION } from '../transkription/funktion';
 import type { Transkript } from '../transkription/transkription';
 import { Mikrofonwahl } from './Mikrofonwahl';
@@ -49,6 +50,7 @@ export function Einstellungen({ sitzung, transkript }: { sitzung: Sitzung; trans
 
       {!IST_DEMO && <Mikrofonwahl />}
       {transkriptionAn && transkript.verfuegbar && <Formate sitzung={sitzung} transkript={transkript} />}
+      {transkriptionAn && transkript.verfuegbar && <NormbefundEditor sitzung={sitzung} transkript={transkript} />}
     </>
   );
 }

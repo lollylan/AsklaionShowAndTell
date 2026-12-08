@@ -14,7 +14,7 @@
 // Datenschutz: Ton und Text liegen nur im Arbeitsspeicher und gehen nur an Steuerfenster des
 // Raums, nie an den Patientenbildschirm. „Neue Sitzung“ und „Verwerfen“ löschen alles, ein
 // verlassener Raum verliert es mit dem Aufräumen des Relays. Auf der Platte liegen nur die
-// Ausgabeformate (transkription-formate.json).
+// Ausgabeformate (transkription-formate.json) und die Normalbefunde (transkription-normbefunde.json).
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -33,6 +33,7 @@ const VORLAUF_RAHMEN = 10;
 const STILLE_HOECHSTENS = 60;
 
 const HOECHSTENS_FORMATE = 20;
+const HOECHSTENS_NORMBEFUNDE = 24;
 const HOECHSTENS_NOTIZ = 6000;
 
 const ROLLEN_HINWEIS =
@@ -108,6 +109,26 @@ export const VORGABE_FORMATE = [
   },
 ];
 
+/**
+ * Mitgelieferte Normalbefunde (aus Asklaion); die Praxis ändert und ergänzt sie im Arztfenster.
+ * `bild` nennt eine Zeichnung aus src/transkription/Normbefunde.tsx.
+ */
+export const VORGABE_NORMBEFUNDE = [
+  { id: 'herz', name: 'Herz', bild: 'herz', text: 'Cor: Herztöne rein und rhythmisch, keine pathologischen Herzgeräusche.' },
+  { id: 'lunge', name: 'Lunge', bild: 'lunge', text: 'Pulmo: frei, vesikuläres Atemgeräusch beidseits, keine pathologischen Rasselgeräusche.' },
+  { id: 'abdomen', name: 'Abdomen', bild: 'abdomen', text: 'Abdomen: weich, kein Druckschmerz, keine Abwehrspannung, keine Resistenzen.' },
+  { id: 'rachen', name: 'Rachen', bild: 'rachen', text: 'Rachen: reizlos, Schleimhäute feucht und rosig, Tonsillen unauffällig.' },
+  { id: 'ohren', name: 'Ohren', bild: 'ohr', text: 'Ohren: Gehörgänge frei, Trommelfelle beidseits intakt und reizlos, Lichtreflex erhalten.' },
+  { id: 'wirbelsaeule', name: 'Wirbelsäule', bild: 'wirbelsaeule', text: 'Wirbelsäule: im Lot, kein Klopf- oder Druckschmerz.' },
+  { id: 'niere', name: 'Nieren', bild: 'niere', text: 'Nierenlager: beidseits nicht klopfschmerzhaft.' },
+  { id: 'lymphknoten', name: 'Lymphknoten', bild: 'lymphknoten', text: 'Lymphknoten: zervikal und axillär nicht vergrößert tastbar.' },
+  { id: 'beine', name: 'Beine', bild: 'bein', text: 'Beine: keine Ödeme, periphere Pulse beidseits tastbar.' },
+  { id: 'neuro', name: 'Neurologie', bild: 'gehirn', text: 'Neuro: orientierend unauffällig, Pupillen isokor, Stand und Gang sicher.' },
+  { id: 'haut', name: 'Haut', bild: 'haut', text: 'Haut: warm, rosig, Turgor normal.' },
+  { id: 'schilddruese', name: 'Schilddrüse', bild: 'schilddruese', text: 'Schilddrüse: nicht vergrößert, schluckverschieblich, keine Knoten tastbar.' },
+  { id: 'psyche', name: 'Psyche und Allgemeinzustand', bild: 'gesicht', text: 'Psyche/AZ: wach, zu allen Qualitäten orientiert, Allgemeinzustand gut.' },
+];
+
 const alsId = (roh) =>
   String(roh ?? '')
     .toLowerCase()
@@ -130,6 +151,24 @@ function pruefeFormate(roh) {
     formate.push({ id, name, prompt });
   }
   return formate.length ? formate : null;
+}
+
+/** Prüft Normalbefunde aus Datei oder Browser; eine leere Liste ist erlaubt (dann ohne Leiste). */
+function pruefeNormbefunde(roh) {
+  if (!Array.isArray(roh)) return null;
+  const befunde = [];
+  const vergeben = new Set();
+  for (const eintrag of roh.slice(0, HOECHSTENS_NORMBEFUNDE)) {
+    const name = String(eintrag?.name ?? '').trim().slice(0, 40);
+    // Eine Zeile je Befund: Daran erkennt das Arztfenster, ob er in den Notizen steht.
+    const text = String(eintrag?.text ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
+    if (!name || !text) continue;
+    let id = alsId(eintrag.id) || alsId(name) || 'befund';
+    for (let n = 2; vergeben.has(id); n++) id = `${id.replace(/-\d+$/, '')}-${n}`;
+    vergeben.add(id);
+    befunde.push({ id, name, bild: alsId(eintrag.bild), text });
+  }
+  return befunde;
 }
 
 /**
@@ -192,6 +231,19 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
     }
   }
 
+  const befundDatei =
+    einstellungen.normbefunde ||
+    fileURLToPath(new URL('../transkription-normbefunde.json', import.meta.url));
+  let normbefunde = VORGABE_NORMBEFUNDE;
+  if (existsSync(befundDatei)) {
+    try {
+      normbefunde =
+        pruefeNormbefunde(JSON.parse(readFileSync(befundDatei, 'utf8')).normbefunde) ?? VORGABE_NORMBEFUNDE;
+    } catch (fehler) {
+      console.error(`Normalbefunde in ${befundDatei} sind nicht lesbar, es gelten die mitgelieferten: ${fehler.message}`);
+    }
+  }
+
   /** @type {Map<string, any>} */
   const raeume = new Map();
   let dolmetscherHoert = () => false;
@@ -251,6 +303,7 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
     formate,
     dienste: { erkennung: erkennung.url, zusammenfassung: modell.url, modell: modell.modell },
   });
+  const befundNachricht = () => ({ t: 'transkript-normbefunde', normbefunde });
 
   const meldeFehler = (name, raum, text) => {
     raum.fehler = text;
@@ -505,6 +558,7 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
     /** Ein Steuerfenster ist dazugekommen: Formate und Stand nur an dieses Fenster. */
     beiHallo(name, ws) {
       ws.send(JSON.stringify(formatNachricht()));
+      ws.send(JSON.stringify(befundNachricht()));
       ws.send(JSON.stringify(stand(holeRaum(name))));
     },
 
@@ -583,6 +637,26 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
           }
           formate = neu;
           sende(null, formatNachricht());
+          return true;
+        }
+        case 'transkript-normbefunde-setzen': {
+          const neu =
+            nachricht.normbefunde === null ? VORGABE_NORMBEFUNDE : pruefeNormbefunde(nachricht.normbefunde);
+          if (!neu) return true;
+          try {
+            writeFileSync(befundDatei, JSON.stringify({ normbefunde: neu }, null, 2) + '\n', 'utf8');
+          } catch (fehler) {
+            console.error(`Normalbefunde lassen sich nicht speichern (${befundDatei}): ${fehler.message}`);
+            ws.send(
+              JSON.stringify({
+                t: 'transkript-normbefunde-fehler',
+                text: `Der Server kann die Datei nicht schreiben (${befundDatei}).`,
+              }),
+            );
+            return true;
+          }
+          normbefunde = neu;
+          sende(null, befundNachricht());
           return true;
         }
         default:

@@ -80,6 +80,8 @@ export const VORGABEN = {
     abschnittHoechstS: 30,
     /** Datei mit den Ausgabeformaten der Praxis. Leer = transkription-formate.json neben package.json. */
     formate: '',
+    /** Datei mit den Normalbefunden der Praxis. Leer = transkription-normbefunde.json neben package.json. */
+    normbefunde: '',
   },
 };
 

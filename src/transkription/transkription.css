@@ -11,7 +11,7 @@
 
 /* Die rechte Spalte rückt nach unten, damit nichts unter der Steuerung liegt. */
 .arzt[data-transkript='true'] .monitor {
-  padding-top: 76px;
+  padding-top: calc(var(--transkript-hoehe, 48px) + 28px);
 }
 
 .transkript__leiste {
@@ -166,7 +166,7 @@
   display: grid;
   gap: 16px;
   width: min(580px, calc(100vw - 32px));
-  max-height: calc(100vh - 92px);
+  max-height: calc(100vh - var(--transkript-hoehe, 48px) - 44px);
   padding: 18px 20px 16px;
   border: 1px solid var(--linie);
   border-radius: 12px;
@@ -221,34 +221,28 @@
   border-color: var(--petrol);
 }
 
-/* Normalbefunde: je Organ ein kleines Bild; gedrückt heißt, die Zeile steht in den Notizen. */
+/* Normalbefunde: direkt unter der Leiste, je Organ ein kleines Bild. Petrol gefüllt heißt: Der
+   Befund steht in den Notizen. */
 .normbefunde {
+  position: relative;
   display: grid;
-  gap: 6px;
-  /* Rückt an das Notizfeld darunter: Beides gehört zusammen. */
-  margin-bottom: -6px;
-}
-
-.normbefunde__titel {
-  font-family: var(--schrift-text);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-hell);
-}
-
-.normbefunde__reihe {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
   gap: 4px;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  background: var(--flaeche);
+  box-shadow: 0 6px 20px -10px rgb(1 44 55 / 0.35);
 }
 
 .normbefunde__organ {
   display: grid;
   place-items: center;
-  height: 38px;
-  border: 1px solid var(--linie);
+  height: 32px;
+  border: 1px solid transparent;
   border-radius: 8px;
-  background: var(--flaeche);
+  background: none;
   color: var(--petrol);
   transition:
     background-color 160ms var(--raus),
@@ -267,6 +261,7 @@
 }
 
 .normbefunde__organ[aria-pressed='true']:hover:not(:disabled) {
+  border-color: var(--petrol-hell);
   background: var(--petrol-hell);
 }
 
@@ -278,15 +273,25 @@
   opacity: 0.5;
 }
 
+/* Der Wortlaut des Organs unter dem Zeiger, als Schildchen unter der Leiste. */
 .normbefunde__text {
-  min-height: 2.7em;
-  color: var(--text-hell);
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--petrol);
+  color: #fff;
   font-size: 13px;
   line-height: 1.35;
+  pointer-events: none;
 }
 
 .normbefunde__text b {
-  color: var(--text);
+  margin-right: 4px;
 }
 
 .transkript__ergebnis {
@@ -522,6 +527,103 @@
   margin-top: 8px;
 }
 
+/* Normalbefunde pflegen: je Zeile Bild, Name, Wortlaut. */
+.befundliste {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.befundliste__zeile {
+  display: grid;
+  grid-template-columns: 42px minmax(110px, 0.32fr) minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.befundliste__zeile input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+}
+
+.befundliste__zeile input:focus-visible {
+  border-color: var(--petrol);
+}
+
+.befundliste__name {
+  font-weight: 700;
+}
+
+.befundliste__bild,
+.befundliste__bilder button,
+.befundliste__knoepfe button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--petrol);
+}
+
+.befundliste__bild {
+  width: 42px;
+  height: 42px;
+}
+
+.befundliste__bild:hover,
+.befundliste__bild[aria-expanded='true'],
+.befundliste__bilder button:hover,
+.befundliste__knoepfe button:hover:not(:disabled) {
+  border-color: var(--petrol);
+  background: var(--petrol-hauch);
+}
+
+.befundliste__knoepfe {
+  display: flex;
+  gap: 4px;
+}
+
+.befundliste__knoepfe button {
+  width: 34px;
+  height: 34px;
+  border-color: transparent;
+  background: none;
+}
+
+.befundliste__knoepfe button:disabled {
+  color: #b5bfc8;
+}
+
+.befundliste__bilder {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--petrol-hauch);
+}
+
+.befundliste__bilder button {
+  width: 38px;
+  height: 38px;
+}
+
+.befundliste__bilder button[aria-pressed='true'] {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
 /* Schmale Fenster: Die rechte Spalte liegt dann unten, oben rechts ist die Arbeitsfläche. */
 @media (max-width: 1100px) {
   .arzt[data-transkript='true'] .monitor {
@@ -529,11 +631,21 @@
   }
 
   .arzt[data-transkript='true'] .arbeit {
-    padding-top: 76px;
+    padding-top: calc(var(--transkript-hoehe, 48px) + 28px);
   }
 
   .formate {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .befundliste__zeile {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+  }
+
+  .befundliste__wortlaut {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
   }
 }
 

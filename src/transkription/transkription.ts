@@ -15,6 +15,15 @@ export interface Format {
   prompt: string;
 }
 
+/** Ein Normalbefund zum Anklicken: Der Text kommt als Zeile in die Notizen. */
+export interface Normbefund {
+  id: string;
+  name: string;
+  /** Schlüssel einer Zeichnung aus Normbefunde.tsx. */
+  bild: string;
+  text: string;
+}
+
 export type Lage = 'aus' | 'laeuft' | 'pause' | 'schreibt' | 'fertig';
 
 export interface Transkript {
@@ -39,6 +48,9 @@ export interface Transkript {
   dienste: { erkennung: string; zusammenfassung: string; modell: string } | null;
   /** Meldung nach dem Speichern der Formate, null = hat geklappt. */
   formatFehler: string | null;
+  /** Die Normalbefunde der Praxis, in der Reihenfolge der Leiste. */
+  normbefunde: Normbefund[];
+  normbefundFehler: string | null;
 }
 
 const LEER: Transkript = {
@@ -55,6 +67,8 @@ const LEER: Transkript = {
   formate: [],
   dienste: null,
   formatFehler: null,
+  normbefunde: [],
+  normbefundFehler: null,
 };
 
 /** Die Mitschrift dieses Raums, laufend aktualisiert. */
@@ -92,6 +106,10 @@ export function useTranskript(sitzung: Sitzung): Transkript {
               };
             case 'transkript-formate-fehler':
               return { ...alt, formatFehler: String(n.text ?? '') };
+            case 'transkript-normbefunde':
+              return { ...alt, normbefunde: (n.normbefunde as Normbefund[]) ?? [], normbefundFehler: null };
+            case 'transkript-normbefunde-fehler':
+              return { ...alt, normbefundFehler: String(n.text ?? '') };
             default:
               return alt;
           }

@@ -23,8 +23,9 @@ const fuerZwischenablage = (text: string) =>
 
 /**
  * Die Steuerung des Transkriptionsassistenten: immer oben rechts im Arztfenster, egal welches
- * Modul offen ist. Die Leiste zeigt Stand und die Knöpfe für Start, Pause und Beenden; das
- * Blatt darunter (aufklappbar) Format, Notizen, Mitschrift und die fertige Dokumentation.
+ * Modul offen ist. Die Leiste zeigt Stand und die Knöpfe für Start, Pause und Beenden; darunter
+ * die Normalbefunde zum Anklicken; das aufklappbare Blatt zeigt Format, Notizen, Mitschrift und
+ * die fertige Dokumentation.
  */
 export function TranskriptSteuerung({
   sitzung,
@@ -131,6 +132,23 @@ export function TranskriptSteuerung({
     sitzung.sende({ t: 'transkript-leeren' });
   };
 
+  // Die Steuerung ist mit der Leiste der Normalbefunde verschieden hoch (je nach Zahl der
+  // Organe): Die Seite darunter rückt um genau diese Höhe nach unten.
+  const kasten = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = kasten.current;
+    if (!el) return;
+    const wurzel = document.documentElement;
+    const messe = () => wurzel.style.setProperty('--transkript-hoehe', `${el.offsetHeight}px`);
+    const beobachter = new ResizeObserver(messe);
+    beobachter.observe(el);
+    messe();
+    return () => {
+      beobachter.disconnect();
+      wurzel.style.removeProperty('--transkript-hoehe');
+    };
+  }, []);
+
   const [wunsch, setWunsch] = useState('');
   const blattId = useId();
   const startet = nimmtAuf && lage !== 'laeuft';
@@ -149,7 +167,7 @@ export function TranskriptSteuerung({
   const etwasDa = lage !== 'aus' || transkript.text !== '' || notiz !== '';
 
   return (
-    <section className="transkript" data-lage={startet ? 'startet' : lage} aria-label="Transkriptionsassistent">
+    <section ref={kasten} className="transkript" data-lage={startet ? 'startet' : lage} aria-label="Transkriptionsassistent">
       <div className="transkript__leiste">
         <span className="transkript__stand" role="status">
           {meldung && !offen && (
@@ -234,6 +252,16 @@ export function TranskriptSteuerung({
         </span>
       </div>
 
+      <Normbefunde
+        befunde={transkript.normbefunde}
+        notiz={notiz}
+        gesperrt={lage === 'schreibt'}
+        setze={(aendere) => {
+          getippt.current = true;
+          setNotiz(aendere);
+        }}
+      />
+
       {offen && (
         <div className="transkript__blatt" id={blattId}>
           {meldung && (
@@ -306,15 +334,6 @@ export function TranskriptSteuerung({
               )}
             </div>
           )}
-
-          <Normbefunde
-            notiz={notiz}
-            gesperrt={lage === 'schreibt'}
-            setze={(aendere) => {
-              getippt.current = true;
-              setNotiz(aendere);
-            }}
-          />
 
           <label className="transkript__feld">
             <span>Kontext und Notizen</span>

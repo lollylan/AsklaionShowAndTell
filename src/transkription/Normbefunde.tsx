@@ -1,18 +1,32 @@
-// Normalbefunde zum Anklicken (aus dem Medical Scribe Asklaion): Ein Klick auf ein Organ setzt
-// dessen unauffälligen Untersuchungsbefund als Zeile in „Kontext und Notizen“, ein zweiter nimmt
-// sie wieder heraus. Die Zeile steht sichtbar im Notizfeld, lässt sich dort ändern und geht mit
-// den Notizen an das Sprachmodell – der Server braucht dafür nichts Eigenes.
+// Normalbefunde zum Anklicken (aus dem Medical Scribe Asklaion): Unter der Steuerung steht je
+// Organ ein kleines Bild. Ein Klick setzt dessen unauffälligen Befund als Zeile in „Kontext und
+// Notizen“ (das Bild wird grün), ein zweiter nimmt sie wieder heraus. Die Zeile steht sichtbar im
+// Notizfeld, lässt sich dort ändern und geht mit den Notizen an das Sprachmodell.
+//
+// Welche Organe es gibt und was sie sagen, pflegt die Praxis in den Einstellungen
+// (NormbefundEditor.tsx); gespeichert wird am Server (server/transkription.mjs).
 
 import { useState, type ReactNode } from 'react';
-import { Bean, Brain, Ear, Heart, Smile } from 'lucide-react';
-
-interface Normbefund {
-  id: string;
-  name: string;
-  /** Die Zeile, wie sie in den Notizen und später im Befund steht. */
-  text: string;
-  bild: ReactNode;
-}
+import {
+  Activity,
+  Baby,
+  Bean,
+  Bone,
+  Brain,
+  Droplet,
+  Ear,
+  Eye,
+  Footprints,
+  Hand,
+  Heart,
+  PersonStanding,
+  Smile,
+  Stethoscope,
+  Thermometer,
+  Weight,
+  Wind,
+} from 'lucide-react';
+import type { Normbefund } from './transkription';
 
 /** Eigene Zeichnung im Strich der übrigen Symbole (24er Raster, runde Enden). */
 function Bild({ children }: { children: ReactNode }) {
@@ -35,17 +49,11 @@ function Bild({ children }: { children: ReactNode }) {
 
 const fertig = { size: 22, strokeWidth: 1.75, 'aria-hidden': true } as const;
 
-export const NORMBEFUNDE: Normbefund[] = [
-  {
-    id: 'herz',
-    name: 'Herz',
-    text: 'Cor: Herztöne rein und rhythmisch, keine pathologischen Herzgeräusche.',
-    bild: <Heart {...fertig} />,
-  },
-  {
-    id: 'lunge',
+/** Die Zeichnungen, aus denen die Praxis je Befund eine wählt. */
+export const BILDER: Record<string, { name: string; bild: ReactNode }> = {
+  herz: { name: 'Herz', bild: <Heart {...fertig} /> },
+  lunge: {
     name: 'Lunge',
-    text: 'Pulmo: frei, vesikuläres Atemgeräusch beidseits, keine pathologischen Rasselgeräusche.',
     bild: (
       <Bild>
         <path d="M12 3.5v8" />
@@ -55,10 +63,8 @@ export const NORMBEFUNDE: Normbefund[] = [
       </Bild>
     ),
   },
-  {
-    id: 'abdomen',
-    name: 'Abdomen',
-    text: 'Abdomen: weich, kein Druckschmerz, keine Abwehrspannung, keine Resistenzen.',
+  abdomen: {
+    name: 'Bauch',
     bild: (
       <Bild>
         <path d="M7 3c0 3.5 1.2 5 1.2 9S7 17.5 7 21" />
@@ -67,10 +73,8 @@ export const NORMBEFUNDE: Normbefund[] = [
       </Bild>
     ),
   },
-  {
-    id: 'rachen',
+  rachen: {
     name: 'Rachen',
-    text: 'Rachen: reizlos, Schleimhäute feucht und rosig, Tonsillen unauffällig.',
     bild: (
       <Bild>
         <ellipse cx="12" cy="12" rx="8.5" ry="7" />
@@ -79,16 +83,8 @@ export const NORMBEFUNDE: Normbefund[] = [
       </Bild>
     ),
   },
-  {
-    id: 'ohren',
-    name: 'Ohren',
-    text: 'Ohren: Gehörgänge frei, Trommelfelle beidseits intakt und reizlos, Lichtreflex erhalten.',
-    bild: <Ear {...fertig} />,
-  },
-  {
-    id: 'wirbelsaeule',
+  wirbelsaeule: {
     name: 'Wirbelsäule',
-    text: 'Wirbelsäule: im Lot, kein Klopf- oder Druckschmerz.',
     bild: (
       <Bild>
         <rect x="8" y="2.5" width="7" height="3.4" rx="1.2" />
@@ -98,16 +94,8 @@ export const NORMBEFUNDE: Normbefund[] = [
       </Bild>
     ),
   },
-  {
-    id: 'niere',
-    name: 'Nieren',
-    text: 'Nierenlager: beidseits nicht klopfschmerzhaft.',
-    bild: <Bean {...fertig} />,
-  },
-  {
-    id: 'lymphknoten',
+  lymphknoten: {
     name: 'Lymphknoten',
-    text: 'Lymphknoten: zervikal und axillär nicht vergrößert tastbar.',
     bild: (
       <Bild>
         <circle cx="6" cy="6" r="2.6" />
@@ -117,26 +105,16 @@ export const NORMBEFUNDE: Normbefund[] = [
       </Bild>
     ),
   },
-  {
-    id: 'beine',
-    name: 'Beine',
-    text: 'Beine: keine Ödeme, periphere Pulse beidseits tastbar.',
+  bein: {
+    name: 'Bein',
     bild: (
       <Bild>
         <path d="M9 3v9l-1 5.3c-.3 1.6.6 2.7 2.1 2.7h7.1c1 0 1.6-.6 1.6-1.4 0-1-.8-1.7-2-2L14 16V3" />
       </Bild>
     ),
   },
-  {
-    id: 'neuro',
-    name: 'Neurologie',
-    text: 'Neuro: orientierend unauffällig, Pupillen isokor, Stand und Gang sicher.',
-    bild: <Brain {...fertig} />,
-  },
-  {
-    id: 'haut',
+  haut: {
     name: 'Haut',
-    text: 'Haut: warm, rosig, Turgor normal.',
     bild: (
       <Bild>
         <path d="M3 8.5c3-2 6 2 9 0s6-2 9 0" />
@@ -146,10 +124,8 @@ export const NORMBEFUNDE: Normbefund[] = [
       </Bild>
     ),
   },
-  {
-    id: 'schilddruese',
+  schilddruese: {
     name: 'Schilddrüse',
-    text: 'Schilddrüse: nicht vergrößert, schluckverschieblich, keine Knoten tastbar.',
     bild: (
       <Bild>
         <ellipse cx="7.3" cy="12" rx="3.2" ry="6.8" transform="rotate(-12 7.3 12)" />
@@ -158,13 +134,26 @@ export const NORMBEFUNDE: Normbefund[] = [
       </Bild>
     ),
   },
-  {
-    id: 'psyche',
-    name: 'Psyche und Allgemeinzustand',
-    text: 'Psyche/AZ: wach, zu allen Qualitäten orientiert, Allgemeinzustand gut.',
-    bild: <Smile {...fertig} />,
-  },
-];
+  ohr: { name: 'Ohr', bild: <Ear {...fertig} /> },
+  niere: { name: 'Niere', bild: <Bean {...fertig} /> },
+  gehirn: { name: 'Gehirn', bild: <Brain {...fertig} /> },
+  gesicht: { name: 'Gesicht', bild: <Smile {...fertig} /> },
+  auge: { name: 'Auge', bild: <Eye {...fertig} /> },
+  hand: { name: 'Hand', bild: <Hand {...fertig} /> },
+  knochen: { name: 'Knochen', bild: <Bone {...fertig} /> },
+  puls: { name: 'Puls', bild: <Activity {...fertig} /> },
+  stethoskop: { name: 'Stethoskop', bild: <Stethoscope {...fertig} /> },
+  thermometer: { name: 'Thermometer', bild: <Thermometer {...fertig} /> },
+  tropfen: { name: 'Tropfen', bild: <Droplet {...fertig} /> },
+  fuesse: { name: 'Füße', bild: <Footprints {...fertig} /> },
+  gestalt: { name: 'Gestalt', bild: <PersonStanding {...fertig} /> },
+  kind: { name: 'Kind', bild: <Baby {...fertig} /> },
+  gewicht: { name: 'Gewicht', bild: <Weight {...fertig} /> },
+  atem: { name: 'Atem', bild: <Wind {...fertig} /> },
+};
+
+/** Unbekannter Schlüssel (ältere Datei, von Hand geändert): das Stethoskop. */
+export const bildVon = (schluessel: string) => (BILDER[schluessel] ?? BILDER.stethoskop).bild;
 
 const zeilen = (notiz: string) => notiz.split('\n');
 const steht = (notiz: string, text: string) => zeilen(notiz).some((z) => z.trim() === text);
@@ -181,10 +170,12 @@ function schalte(notiz: string, text: string): string {
 }
 
 export function Normbefunde({
+  befunde,
   notiz,
   setze,
   gesperrt,
 }: {
+  befunde: Normbefund[];
   notiz: string;
   /** Bekommt die Änderung als Funktion, damit schnelle Klicke hintereinander alle zählen. */
   setze: (aendere: (notiz: string) => string) => void;
@@ -192,37 +183,32 @@ export function Normbefunde({
 }) {
   /** Das Organ unter dem Zeiger: Sein Befund steht zum Nachlesen unter der Reihe. */
   const [gezeigt, setGezeigt] = useState<Normbefund | null>(null);
+  if (!befunde.length) return null;
 
   return (
     <div className="normbefunde" role="group" aria-label="Normalbefunde" onMouseLeave={() => setGezeigt(null)}>
-      <span className="normbefunde__titel">Normalbefunde</span>
-      <div className="normbefunde__reihe">
-        {NORMBEFUNDE.map((befund) => (
-          <button
-            key={befund.id}
-            type="button"
-            className="normbefunde__organ"
-            aria-pressed={steht(notiz, befund.text)}
-            aria-label={`${befund.name} unauffällig: ${befund.text}`}
-            disabled={gesperrt}
-            onClick={() => setze((alt) => schalte(alt, befund.text))}
-            onMouseEnter={() => setGezeigt(befund)}
-            onFocus={() => setGezeigt(befund)}
-            onBlur={() => setGezeigt(null)}
-          >
-            {befund.bild}
-          </button>
-        ))}
-      </div>
-      <p className="normbefunde__text" aria-hidden="true">
-        {gezeigt ? (
-          <>
-            <b>{gezeigt.name}</b> {gezeigt.text}
-          </>
-        ) : (
-          'Organ anklicken: Der unauffällige Befund kommt in die Notizen, ein zweiter Klick nimmt ihn heraus.'
-        )}
-      </p>
+      {befunde.map((befund) => (
+        <button
+          key={befund.id}
+          type="button"
+          className="normbefunde__organ"
+          aria-pressed={steht(notiz, befund.text)}
+          aria-label={`${befund.name} unauffällig: ${befund.text}`}
+          disabled={gesperrt}
+          onClick={() => setze((alt) => schalte(alt, befund.text))}
+          onMouseEnter={() => setGezeigt(befund)}
+          onFocus={() => setGezeigt(befund)}
+          onBlur={() => setGezeigt(null)}
+        >
+          {bildVon(befund.bild)}
+        </button>
+      ))}
+      {gezeigt && (
+        <p className="normbefunde__text" aria-hidden="true">
+          {!gezeigt.text.startsWith(gezeigt.name) && <b>{gezeigt.name}</b>}
+          {gezeigt.text}
+        </p>
+      )}
     </div>
   );
 }
