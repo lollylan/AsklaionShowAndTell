@@ -7,6 +7,7 @@ import { Fehlergrenze } from '../kern/Fehlergrenze';
 import { useUebersetzung } from '../sprachen/uebersetzer';
 import { BUEHNE_BREITE, BUEHNE_HOEHE, Leinwand } from './Leinwand';
 import { Ruhebild } from './Ruhebild';
+import { Einblendungen } from './Einblendungen';
 
 interface Props {
   zustand: SitzungsZustand;
@@ -52,6 +53,7 @@ export function BuehnenInhalt({ zustand, vorschau, beiFehlend, beiAenderung }: P
           aria-hidden="true"
         />
       )}
+      <Einblendungen zustand={zustand} vorschau={vorschau} inhalt={raum} />
     </Leinwand>
   );
 }
