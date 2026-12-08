@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { Sitzung } from '../kern/sitzung';
 import { alsDauer, useAufnahme, useFormatwahl, type Transkript } from './transkription';
+import { Normbefunde } from './Normbefunde';
 
 /** Praxisprogramme unter Windows erwarten Zeilenenden mit Wagenrücklauf. */
 const fuerZwischenablage = (text: string) =>
@@ -305,6 +306,15 @@ export function TranskriptSteuerung({
               )}
             </div>
           )}
+
+          <Normbefunde
+            notiz={notiz}
+            gesperrt={lage === 'schreibt'}
+            setze={(aendere) => {
+              getippt.current = true;
+              setNotiz(aendere);
+            }}
+          />
 
           <label className="transkript__feld">
             <span>Kontext und Notizen</span>

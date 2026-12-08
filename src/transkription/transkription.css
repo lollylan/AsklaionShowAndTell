@@ -221,6 +221,74 @@
   border-color: var(--petrol);
 }
 
+/* Normalbefunde: je Organ ein kleines Bild; gedrückt heißt, die Zeile steht in den Notizen. */
+.normbefunde {
+  display: grid;
+  gap: 6px;
+  /* Rückt an das Notizfeld darunter: Beides gehört zusammen. */
+  margin-bottom: -6px;
+}
+
+.normbefunde__titel {
+  font-family: var(--schrift-text);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-hell);
+}
+
+.normbefunde__reihe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+  gap: 4px;
+}
+
+.normbefunde__organ {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--petrol);
+  transition:
+    background-color 160ms var(--raus),
+    border-color 160ms var(--raus);
+}
+
+.normbefunde__organ:hover:not(:disabled) {
+  border-color: var(--petrol);
+  background: var(--petrol-hauch);
+}
+
+.normbefunde__organ[aria-pressed='true'] {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
+.normbefunde__organ[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--petrol-hell);
+}
+
+.normbefunde__organ:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+.normbefunde__organ:disabled {
+  opacity: 0.5;
+}
+
+.normbefunde__text {
+  min-height: 2.7em;
+  color: var(--text-hell);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.normbefunde__text b {
+  color: var(--text);
+}
+
 .transkript__ergebnis {
   display: grid;
   gap: 10px;

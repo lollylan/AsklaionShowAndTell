@@ -43,7 +43,8 @@ const ROLLEN_HINWEIS =
   '- Die Erkennung kann Wörter verwechseln; korrigiere offensichtliche Fehler nach bestem Wissen, ' +
   'besonders bei Medikamentennamen.\n' +
   '- Ein vorangestellter Abschnitt „Kontext und Notizen“ stammt direkt vom Arzt, ist verlässlich ' +
-  'und hat Vorrang vor dem Transkript.\n\n';
+  'und hat Vorrang vor dem Transkript. Stehen dort Untersuchungsbefunde (etwa „Pulmo: frei, …“), ' +
+  'hat der Arzt sie erhoben; sie gehören vollständig in den Befund.\n\n';
 
 const SCHLUSS =
   'Weitere Anforderungen:\n' +
