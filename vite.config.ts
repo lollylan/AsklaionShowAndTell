@@ -24,10 +24,10 @@ function syncRelay(): Plugin {
     name: 'aufklaerung-sync-relay',
     configureServer(server) {
       if (server.httpServer)
-        haengeRelayAn(server.httpServer as HttpServer, { dolmetscher: liesEinstellungen().dolmetscher });
+        haengeRelayAn(server.httpServer as HttpServer, liesEinstellungen());
     },
     configurePreviewServer(server) {
-      haengeRelayAn(server.httpServer as HttpServer, { dolmetscher: liesEinstellungen().dolmetscher });
+      haengeRelayAn(server.httpServer as HttpServer, liesEinstellungen());
     },
   };
 }

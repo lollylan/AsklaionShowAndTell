@@ -70,7 +70,7 @@ const alsKuerzel = (roh) => {
 };
 
 // Was Whisper bei Stille oder Rauschen gern erfindet (Abspann-Texte aus den Trainingsvideos).
-const ERFUNDEN = [
+export const ERFUNDEN = [
   /untertitel/i,
   /amara\.org/i,
   /vielen dank f(ü|ue)rs zusch/i,
@@ -89,7 +89,7 @@ const ERFUNDEN = [
   /^[^\p{L}\p{N}]*$/u,
 ];
 
-function alsWav(pcm) {
+export function alsWav(pcm) {
   const kopf = Buffer.alloc(44);
   const laenge = pcm.length * 2;
   kopf.write('RIFF', 0);
@@ -107,13 +107,13 @@ function alsWav(pcm) {
   return Buffer.concat([kopf, Buffer.from(pcm.buffer, pcm.byteOffset, laenge)]);
 }
 
-function verbinde(rahmen) {
+export function verbinde(rahmen) {
   const ganz = new Int16Array(rahmen.length * RAHMEN);
   rahmen.forEach((r, i) => ganz.set(r, i * RAHMEN));
   return ganz;
 }
 
-async function hole(url, optionen, zeitMs) {
+export async function hole(url, optionen, zeitMs) {
   const antwort = await fetch(url, { ...optionen, signal: AbortSignal.timeout(zeitMs) });
   if (!antwort.ok) {
     const text = await antwort.text().catch(() => '');
@@ -125,8 +125,10 @@ async function hole(url, optionen, zeitMs) {
 /**
  * @param {typeof import('./einstellungen.mjs').VORGABEN.dolmetscher} einstellungen
  * @param {(raum: string, nachricht: object) => void} sende  an alle Fenster des Raums
+ * @param {(raum: string, zeile: any, weg: boolean) => void} [beiZeile]  jede neue, geänderte oder
+ *   entfernte Äußerung – so schreibt der Transkriptionsassistent mit, ohne selbst zu erkennen
  */
-export function erzeugeDolmetscher(einstellungen, sende) {
+export function erzeugeDolmetscher(einstellungen, sende, beiZeile) {
   const { erkennung, uebersetzung } = einstellungen;
   const pauseRahmen = Math.max(8, Math.round(einstellungen.pauseMs / RAHMEN_MS));
   const hoechstRahmen = Math.round(einstellungen.hoechstdauerMs / RAHMEN_MS);
@@ -220,12 +222,16 @@ export function erzeugeDolmetscher(einstellungen, sende) {
     sende(name, { t: 'sprache-fehler', text });
   };
 
-  const sendeZeile = (name, zeile) => sende(name, { t: 'sprache-zeile', zeile });
+  const sendeZeile = (name, zeile) => {
+    sende(name, { t: 'sprache-zeile', zeile });
+    beiZeile?.(name, zeile, false);
+  };
 
   const entferne = (name, raum, zeile) => {
     raum.zeilen = raum.zeilen.filter((z) => z !== zeile);
     raum.ton.delete(zeile.id);
     sende(name, { t: 'sprache-weg', id: zeile.id });
+    beiZeile?.(name, zeile, true);
   };
 
   /** Erkennen (nacheinander je Raum), dann übersetzen (darf die nächste Erkennung überholen). */
@@ -397,6 +403,9 @@ export function erzeugeDolmetscher(einstellungen, sende) {
   };
 
   return {
+    /** Hört in diesem Raum gerade ein Mikrofon für den Dolmetscher mit? */
+    hoert: (name) => Boolean(raeume.get(name)?.mikro),
+
     /** Ein Fenster ist dazugekommen: aktuellen Stand nur an dieses Fenster. */
     beiHallo(name, ws) {
       ws.send(JSON.stringify(stand(hole_(name))));

@@ -11,9 +11,12 @@
 import { useSyncExternalStore } from 'react';
 import type { BeliebigesModul } from './typen';
 
+/** Was sich zuschalten lässt: ein Modul oder eine Zusatzfunktion ohne eigene Bühne. */
+type Zuschaltbares = Pick<BeliebigesModul, 'id' | 'zuschaltbar'>;
+
 const PRAEFIX = 'aufklaerung.modul.';
 
-function lies(modul: BeliebigesModul): boolean {
+function lies(modul: Zuschaltbares): boolean {
   if (!modul.zuschaltbar) return true;
   try {
     const roh = localStorage.getItem(PRAEFIX + modul.id);
@@ -27,7 +30,7 @@ function lies(modul: BeliebigesModul): boolean {
 
 // Stand je Modul-id; für Module ohne `zuschaltbar` steht nichts drin (= immer an).
 const stand = new Map<string, boolean>();
-const vorgaben = new Map<string, BeliebigesModul>();
+const vorgaben = new Map<string, Zuschaltbares>();
 let fassung = 0;
 const hoerer = new Set<() => void>();
 const melde = () => {
@@ -35,8 +38,8 @@ const melde = () => {
   hoerer.forEach((h) => h());
 };
 
-/** Vom Register einmal aufgerufen, sobald alle Module bekannt sind. */
-export function meldeZuschaltbare(module: BeliebigesModul[]) {
+/** Vom Register einmal aufgerufen, sobald alle Module und Zusatzfunktionen bekannt sind. */
+export function meldeZuschaltbare(module: Zuschaltbares[]) {
   for (const modul of module) {
     if (!modul.zuschaltbar) continue;
     vorgaben.set(modul.id, modul);

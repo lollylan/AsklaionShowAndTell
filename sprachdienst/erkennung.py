@@ -9,9 +9,12 @@
 #   "faster-whisper>=1.1; sys_platform != 'darwin' or platform_machine != 'arm64'",
 # ]
 # ///
-"""Spracherkennung für den Dolmetscher (server/sprache.mjs).
+"""Spracherkennung für Dolmetscher und Transkriptionsassistent.
 
-Ein kleiner Dienst, der Whisper lädt und Sprachschnipsel in Text verwandelt. Start:
+Ein kleiner Dienst, der Whisper lädt und Sprachschnipsel in Text verwandelt – einmal für
+alle, die im Haus mithören: den Dolmetscher (server/sprache.mjs), den
+Transkriptionsassistenten (server/transkription.mjs) und jeden weiteren Dienst der Praxis,
+der dieselbe Schnittstelle anspricht. So liegt das Modell nur einmal im Speicher. Start:
 
     uv run sprachdienst/erkennung.py
 
@@ -20,9 +23,11 @@ uv besorgt Python und alle Pakete selbst. Beim ersten Start wird das Modell gela
 auf allen anderen Rechnern faster-whisper (mit NVIDIA-Karte auf der Karte, sonst im Prozessor).
 
 Die Schnittstelle ist die übliche von OpenAI (POST /v1/audio/transcriptions), damit sich
-stattdessen jeder andere Whisper-Server eintragen lässt. Eine Erweiterung gibt es: das Feld
-`languages` (z. B. "de,fr") beschränkt die Spracherkennung auf diese Sprachen. Daran erkennt
-der Dolmetscher, ob Arzt oder Patient gesprochen hat.
+stattdessen jeder andere Whisper-Server eintragen lässt. Zwei Erweiterungen gibt es: Das Feld
+`languages` (z. B. "de,fr") beschränkt die Spracherkennung auf diese Sprachen; daran erkennt
+der Dolmetscher, ob Arzt oder Patient gesprochen hat. Und `segmente=1` liefert zusätzlich die
+ungefilterten Abschnitte mit ihren Sicherheitswerten, `woerter=1` dazu jedes Wort mit seiner
+Wahrscheinlichkeit; damit kann ein Aufrufer erfundene Floskeln selbst aussortieren.
 
 Es wird nichts gespeichert und nichts protokolliert: Ton rein, Text raus.
 
@@ -97,7 +102,7 @@ class MlxWhisper:
         _, wahrscheinlich = self._modell.detect_language(mel)
         return max(erlaubt, key=lambda code: wahrscheinlich.get(code, 0.0))
 
-    def erkenne(self, ton: np.ndarray, sprache: str | None, hinweis: str | None):
+    def erkenne(self, ton: np.ndarray, sprache: str | None, hinweis: str | None, woerter: bool = False):
         ergebnis = self._mlx_whisper.transcribe(
             ton,
             path_or_hf_repo=MODELL,
@@ -105,14 +110,22 @@ class MlxWhisper:
             initial_prompt=hinweis,
             condition_on_previous_text=False,
             temperature=0.0,
+            word_timestamps=woerter,
             verbose=None,
         )
-        teile = [
-            s["text"]
+        segmente = [
+            {
+                "text": s["text"],
+                "no_speech_prob": float(s.get("no_speech_prob", 0.0)),
+                "avg_logprob": float(s.get("avg_logprob", 0.0)),
+                "words": [
+                    {"word": w["word"], "probability": float(w["probability"])}
+                    for w in s.get("words", [])
+                ],
+            }
             for s in ergebnis.get("segments", [])
-            if not (s.get("no_speech_prob", 0) > 0.6 and s.get("avg_logprob", 0) < -1.0)
         ]
-        return "".join(teile).strip(), ergebnis.get("language") or sprache or ""
+        return segmente, ergebnis.get("language") or sprache or ""
 
 
 class FasterWhisper:
@@ -131,17 +144,35 @@ class FasterWhisper:
         wahrscheinlich = dict(alle)
         return max(erlaubt, key=lambda code: wahrscheinlich.get(code, 0.0))
 
-    def erkenne(self, ton: np.ndarray, sprache: str | None, hinweis: str | None):
-        segmente, info = self._modell.transcribe(
+    def erkenne(self, ton: np.ndarray, sprache: str | None, hinweis: str | None, woerter: bool = False):
+        roh, info = self._modell.transcribe(
             ton,
             language=sprache,
             initial_prompt=hinweis,
             condition_on_previous_text=False,
             temperature=0.0,
             beam_size=5,
+            word_timestamps=woerter,
         )
-        text = "".join(s.text for s in segmente if s.no_speech_prob <= 0.6 or s.avg_logprob >= -1.0)
-        return text.strip(), info.language
+        segmente = [
+            {
+                "text": s.text,
+                "no_speech_prob": float(s.no_speech_prob),
+                "avg_logprob": float(s.avg_logprob),
+                "words": [
+                    {"word": w.word, "probability": float(w.probability)} for w in (s.words or [])
+                ],
+            }
+            for s in roh
+        ]
+        return segmente, info.language
+
+
+def als_text(segmente: list[dict]) -> str:
+    """Abschnitte, die Whisper selbst für Stille hält und nur geraten hat, bleiben weg."""
+    return "".join(
+        s["text"] for s in segmente if not (s["no_speech_prob"] > 0.6 and s["avg_logprob"] < -1.0)
+    ).strip()
 
 
 print(f"Lade Whisper-Modell {MODELL} … (beim ersten Mal dauert das einige Minuten)", flush=True)
@@ -164,6 +195,8 @@ def transkribiere(
     language: str | None = Form(None),
     languages: str | None = Form(None),
     prompt: str | None = Form(None),
+    segmente: bool = Form(False),
+    woerter: bool = Form(False),
     # Von OpenAI-Clients mitgeschickt, hier ohne Bedeutung:
     model: str | None = Form(None),
     response_format: str | None = Form(None),
@@ -171,7 +204,7 @@ def transkribiere(
     ton = lies_wav(file.file.read())
     dauer = len(ton) / ABTASTRATE
     if dauer < 0.2:
-        return {"text": "", "language": language or "", "duration": dauer}
+        return {"text": "", "language": language or "", "duration": dauer, "segments": []}
 
     with sperre:
         sprache = language or None
@@ -180,9 +213,12 @@ def transkribiere(
             sprache = erlaubt[0]
         elif not sprache and erlaubt:
             sprache = whisper.waehle_sprache(ton, erlaubt)
-        text, erkannt = whisper.erkenne(ton, sprache, prompt or None)
+        teile, erkannt = whisper.erkenne(ton, sprache, prompt or None, woerter)
 
-    return {"text": text, "language": erkannt, "duration": dauer}
+    antwort = {"text": als_text(teile), "language": erkannt, "duration": dauer}
+    if segmente or woerter:
+        antwort["segments"] = teile
+    return antwort
 
 
 if __name__ == "__main__":

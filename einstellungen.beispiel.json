@@ -18,5 +18,20 @@
     },
     "pauseMs": 700,
     "hoechstdauerMs": 25000
+  },
+  "transkription": {
+    "an": true,
+    "erkennung": null,
+    "zusammenfassung": {
+      "url": "http://127.0.0.1:11434/api/chat",
+      "modell": "gemma4:12b",
+      "schluessel": "",
+      "kontext": 16384,
+      "temperatur": 0.2,
+      "zusatz": { "think": false }
+    },
+    "abschnittS": 20,
+    "abschnittHoechstS": 30,
+    "formate": ""
   }
 }

@@ -7,5 +7,21 @@ export const VORGABEN: {
     pauseMs: number;
     hoechstdauerMs: number;
   };
+  transkription: {
+    an: boolean;
+    erkennung: { url: string; modell: string; schluessel: string } | null;
+    zusammenfassung: {
+      url: string;
+      modell: string;
+      schluessel: string;
+      kontext: number;
+      temperatur: number;
+      zusatz: Record<string, unknown>;
+    };
+    hinweis: string;
+    abschnittS: number;
+    abschnittHoechstS: number;
+    formate: string;
+  };
 };
 export function liesEinstellungen(): typeof VORGABEN;

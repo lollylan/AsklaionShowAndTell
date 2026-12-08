@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Startet die Aufklaerung auf dem Mac per Doppelklick: baut die App, startet die
-# Spracherkennung fuer den Dolmetscher (falls uv vorhanden ist), weckt Ollama und oeffnet
+# Spracherkennung fuer Dolmetscher, Transkriptionsassistent und Roboter (falls uv vorhanden
+# ist), weckt Ollama und oeffnet
 # die Steuerung im Browser. Beenden: dieses Fenster schliessen oder Strg+C.
 #
 # Fuer das Praxisnetz (andere Geraete duerfen zugreifen) im Terminal starten mit:
@@ -26,7 +27,7 @@ if [ ! -d node_modules ]; then
 fi
 npm run build || fehler "Der Build hat nicht geklappt (Meldung oben)."
 
-# ---- Dolmetscher: Spracherkennung und Uebersetzung (beides freiwillig) ----
+# ---- Dolmetscher und Transkriptionsassistent: Spracherkennung und Sprachmodell (freiwillig) ----
 erkennung=""
 if curl -s -o /dev/null --max-time 2 http://127.0.0.1:8178/; then
   echo "Spracherkennung laeuft schon."
@@ -35,7 +36,7 @@ elif command -v uv >/dev/null; then
   uv run sprachdienst/erkennung.py &
   erkennung=$!
 else
-  echo "Hinweis: uv fehlt, der Dolmetscher bleibt ohne Spracherkennung (https://docs.astral.sh/uv/)."
+  echo "Hinweis: uv fehlt, Dolmetscher und Transkription bleiben ohne Spracherkennung (https://docs.astral.sh/uv/)."
 fi
 
 if ! curl -s -o /dev/null --max-time 2 http://127.0.0.1:11434/; then
@@ -43,7 +44,7 @@ if ! curl -s -o /dev/null --max-time 2 http://127.0.0.1:11434/; then
     echo "Starte Ollama fuer die Uebersetzung ..."
     open -g -a Ollama
   else
-    echo "Hinweis: Ollama laeuft nicht, der Dolmetscher kann nicht uebersetzen (https://ollama.com)."
+    echo "Hinweis: Ollama laeuft nicht: keine Uebersetzung, keine Dokumentation (https://ollama.com)."
   fi
 fi
 

@@ -1,0 +1,484 @@
+/* Transkriptionsassistent: Steuerung oben rechts im Arztfenster, darunter das aufklappbare
+   Blatt. Petrol in Ruhe, Kupfer nur, solange das Mikrofon wirklich mithört. */
+
+.transkript {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  right: 16px;
+  width: 360px;
+}
+
+/* Die rechte Spalte rückt nach unten, damit nichts unter der Steuerung liegt. */
+.arzt[data-transkript='true'] .monitor {
+  padding-top: 76px;
+}
+
+.transkript__leiste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  background: var(--flaeche);
+  box-shadow: 0 6px 20px -10px rgb(1 44 55 / 0.35);
+  transition:
+    border-color 200ms var(--raus),
+    background-color 200ms var(--raus);
+}
+
+.transkript[data-lage='laeuft'] .transkript__leiste {
+  border-color: var(--kupfer);
+  background: var(--warmweiss);
+}
+
+.transkript__stand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--petrol);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.transkript[data-lage='laeuft'] .transkript__stand {
+  color: var(--kupfer-dunkel);
+}
+
+.transkript__wort {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transkript__zeit {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Drei Balken, die mit der Lautstärke wachsen: Man sieht, dass das Mikrofon etwas hört. */
+.transkript__pegel {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+}
+
+.transkript__pegel i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--kupfer);
+  transition: scale 120ms linear;
+}
+
+.transkript__dreh {
+  animation: transkript-dreh 900ms linear infinite;
+}
+
+@keyframes transkript-dreh {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.transkript__knoepfe {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.transkript__knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--petrol);
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--petrol);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 160ms var(--raus);
+}
+
+.transkript__knopf:hover:not(:disabled) {
+  background: var(--petrol-hauch);
+}
+
+.transkript__knopf--haupt {
+  background: var(--petrol);
+  color: #fff;
+}
+
+.transkript__knopf--haupt:hover:not(:disabled) {
+  background: var(--petrol-hell);
+}
+
+.transkript__knopf:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+.transkript__knopf:disabled {
+  border-color: var(--linie);
+  background: var(--flaeche);
+  color: #8a97a3;
+}
+
+.transkript__klappe {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--petrol);
+}
+
+.transkript__klappe:hover {
+  background: var(--petrol-hauch);
+}
+
+.transkript__klappe svg {
+  transition: rotate 200ms var(--raus);
+}
+
+.transkript__klappe[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+
+.transkript__achtung {
+  flex: none;
+  color: var(--kupfer);
+}
+
+/* ---------- Blatt ---------- */
+
+.transkript__blatt {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 16px;
+  width: min(580px, calc(100vw - 32px));
+  max-height: calc(100vh - 92px);
+  padding: 18px 20px 16px;
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  background: var(--flaeche);
+  box-shadow: 0 18px 50px -14px rgb(1 44 55 / 0.45);
+  overflow-y: auto;
+  animation: transkript-ein 240ms var(--raus) both;
+}
+
+@keyframes transkript-ein {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+.transkript__feld {
+  display: grid;
+  gap: 6px;
+}
+
+.transkript__feld > span,
+.transkript__ergebnis h3,
+.transkript__mitschrift summary {
+  font-family: var(--schrift-text);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-hell);
+}
+
+.transkript__feld select,
+.transkript__feld textarea,
+.transkript__wunsch input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+}
+
+.transkript__feld textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.transkript__feld select:focus-visible,
+.transkript__feld textarea:focus-visible,
+.transkript__wunsch input:focus-visible {
+  border-color: var(--petrol);
+}
+
+.transkript__ergebnis {
+  display: grid;
+  gap: 10px;
+}
+
+.transkript__ergebnis pre {
+  max-height: 44vh;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--petrol-hauch);
+  color: var(--text);
+  font-family: var(--schrift-text);
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.transkript__reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.transkript__wunsch {
+  display: flex;
+  gap: 6px;
+}
+
+.transkript__wunsch input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.transkript__wahl {
+  flex: none;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  background: var(--flaeche);
+  color: var(--petrol);
+  font-size: 14px;
+}
+
+.transkript__wahl:hover:not(:disabled) {
+  border-color: var(--petrol);
+  background: var(--petrol-hauch);
+}
+
+.transkript__wahl:disabled {
+  color: #8a97a3;
+}
+
+.transkript__mitschrift summary {
+  cursor: pointer;
+}
+
+.transkript__mitschrift summary span {
+  margin-left: 10px;
+  font-weight: 400;
+}
+
+.transkript__mitschrift p {
+  max-height: 30vh;
+  margin-top: 8px;
+  color: var(--text);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-y: auto;
+}
+
+.transkript__fuss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--linie);
+}
+
+.transkript__fuss p {
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.transkript__weg {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--kupfer-dunkel);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.transkript__weg:hover,
+.transkript__weg[data-scharf='true'] {
+  border-color: #e3c4b6;
+  background: var(--warmweiss);
+}
+
+/* ---------- Einstellungen: Mikrofon und Ausgabeformate ---------- */
+
+.einstellungen + .einstellungen {
+  margin-top: 44px;
+}
+
+.einstellungen__feld {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.einstellungen__feld > span {
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.einstellungen__feld select,
+.einstellungen__feld input,
+.einstellungen__feld textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+}
+
+.einstellungen__feld textarea {
+  min-height: 220px;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.einstellungen__feld select:focus-visible,
+.einstellungen__feld input:focus-visible,
+.einstellungen__feld textarea:focus-visible {
+  border-color: var(--petrol);
+}
+
+.einstellungen__reihe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.einstellungen__klein {
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.einstellungen__ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--petrol);
+  font-weight: 700;
+}
+
+/* Pegel beim Mikrofontest */
+.mikrotest {
+  flex: 1;
+  min-width: 140px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--petrol-hauch);
+  overflow: hidden;
+}
+
+.mikrotest i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--petrol);
+  transform-origin: left;
+  transition: scale 100ms linear;
+}
+
+.formate {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.formate__liste {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.formate__eintrag {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--petrol);
+  text-align: left;
+}
+
+.formate__eintrag:hover {
+  background: var(--petrol-hauch);
+}
+
+.formate__eintrag[aria-current='true'] {
+  border-color: var(--petrol);
+  background: var(--petrol-hauch);
+  font-weight: 700;
+}
+
+.formate__neu {
+  margin-top: 8px;
+}
+
+/* Schmale Fenster: Die rechte Spalte liegt dann unten, oben rechts ist die Arbeitsfläche. */
+@media (max-width: 1100px) {
+  .arzt[data-transkript='true'] .monitor {
+    padding-top: 24px;
+  }
+
+  .arzt[data-transkript='true'] .arbeit {
+    padding-top: 76px;
+  }
+
+  .formate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .transkript {
+    position: sticky;
+    top: 8px;
+    right: auto;
+    width: auto;
+    margin: 8px;
+  }
+
+  .arzt[data-transkript='true'] .arbeit {
+    padding-top: 28px;
+  }
+}

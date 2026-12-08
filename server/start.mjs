@@ -12,7 +12,7 @@
 //
 // Port über die Umgebungsvariable PORT (Standard 4173).
 //
-// Dolmetscher (Live-Übersetzung) und https: siehe server/einstellungen.mjs. Mit Zertifikat in
+// Dolmetscher (Live-Übersetzung), Transkriptionsassistent und https: siehe server/einstellungen.mjs. Mit Zertifikat in
 // den Einstellungen läuft der Server über https – nötig, damit Browser im Praxisnetz das
 // Mikrofon freigeben (auf localhost geht es auch ohne).
 
@@ -104,7 +104,7 @@ const bediene = async (anfrage, antwort) => {
 
 const server = tls ? createHttpsServer(tls, bediene) : createServer(bediene);
 
-haengeRelayAn(server, { dolmetscher: einstellungen.dolmetscher });
+haengeRelayAn(server, einstellungen);
 
 server.on('error', (fehler) => {
   if (fehler.code === 'EADDRINUSE') {
@@ -133,9 +133,9 @@ server.listen(port, host, () => {
       console.log(`  Im Praxisnetz:      ${schema}://${adresse}:${port}/?raum=zimmer-1`);
     }
     console.log('                      (je Zimmer einen eigenen Raumnamen, einmal pro Rechner)');
-    if (einstellungen.dolmetscher.an && !tls) {
+    if ((einstellungen.dolmetscher.an || einstellungen.transkription.an) && !tls) {
       console.log('\n  Hinweis: Ohne https gibt der Browser das Mikrofon nur auf diesem Rechner frei.');
-      console.log('  Für den Dolmetscher im Praxisnetz ein Zertifikat eintragen (siehe README).');
+      console.log('  Für Dolmetscher und Transkription im Praxisnetz ein Zertifikat eintragen (siehe README).');
     }
   }
   console.log('\n  Beenden mit Strg+C oder dieses Fenster schließen.\n');

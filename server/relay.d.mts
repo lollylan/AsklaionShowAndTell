@@ -7,5 +7,5 @@ export const STANDARD_RAUM: string;
 export function normalisiereRaum(roh: unknown): string;
 export function haengeRelayAn(
   httpServer: Server | HttpsServer,
-  optionen?: { dolmetscher?: typeof VORGABEN.dolmetscher },
+  optionen?: Partial<typeof VORGABEN>,
 ): unknown;

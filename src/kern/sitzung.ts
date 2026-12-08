@@ -32,11 +32,12 @@ export interface Sitzung {
    */
   meldeTaste: (taste: Blaettertaste) => void;
   /**
-   * Nebenkanal für den Dolmetscher (src/dolmetscher): Nachrichten außerhalb des
-   * Sitzungszustands, als JSON-Objekt oder als Ton (binär). Ohne Server wirkungslos.
+   * Nebenkanal für Dolmetscher (src/dolmetscher) und Transkriptionsassistent
+   * (src/transkription): Nachrichten außerhalb des Sitzungszustands, als JSON-Objekt oder als
+   * Ton (binär). Ohne Server wirkungslos.
    */
   sende: (daten: object | ArrayBuffer) => void;
-  /** Hört auf Nachrichten des Nebenkanals (alle, deren Art mit „sprache-“ beginnt). */
+  /** Hört auf Nachrichten des Nebenkanals (Art beginnt mit „sprache-“ oder „transkript-“). */
   beiNachricht: (hoerer: (nachricht: Nebennachricht) => void) => () => void;
 }
 
@@ -125,7 +126,7 @@ function starteMitRelay(rolle: Rolle, raum: string): Sitzung {
       } catch {
         return;
       }
-      if (nachricht.t?.startsWith('sprache-')) {
+      if (nachricht.t?.startsWith('sprache-') || nachricht.t?.startsWith('transkript-')) {
         if (nebenhoerer.size === 0) verpasst.push(nachricht as Nebennachricht);
         else nebenhoerer.forEach((h) => h(nachricht as Nebennachricht));
       } else if (nachricht.t === 'taste') {

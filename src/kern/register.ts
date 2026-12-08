@@ -1,5 +1,7 @@
 import type { BeliebigesModul, SitzungsZustand } from './typen';
 import { istModulAn, meldeZuschaltbare } from './zuschaltung';
+import { IST_DEMO } from './pfad';
+import { TRANSKRIPTION } from '../transkription/funktion';
 
 // Jeder Ordner unter src/module/ mit einer index.ts(x) ist automatisch ein Modul.
 // Ordner, die mit einem Unterstrich beginnen (z. B. _vorlage), werden übersprungen.
@@ -30,7 +32,17 @@ export const alleModule: BeliebigesModul[] = Object.entries(dateien)
       (a.reihenfolge ?? 100) - (b.reihenfolge ?? 100) || a.titel.localeCompare(b.titel, 'de'),
   );
 
-meldeZuschaltbare(alleModule);
+/**
+ * Zusatzfunktionen: lassen sich wie Zusatzmodule je Gerät zuschalten, haben aber keine eigene
+ * Seite und keine Bühne. Sie brauchen den Server und fehlen deshalb in der öffentlichen Demo.
+ */
+export type Zusatzfunktion = Pick<
+  BeliebigesModul,
+  'id' | 'titel' | 'beschreibung' | 'symbol' | 'zuschaltbar'
+>;
+export const zusatzfunktionen: Zusatzfunktion[] = IST_DEMO ? [] : [TRANSKRIPTION];
+
+meldeZuschaltbare([...alleModule, ...zusatzfunktionen]);
 
 /** Die Module, die an diesem Gerät gerade eingeblendet sind (siehe zuschaltung.ts). */
 export const sichtbareModule = () => alleModule.filter((m) => istModulAn(m.id));

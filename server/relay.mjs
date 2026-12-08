@@ -11,10 +11,12 @@
 //
 // Über den Sitzungszustand fließen nur Anzeigebefehle (welches Modul, welche Auswahl).
 // Ist der Dolmetscher eingeschaltet, kommen Ton und Text des Gesprächs dazu – nur im
-// Arbeitsspeicher und nur innerhalb des Raums (server/sprache.mjs).
+// Arbeitsspeicher und nur innerhalb des Raums (server/sprache.mjs). Dasselbe gilt für den
+// Transkriptionsassistenten (server/transkription.mjs); sein Text geht nur an Steuerfenster.
 
 import { WebSocketServer } from 'ws';
 import { erzeugeDolmetscher } from './sprache.mjs';
+import { erzeugeTranskription } from './transkription.mjs';
 
 export const SYNC_PFAD = '/sync';
 export const STANDARD_RAUM = 'standard';
@@ -48,7 +50,7 @@ export function normalisiereRaum(roh) {
 
 /**
  * @param {import('node:http').Server | import('node:https').Server} httpServer
- * @param {{ dolmetscher?: typeof import('./einstellungen.mjs').VORGABEN.dolmetscher }} [optionen]
+ * @param {Partial<typeof import('./einstellungen.mjs').VORGABEN>} [optionen]  die Einstellungen
  */
 export function haengeRelayAn(httpServer, optionen = {}) {
   const wss = new WebSocketServer({ noServer: true });
@@ -64,9 +66,24 @@ export function haengeRelayAn(httpServer, optionen = {}) {
       if (socket.readyState === socket.OPEN) socket.send(text);
     }
   };
+  /** Nur an die Steuerfenster: eines Raums oder, ohne Namen, aller Räume. */
+  const sendeAnSteuerung = (name, nachricht) => {
+    const text = JSON.stringify(nachricht);
+    for (const [raumName, raum] of raeume) {
+      if (name !== null && raumName !== name) continue;
+      for (const [socket, rolle] of raum.rollen) {
+        if (rolle === 'arzt' && socket.readyState === socket.OPEN) socket.send(text);
+      }
+    }
+  };
+  const transkription =
+    optionen.transkription?.an && optionen.dolmetscher
+      ? erzeugeTranskription(optionen.transkription, optionen.dolmetscher.erkennung, sendeAnSteuerung)
+      : null;
   const dolmetscher = optionen.dolmetscher?.an
-    ? erzeugeDolmetscher(optionen.dolmetscher, sendeAnRaum)
+    ? erzeugeDolmetscher(optionen.dolmetscher, sendeAnRaum, transkription?.beiDolmetscherZeile)
     : null;
+  if (dolmetscher) transkription?.verbindeDolmetscher(dolmetscher.hoert);
 
   /** @param {string} name */
   const holeRaum = (name) => {
@@ -111,7 +128,10 @@ export function haengeRelayAn(httpServer, optionen = {}) {
     ws.on('message', (roh, binaer) => {
       // Binär kommt nur der Ton des Mikrofons.
       if (binaer) {
-        if (raum.rollen.get(ws) === 'arzt') dolmetscher?.beiTon(raumName, ws, roh);
+        if (raum.rollen.get(ws) === 'arzt') {
+          dolmetscher?.beiTon(raumName, ws, roh);
+          transkription?.beiTon(raumName, ws, roh);
+        }
         return;
       }
       let nachricht;
@@ -126,10 +146,12 @@ export function haengeRelayAn(httpServer, optionen = {}) {
         if (raum.letzterZustand) ws.send(raum.letzterZustand);
         sendePraesenz(raum);
         dolmetscher?.beiHallo(raumName, ws);
+        if (nachricht.rolle === 'arzt') transkription?.beiHallo(raumName, ws);
         return;
       }
 
       if (dolmetscher?.beiNachricht(raumName, ws, raum.rollen.get(ws), nachricht)) return;
+      if (transkription?.beiNachricht(raumName, ws, raum.rollen.get(ws), nachricht)) return;
 
       // Pfeiltaste aus dem Patientenfenster: nur an die Steuerung weiterreichen. Ob und wie
       // geblättert wird, entscheidet weiterhin das Arztfenster.
@@ -159,12 +181,14 @@ export function haengeRelayAn(httpServer, optionen = {}) {
     const abmelden = () => {
       if (!raum.rollen.delete(ws)) return;
       dolmetscher?.beiAbmeldung(raumName, ws);
+      transkription?.beiAbmeldung(raumName, ws);
       sendePraesenz(raum);
       if (raum.rollen.size === 0 && !raum.aufraeumen) {
         raum.aufraeumen = setTimeout(() => {
           if (raum.rollen.size === 0 && raeume.get(raumName) === raum) {
             raeume.delete(raumName);
             dolmetscher?.vergiss(raumName);
+            transkription?.vergiss(raumName);
           }
         }, RAUM_HALTEZEIT_MS);
         raum.aufraeumen.unref?.();

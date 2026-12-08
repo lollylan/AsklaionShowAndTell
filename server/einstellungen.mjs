@@ -38,6 +38,49 @@ export const VORGABEN = {
     /** Spätestens nach dieser Zeit wird eine Äußerung übersetzt, auch ohne Pause. */
     hoechstdauerMs: 25000,
   },
+  /**
+   * Transkriptionsassistent: schreibt das Gespräch mit und fasst es am Ende so zusammen, wie
+   * das Praxisprogramm es braucht (server/transkription.mjs). Die Ausgabeformate (Prompts)
+   * pflegt die Praxis im Arztfenster unter „Einstellungen“.
+   */
+  transkription: {
+    /** false schaltet ihn auf diesem Server ganz ab. */
+    an: true,
+    /**
+     * Whisper-Server wie beim Dolmetscher ({ url, modell, schluessel }). null = derselbe wie
+     * dolmetscher.erkennung, damit Whisper nur einmal im Speicher liegt.
+     */
+    erkennung: null,
+    /**
+     * Sprachmodell für die Dokumentation. Endet die Adresse auf /api/chat, wird Ollama direkt
+     * angesprochen – nur dort lässt sich die Kontextlänge setzen; über die OpenAI-Schnittstelle
+     * schneidet Ollama lange Gespräche stillschweigend ab. Jede andere Adresse gilt als
+     * OpenAI-Schnittstelle (…/v1/chat/completions).
+     */
+    zusammenfassung: {
+      url: 'http://127.0.0.1:11434/api/chat',
+      modell: 'gemma4:12b',
+      schluessel: '',
+      /** Kontextlänge in Token (nur Ollama). 16384 reicht für rund 40 Minuten Gespräch. */
+      kontext: 16384,
+      temperatur: 0.2,
+      /** Wird unverändert in jede Anfrage gemischt; think: false schaltet das Nachdenken ab. */
+      zusatz: { think: false },
+    },
+    /** Hinweis für Whisper: Wörter, die es kennen soll (höchstens rund 150 Wörter). */
+    hinweis:
+      'Gespräch in einer Hausarztpraxis über Beschwerden, Befunde und Medikamente. ' +
+      'Ramipril, Bisoprolol, Metoprolol, Amlodipin, Candesartan, Torasemid, Atorvastatin, ' +
+      'Apixaban, Eliquis, Rivaroxaban, Xarelto, Metformin, Jardiance, Ozempic, L-Thyroxin, ' +
+      'Pantoprazol, Ibuprofen, Metamizol, Novalgin, Amoxicillin, Cefuroxim, Salbutamol, ' +
+      'Prednisolon, Sertralin, Mirtazapin, HbA1c, TSH, CRP, EKG, Sonografie.',
+    /** Nach so vielen Sekunden wird an der nächsten Sprechpause ein Abschnitt erkannt. */
+    abschnittS: 20,
+    /** Spätestens dann wird geschnitten, auch ohne Pause. */
+    abschnittHoechstS: 30,
+    /** Datei mit den Ausgabeformaten der Praxis. Leer = transkription-formate.json neben package.json. */
+    formate: '',
+  },
 };
 
 const istObjekt = (w) => w !== null && typeof w === 'object' && !Array.isArray(w);

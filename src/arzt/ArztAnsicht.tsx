@@ -2,8 +2,11 @@ import './arzt.css';
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { Eye, EyeOff, Home, Info, Languages, Mic, MonitorUp, MousePointerClick, RotateCcw, Settings, Tablet, TriangleAlert } from 'lucide-react';
 import { LEERE_SITZUNG, useSitzung, type Schnappschuss, type Sitzung } from '../kern/sitzung';
-import { findeModul, modulZustand, sichtbareModule, zuschaltbareModule } from '../kern/register';
-import { istModulAn, useZuschaltung } from '../kern/zuschaltung';
+import { findeModul, modulZustand, sichtbareModule, zusatzfunktionen, zuschaltbareModule } from '../kern/register';
+import { istModulAn, useModulAn, useZuschaltung } from '../kern/zuschaltung';
+import { useTranskript } from '../transkription/transkription';
+import { TranskriptSteuerung } from '../transkription/Steuerung';
+import { TRANSKRIPTION } from '../transkription/funktion';
 import { Einstellungen } from './Einstellungen';
 import { Fehlergrenze } from '../kern/Fehlergrenze';
 import type { BeliebigesModul } from '../kern/typen';
@@ -140,8 +143,13 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
     return () => window.removeEventListener('keydown', beiTaste);
   }, [verfuegbar, schalteDolmetscher]);
 
+  // Transkriptionsassistent: Der Stand kommt immer an, die Steuerung oben rechts erscheint
+  // nur, wenn er an diesem Rechner zugeschaltet ist und der Server ihn anbietet.
+  const transkript = useTranskript(sitzung);
+  const transkriptAn = useModulAn(TRANSKRIPTION.id) && transkript.verfuegbar;
+
   return (
-    <div className="arzt" data-dolmetscher={dolmetscherAn}>
+    <div className="arzt" data-dolmetscher={dolmetscherAn} data-transkript={transkriptAn}>
       <nav className="leiste" aria-label="Module">
         <div className="leiste__kopf">
           <img src={LOGO} alt="" className="leiste__logo" />
@@ -173,7 +181,7 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
               </button>
             </li>
           ))}
-          {zuschaltbareModule.length > 0 && (
+          {zuschaltbareModule.length + zusatzfunktionen.length > 0 && (
             <li className="leiste__abgesetzt">
               <button
                 type="button"
@@ -191,8 +199,10 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
         <div className="leiste__fuss">
           <NeueSitzung
             beiBestaetigung={() => {
-              // Auch das mitgeschriebene Gespräch gehört zum alten Patienten.
+              // Auch das mitgeschriebene Gespräch gehört zum alten Patienten – das übersetzte
+              // des Dolmetschers wie Mitschrift und Dokumentation des Transkriptionsassistenten.
               sitzung.sende({ t: 'sprache-leeren' });
+              sitzung.sende({ t: 'transkript-leeren' });
               sitzung.aendere(() => ({ ...LEERE_SITZUNG }));
             }}
           />
@@ -216,7 +226,7 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
       <main className="arbeit">
         <Suche beiWahl={springe} />
         {einstellungen ? (
-          <Einstellungen />
+          <Einstellungen sitzung={sitzung} transkript={transkript} />
         ) : modul ? (
           <ModulSteuerung
             key={modul.id}
@@ -249,6 +259,14 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
           sitzung.aendere((alt) => ({ ...alt, gezeigt: alt.gezeigt.filter((g) => g !== weg) }))
         }
       />
+
+      {transkriptAn && (
+        <TranskriptSteuerung
+          sitzung={sitzung}
+          transkript={transkript}
+          verbunden={stand.verbindung === 'verbunden'}
+        />
+      )}
 
       {dolmetscherAn && (
         <GespraechsLeiste

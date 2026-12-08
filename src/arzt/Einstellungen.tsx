@@ -1,20 +1,28 @@
 import { useId } from 'react';
-import { zuschaltbareModule } from '../kern/register';
+import { zusatzfunktionen, zuschaltbareModule, type Zusatzfunktion } from '../kern/register';
 import { setzeModulAn, useModulAn } from '../kern/zuschaltung';
-import type { BeliebigesModul } from '../kern/typen';
+import { IST_DEMO } from '../kern/pfad';
+import type { Sitzung } from '../kern/sitzung';
+import { Formate } from '../transkription/Formate';
+import { TRANSKRIPTION } from '../transkription/funktion';
+import type { Transkript } from '../transkription/transkription';
+import { Mikrofonwahl } from './Mikrofonwahl';
 
 /**
- * Reiter „Einstellungen“ im Arztfenster: Zusatzmodule an diesem Rechner ein- und ausblenden.
- * Was hier steht, merkt sich der Browser dieses Geräts; die Sitzung und der
- * Patientenbildschirm bleiben unberührt.
+ * Reiter „Einstellungen“ im Arztfenster: Zusatzmodule und Zusatzfunktionen an diesem Rechner
+ * ein- und ausblenden, das Mikrofon wählen. Das merkt sich der Browser dieses Geräts; die
+ * Sitzung und der Patientenbildschirm bleiben unberührt. Nur die Ausgabeformate des
+ * Transkriptionsassistenten liegen auf dem Server und gelten für die ganze Praxis.
  */
-export function Einstellungen() {
+export function Einstellungen({ sitzung, transkript }: { sitzung: Sitzung; transkript: Transkript }) {
+  const transkriptionAn = useModulAn(TRANSKRIPTION.id);
   return (
     <>
       <header className="arbeit__kopf">
         <h1>Einstellungen</h1>
         <p>
-          Gilt nur für diesen Rechner. Der Browser merkt sich die Wahl, auch nach einem Neustart.
+          Gilt für diesen Rechner, soweit nichts anderes dabeisteht. Der Browser merkt sich die Wahl,
+          auch nach einem Neustart.
         </p>
       </header>
 
@@ -25,16 +33,27 @@ export function Einstellungen() {
           Suche. Einschalten holt sie mit allen Einstellungen zurück.
         </p>
         <ul className="einstellungen__liste">
-          {zuschaltbareModule.map((m) => (
-            <ModulSchalter key={m.id} modul={m} />
+          {[...zuschaltbareModule, ...zusatzfunktionen].map((m) => (
+            <ModulSchalter
+              key={m.id}
+              modul={m}
+              fehlt={
+                m.id === TRANSKRIPTION.id && !transkript.verfuegbar
+                  ? 'Dieser Server bietet ihn gerade nicht an (keine Verbindung, oder in einstellungen.json abgeschaltet).'
+                  : undefined
+              }
+            />
           ))}
         </ul>
       </section>
+
+      {!IST_DEMO && <Mikrofonwahl />}
+      {transkriptionAn && transkript.verfuegbar && <Formate sitzung={sitzung} transkript={transkript} />}
     </>
   );
 }
 
-function ModulSchalter({ modul }: { modul: BeliebigesModul }) {
+function ModulSchalter({ modul, fehlt }: { modul: Zusatzfunktion; fehlt?: string }) {
   const id = useId();
   const an = useModulAn(modul.id);
   return (
@@ -47,6 +66,7 @@ function ModulSchalter({ modul }: { modul: BeliebigesModul }) {
           {modul.zuschaltbar?.hinweis && (
             <span className="einstellungen__zusatz"> {modul.zuschaltbar.hinweis}</span>
           )}
+          {fehlt && <span className="einstellungen__zusatz"> {fehlt}</span>}
         </p>
       </div>
       <input
