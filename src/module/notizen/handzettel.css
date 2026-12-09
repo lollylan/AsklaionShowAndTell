@@ -1,0 +1,77 @@
+/* Handzettel „Freitext und Medikation“ (A4, helles Papier). */
+
+.zettel-notiz p,
+.zettel-notiz ul,
+.zettel-notiz ol {
+  margin: 0 0 2mm;
+}
+
+.zettel-notiz ol {
+  padding-left: 5mm;
+}
+
+.zettel-med table {
+  width: 100%;
+  margin: 2mm 0 3mm;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+}
+
+.zettel-med th,
+.zettel-med td {
+  padding: 1.4mm 1.6mm;
+  border-bottom: 0.2mm solid var(--linie);
+  text-align: left;
+  vertical-align: top;
+}
+
+.zettel-med thead th {
+  border-bottom: 0.4mm solid var(--petrol);
+  font-size: 8.5pt;
+  color: var(--text-hell);
+}
+
+.zettel-med .zettel-med__zeit,
+.zettel-med__menge {
+  width: 13mm;
+  text-align: center !important;
+}
+
+.zettel-med__menge {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.zettel-med s {
+  margin-right: 1mm;
+  font-weight: 400;
+  color: var(--text-hell);
+}
+
+.zettel-med__gruppe th {
+  padding-top: 3mm;
+  border-bottom: 0;
+  font-size: 10pt;
+  color: var(--kupfer-dunkel);
+}
+
+.zettel-med tbody[data-art='abgesetzt'] .zettel-med__name strong {
+  text-decoration: line-through;
+}
+
+.zettel-med__stopp {
+  font-weight: 700;
+  color: var(--kupfer-dunkel);
+}
+
+.zettel-med__frei {
+  text-align: center;
+}
+
+.zettel-med tr {
+  break-inside: avoid;
+}
+
+.zettel-med thead th:first-child {
+  width: 32%;
+}

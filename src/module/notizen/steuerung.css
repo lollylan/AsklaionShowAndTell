@@ -1,0 +1,401 @@
+/* Steuerung „Freitext und Medikation“. */
+
+.notiz {
+  --ton-neu: var(--kupfer);
+  --ton-geaendert: #a7792c;
+  --ton-abgesetzt: #b03a2e;
+  --ton-bleibt: var(--petrol);
+
+  display: grid;
+  gap: 22px;
+  max-width: 980px;
+}
+
+.notiz__wahl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.notiz__karte {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  text-align: left;
+  transition:
+    background-color 160ms var(--raus),
+    border-color 160ms var(--raus);
+}
+
+.notiz__karte svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--petrol);
+}
+
+.notiz__karte span {
+  display: grid;
+  gap: 2px;
+}
+
+.notiz__karte strong {
+  color: var(--petrol);
+  font-size: 16px;
+}
+
+.notiz__karte small {
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.notiz__karte:hover {
+  border-color: var(--petrol);
+}
+
+.notiz__karte:active {
+  translate: 0 1px;
+}
+
+.notiz__karte[aria-pressed='true'] {
+  border-color: var(--petrol);
+  background: var(--petrol);
+}
+
+.notiz__karte[aria-pressed='true'] svg,
+.notiz__karte[aria-pressed='true'] strong {
+  color: #fff;
+}
+
+.notiz__karte[aria-pressed='true'] small {
+  color: var(--auf-petrol-leise);
+}
+
+.notiz__laeuft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 8px;
+  background: var(--kupfer);
+  color: #fff;
+}
+
+.notiz__laeuft > span {
+  flex: 1;
+}
+
+.notiz__laeuft svg {
+  flex: none;
+}
+
+.notiz__laeuft .knopf {
+  border-color: #fff;
+  color: var(--kupfer-dunkel);
+}
+
+/* ---------- Felder ---------- */
+
+.notiz__feld {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.notiz__feld label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.notiz__feld input,
+.notiz__feld textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #9aa7b1;
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  caret-color: var(--petrol);
+}
+
+.notiz__feld textarea {
+  min-height: 200px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.notiz__feld input:focus,
+.notiz__feld textarea:focus {
+  border-color: var(--petrol);
+  outline: 2px solid var(--petrol-hell);
+  outline-offset: 2px;
+}
+
+.notiz__feld input::placeholder,
+.notiz__feld textarea::placeholder {
+  color: #8a97a3;
+  opacity: 1;
+}
+
+.notiz__frei {
+  display: grid;
+  gap: 14px;
+}
+
+.notiz__zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notiz__haken {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.notiz__tipps {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 16px 12px 32px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.notiz__tipps code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--petrol-hauch);
+  color: var(--petrol-dunkel);
+}
+
+/* ---------- Medikation ---------- */
+
+.notiz__med {
+  display: grid;
+  gap: 14px;
+}
+
+.notiz__leer,
+.notiz__hinweis {
+  font-size: 14px;
+  color: var(--text-hell);
+}
+
+.notiz__zeilen {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notiz__med-zeile {
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px 14px 18px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  box-shadow: inset 5px 0 0 var(--ton);
+}
+
+.notiz [data-art='neu'] {
+  --ton: var(--ton-neu);
+}
+
+.notiz [data-art='geaendert'] {
+  --ton: var(--ton-geaendert);
+}
+
+.notiz [data-art='abgesetzt'] {
+  --ton: var(--ton-abgesetzt);
+}
+
+.notiz [data-art='bleibt'] {
+  --ton: var(--ton-bleibt);
+}
+
+.notiz__kopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notiz__arten {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--petrol-hauch);
+}
+
+.notiz__arten button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-hell);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.notiz__arten button:hover {
+  color: var(--ton);
+}
+
+.notiz__arten button[aria-checked='true'] {
+  background: var(--ton);
+  color: #fff;
+}
+
+.notiz__ordnen {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.notiz__ordnen button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--linie);
+  border-radius: 7px;
+  background: var(--flaeche);
+  color: var(--text-hell);
+}
+
+.notiz__ordnen button:hover:not(:disabled) {
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+.notiz__ordnen button:last-child:hover {
+  border-color: var(--ton-abgesetzt);
+  color: var(--ton-abgesetzt);
+}
+
+.notiz__ordnen button:disabled {
+  opacity: 0.35;
+}
+
+.notiz__felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 12px;
+}
+
+.notiz__felder:has(.notiz__feld--name) {
+  grid-template-columns: minmax(220px, 2.2fr) minmax(100px, 1fr) minmax(120px, 1fr);
+}
+
+.notiz__dosis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+}
+
+.notiz__dosis legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ton);
+}
+
+.notiz__feld--zeit {
+  width: 78px;
+}
+
+.notiz__feld--zeit input {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.notiz__feld--zeit label {
+  font-weight: 400;
+  color: var(--text-hell);
+}
+
+.notiz__oder {
+  align-self: center;
+  padding-top: 18px;
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.notiz__feld--frei {
+  flex: 1;
+  min-width: 200px;
+}
+
+.notiz__feld--frei label {
+  font-weight: 400;
+  color: var(--text-hell);
+}
+
+.notiz__dazu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notiz__dazu-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--ton);
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--ton);
+  font-weight: 700;
+  transition: background-color 160ms var(--raus);
+}
+
+.notiz__dazu-knopf:hover {
+  background: var(--ton);
+  color: #fff;
+}
+
+.notiz__dazu-knopf:active {
+  translate: 0 1px;
+}
+
+.notiz__alle-weg {
+  margin-left: auto;
+}
+
+.notiz__fuss {
+  max-width: 78ch;
+  font-size: 12px;
+  color: var(--text-hell);
+}
