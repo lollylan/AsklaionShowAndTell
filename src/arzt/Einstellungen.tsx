@@ -4,6 +4,7 @@ import { setzeModulAn, useModulAn } from '../kern/zuschaltung';
 import { IST_DEMO } from '../kern/pfad';
 import type { Sitzung } from '../kern/sitzung';
 import { Formate } from '../transkription/Formate';
+import { Modellwahl } from '../transkription/Modellwahl';
 import { NormbefundEditor } from '../transkription/NormbefundEditor';
 import { TRANSKRIPTION } from '../transkription/funktion';
 import type { Transkript } from '../transkription/transkription';
@@ -12,8 +13,8 @@ import { Mikrofonwahl } from './Mikrofonwahl';
 /**
  * Reiter „Einstellungen“ im Arztfenster: Zusatzmodule und Zusatzfunktionen an diesem Rechner
  * ein- und ausblenden, das Mikrofon wählen. Das merkt sich der Browser dieses Geräts; die
- * Sitzung und der Patientenbildschirm bleiben unberührt. Nur die Ausgabeformate des
- * Transkriptionsassistenten liegen auf dem Server und gelten für die ganze Praxis.
+ * Sitzung und der Patientenbildschirm bleiben unberührt. Nur Sprachmodell, Ausgabeformate und
+ * Normalbefunde des Transkriptionsassistenten liegen auf dem Server und gelten für die ganze Praxis.
  */
 export function Einstellungen({ sitzung, transkript }: { sitzung: Sitzung; transkript: Transkript }) {
   const transkriptionAn = useModulAn(TRANSKRIPTION.id);
@@ -49,6 +50,7 @@ export function Einstellungen({ sitzung, transkript }: { sitzung: Sitzung; trans
       </section>
 
       {!IST_DEMO && <Mikrofonwahl />}
+      {transkriptionAn && transkript.verfuegbar && <Modellwahl sitzung={sitzung} transkript={transkript} />}
       {transkriptionAn && transkript.verfuegbar && <Formate sitzung={sitzung} transkript={transkript} />}
       {transkriptionAn && transkript.verfuegbar && <NormbefundEditor sitzung={sitzung} transkript={transkript} />}
     </>

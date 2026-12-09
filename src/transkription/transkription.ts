@@ -15,6 +15,13 @@ export interface Format {
   prompt: string;
 }
 
+/** Ein Modell, das der Sprachmodell-Server (meist Ollama) anbietet. */
+export interface Sprachmodell {
+  name: string;
+  /** Parametergröße laut Ollama („12.2B“), leer, wenn unbekannt. */
+  groesse: string;
+}
+
 /** Ein Normalbefund zum Anklicken: Der Text kommt als Zeile in die Notizen. */
 export interface Normbefund {
   id: string;
@@ -67,7 +74,13 @@ export interface Transkript {
   notiz: string;
   fehler: string | null;
   formate: Format[];
-  dienste: { erkennung: string; zusammenfassung: string; modell: string } | null;
+  dienste: { erkennung: string; zusammenfassung: string; modell: string; vorgabe?: string } | null;
+  /** Modelle, die der Sprachmodell-Server anbietet; undefined = noch nicht gefragt, null = nicht erreichbar. */
+  modelle: Sprachmodell[] | null | undefined;
+  /** Zeitpunkt der letzten Modellliste, damit auch eine unveränderte Antwort ankommt. */
+  modelleSeit: number;
+  /** Meldung nach dem Umstellen des Modells, null = hat geklappt. */
+  modellFehler: string | null;
   /** Meldung nach dem Speichern der Formate, null = hat geklappt. */
   formatFehler: string | null;
   /** Die Normalbefunde der Praxis, in der Reihenfolge der Leiste. */
@@ -89,6 +102,9 @@ const LEER: Transkript = {
   fehler: null,
   formate: [],
   dienste: null,
+  modelle: undefined,
+  modelleSeit: 0,
+  modellFehler: null,
   formatFehler: null,
   normbefunde: [],
   normbefundFehler: null,
@@ -127,7 +143,12 @@ export function useTranskript(sitzung: Sitzung): Transkript {
                 formate: (n.formate as Format[]) ?? [],
                 dienste: (n.dienste as Transkript['dienste']) ?? null,
                 formatFehler: null,
+                modellFehler: null,
               };
+            case 'transkript-modelle':
+              return { ...alt, modelle: (n.modelle as Sprachmodell[] | null) ?? null, modelleSeit: Date.now() };
+            case 'transkript-modell-fehler':
+              return { ...alt, modellFehler: String(n.text ?? '') };
             case 'transkript-formate-fehler':
               return { ...alt, formatFehler: String(n.text ?? '') };
             case 'transkript-normbefunde':

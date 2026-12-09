@@ -170,13 +170,6 @@ export function Formate({ sitzung, transkript }: { sitzung: Sitzung; transkript:
           {zuruecksetzen ? 'Wirklich alle eigenen Formate ersetzen?' : 'Mitgelieferte Formate wiederherstellen'}
         </button>
       </p>
-      {transkript.dienste && (
-        <p className="einstellungen__klein" style={{ marginTop: 12 }}>
-          Dieser Server erkennt Sprache über <code>{transkript.dienste.erkennung}</code> und schreibt mit
-          dem Modell <code>{transkript.dienste.modell}</code> (<code>{transkript.dienste.zusammenfassung}</code>).
-          Ändern lässt sich das in <code>einstellungen.json</code> auf dem Server.
-        </p>
-      )}
     </section>
   );
 }

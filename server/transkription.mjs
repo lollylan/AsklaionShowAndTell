@@ -14,14 +14,15 @@
 // Datenschutz: Ton und Text liegen nur im Arbeitsspeicher und gehen nur an Steuerfenster des
 // Raums, nie an den Patientenbildschirm. „Neue Sitzung“ und „Verwerfen“ löschen alles, ein
 // verlassener Raum verliert es mit dem Aufräumen des Relays. Auf der Platte liegen nur die
-// Ausgabeformate (transkription-formate.json) und die Normalbefunde (transkription-normbefunde.json).
+// Ausgabeformate (transkription-formate.json), die Normalbefunde (transkription-normbefunde.json)
+// und das in den Einstellungen gewählte Sprachmodell (transkription-modell.json).
 //
 // ICD-10 (nur Praxisfassung): Liegt server/privat/icd.mjs mit seinem Katalog vor, wird der
 // Abschnitt LD nach dem Schreiben gegen die ICD-10-GM geprüft und enthält danach je Zeile nur
 // einen Kode, den es gibt, mit Diagnosesicherheit („J06.9G“). Ohne den Ordner – im öffentlichen
 // Quelltext – bleibt LD, wie das Modell es schreibt.
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ERFUNDEN, alsWav, hole, verbinde } from './sprache.mjs';
 
@@ -203,6 +204,12 @@ function begriffeAus(notiz) {
   return [...begriffe].slice(0, 40).join(', ');
 }
 
+/** Ein Modellname aus Datei oder Browser („gemma4:12b“, „hf.co/…/x:Q4_K_M“), sonst null. */
+function pruefeModellname(roh) {
+  const name = String(roh ?? '').trim();
+  return name && name.length <= 200 && /^[\w.:/@+-]+$/.test(name) ? name : null;
+}
+
 /** Aus der Antwort des Modells wird reiner Text, wie ihn ein Karteifeld annimmt. */
 function saeubere(roh) {
   let text = roh.replace(/<think>[\s\S]*?<\/think>/g, '');
@@ -222,7 +229,18 @@ function saeubere(roh) {
  */
 export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
   const erkennung = einstellungen.erkennung ?? erkennungVorgabe;
-  const modell = einstellungen.zusammenfassung;
+  /** Kopie: Das Modell lässt sich im Arztfenster umstellen, der Rest bleibt aus einstellungen.json. */
+  const modell = { ...einstellungen.zusammenfassung };
+  const vorgabeModell = modell.modell;
+  const modellDatei = fileURLToPath(new URL('../transkription-modell.json', import.meta.url));
+  if (existsSync(modellDatei)) {
+    try {
+      const gewaehlt = pruefeModellname(JSON.parse(readFileSync(modellDatei, 'utf8')).modell);
+      if (gewaehlt) modell.modell = gewaehlt;
+    } catch (fehler) {
+      console.error(`Modellwahl in ${modellDatei} ist nicht lesbar, es gilt ${vorgabeModell}: ${fehler.message}`);
+    }
+  }
   const sollRahmen = Math.round(Math.max(5, einstellungen.abschnittS) * RAHMEN_JE_S);
   const hoechstRahmen = Math.max(
     sollRahmen + PAUSE_RAHMEN,
@@ -318,8 +336,52 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
   const formatNachricht = () => ({
     t: 'transkript-formate',
     formate,
-    dienste: { erkennung: erkennung.url, zusammenfassung: modell.url, modell: modell.modell },
+    dienste: {
+      erkennung: erkennung.url,
+      zusammenfassung: modell.url,
+      modell: modell.modell,
+      /** Das Modell aus einstellungen.json – gilt wieder, wenn die Wahl zurückgesetzt wird. */
+      vorgabe: vorgabeModell,
+    },
   });
+
+  /**
+   * Die Modelle, die der Sprachmodell-Server anbietet: bei Ollama die installierten (/api/tags,
+   * mit Größe), sonst die Liste der OpenAI-Schnittstelle (/v1/models). null = nicht erreichbar.
+   */
+  async function holeModelle() {
+    const adresse = new URL(modell.url);
+    const versuche = [
+      async () => {
+        const antwort = await fetch(new URL('/api/tags', adresse), { signal: AbortSignal.timeout(4000) });
+        if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
+        const daten = await antwort.json();
+        return (daten.models ?? []).map((m) => ({
+          name: String(m.name ?? m.model ?? ''),
+          groesse: String(m.details?.parameter_size ?? ''),
+        }));
+      },
+      async () => {
+        const basis = adresse.pathname.includes('/v1/') ? adresse.pathname.split('/v1/')[0] + '/v1/models' : '/v1/models';
+        const antwort = await fetch(new URL(basis, adresse), {
+          headers: kopf(modell.schluessel),
+          signal: AbortSignal.timeout(4000),
+        });
+        if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
+        const daten = await antwort.json();
+        return (daten.data ?? []).map((m) => ({ name: String(m.id ?? ''), groesse: '' }));
+      },
+    ];
+    for (const versuch of versuche) {
+      try {
+        const liste = (await versuch()).filter((m) => pruefeModellname(m.name));
+        return liste.sort((a, b) => a.name.localeCompare(b.name));
+      } catch {
+        // nächste Schnittstelle versuchen
+      }
+    }
+    return null;
+  }
   const befundNachricht = () => ({ t: 'transkript-normbefunde', normbefunde });
 
   const meldeFehler = (name, raum, text) => {
@@ -713,6 +775,35 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
             return true;
           }
           formate = neu;
+          sende(null, formatNachricht());
+          return true;
+        }
+        case 'transkript-modelle-holen':
+          void holeModelle().then((modelle) => {
+            if (ws.readyState === ws.OPEN) ws.send(JSON.stringify({ t: 'transkript-modelle', modelle }));
+          });
+          return true;
+        case 'transkript-modell-setzen': {
+          const neu = nachricht.modell === null ? vorgabeModell : pruefeModellname(nachricht.modell);
+          if (!neu) return true;
+          try {
+            if (nachricht.modell === null) {
+              if (existsSync(modellDatei)) unlinkSync(modellDatei);
+            } else {
+              writeFileSync(modellDatei, JSON.stringify({ modell: neu }, null, 2) + '\n', 'utf8');
+            }
+          } catch (fehler) {
+            console.error(`Modellwahl lässt sich nicht speichern (${modellDatei}): ${fehler.message}`);
+            ws.send(
+              JSON.stringify({
+                t: 'transkript-modell-fehler',
+                text: `Der Server kann die Datei nicht schreiben (${modellDatei}).`,
+              }),
+            );
+            return true;
+          }
+          modell.modell = neu;
+          console.log(`Transkription: schreibt jetzt mit ${neu}.`);
           sende(null, formatNachricht());
           return true;
         }
