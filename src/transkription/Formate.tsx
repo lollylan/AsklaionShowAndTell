@@ -68,7 +68,7 @@ export function Formate({ sitzung, transkript }: { sitzung: Sitzung; transkript:
 
   return (
     <section className="einstellungen" aria-labelledby="einstellungen-formate">
-      <h2 id="einstellungen-formate">Ausgabeformate des Transkriptionsassistenten</h2>
+      <h2 id="einstellungen-formate">Ausgabeformate</h2>
       <p className="einstellungen__erklaerung">
         Jedes Format ist die Anweisung an das Sprachmodell, wie die Dokumentation aussehen soll –
         passend zu Ihrem Praxisprogramm. Die Formate gelten für alle Zimmer an diesem Server; welches

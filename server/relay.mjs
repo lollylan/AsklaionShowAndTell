@@ -17,6 +17,7 @@
 import { WebSocketServer } from 'ws';
 import { erzeugeDolmetscher } from './sprache.mjs';
 import { erzeugeTranskription } from './transkription.mjs';
+import { erzeugeFavoriten } from './favoriten.mjs';
 
 export const SYNC_PFAD = '/sync';
 export const STANDARD_RAUM = 'standard';
@@ -84,6 +85,7 @@ export function haengeRelayAn(httpServer, optionen = {}) {
     ? erzeugeDolmetscher(optionen.dolmetscher, sendeAnRaum, transkription?.beiDolmetscherZeile)
     : null;
   if (dolmetscher) transkription?.verbindeDolmetscher(dolmetscher.hoert);
+  const favoriten = erzeugeFavoriten(sendeAnSteuerung);
 
   /** @param {string} name */
   const holeRaum = (name) => {
@@ -146,12 +148,16 @@ export function haengeRelayAn(httpServer, optionen = {}) {
         if (raum.letzterZustand) ws.send(raum.letzterZustand);
         sendePraesenz(raum);
         dolmetscher?.beiHallo(raumName, ws);
-        if (nachricht.rolle === 'arzt') transkription?.beiHallo(raumName, ws);
+        if (nachricht.rolle === 'arzt') {
+          transkription?.beiHallo(raumName, ws);
+          favoriten.beiHallo(ws);
+        }
         return;
       }
 
       if (dolmetscher?.beiNachricht(raumName, ws, raum.rollen.get(ws), nachricht)) return;
       if (transkription?.beiNachricht(raumName, ws, raum.rollen.get(ws), nachricht)) return;
+      if (favoriten.beiNachricht(ws, raum.rollen.get(ws), nachricht)) return;
 
       // Pfeiltaste aus dem Patientenfenster: nur an die Steuerung weiterreichen. Ob und wie
       // geblättert wird, entscheidet weiterhin das Arztfenster.

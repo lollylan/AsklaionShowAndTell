@@ -5,6 +5,8 @@ import {
   ArrowUp,
   Ban,
   Check,
+  ChevronRight,
+  Star,
   MonitorPlay,
   NotebookPen,
   Pill,
@@ -21,6 +23,7 @@ import {
   ZEITEN,
   dosisText,
   gueltigeZeilen,
+  hatSchema,
   medikationKurz,
   neueZeile,
   type Art,
@@ -29,6 +32,7 @@ import {
   type MedZeile,
   type MedikationZustand,
 } from './daten';
+import { useFavoriten, zeileAusFavorit, type Favorit, type FavoritenGruppe } from './favoriten';
 
 const SYMBOL: Record<Art, typeof Plus> = { neu: Plus, geaendert: RefreshCw, abgesetzt: Ban, bleibt: Check };
 
@@ -261,6 +265,8 @@ function MedikationEingabe({
         ))}
       </ol>
 
+      <Favoriten zeilen={zeilen} aendern={aendern} />
+
       <div className="notiz__dazu" role="group" aria-label="Medikament hinzufügen">
         {ARTEN.map((a) => {
           const Symbol = SYMBOL[a.id];
@@ -292,6 +298,91 @@ function MedikationEingabe({
         <p className="notiz__hinweis">Zeilen ohne Medikamentennamen erscheinen nicht beim Patienten.</p>
       )}
     </section>
+  );
+}
+
+/**
+ * Medikamentenfavoriten als aufklappbare Gruppen: Ein Haken setzt das Medikament mit fertiger
+ * Dosierung als „Neu ansetzen“ in den Plan, das Abhaken nimmt die Zeile wieder heraus.
+ * Gepflegt unter Einstellungen → Medikamentenfavoriten.
+ */
+function Favoriten({
+  zeilen,
+  aendern,
+}: {
+  zeilen: MedZeile[];
+  aendern: (neu: (alt: MedikationZustand) => MedikationZustand) => void;
+}) {
+  const { gruppen } = useFavoriten();
+  if (gruppen.length === 0) return null;
+  const gewaehlt = new Set(zeilen.map((z) => z.favorit).filter(Boolean));
+  const schalte = (f: Favorit, an: boolean) =>
+    aendern((alt) =>
+      an
+        ? alt.zeilen.some((z) => z.favorit === f.id)
+          ? alt
+          : { zeilen: [...alt.zeilen, zeileAusFavorit(f)] }
+        : { zeilen: alt.zeilen.filter((z) => z.favorit !== f.id) },
+    );
+  return (
+    <section className="notiz__favoriten" aria-label="Favoriten">
+      <h3>
+        <Star size={16} strokeWidth={2} aria-hidden="true" />
+        Favoriten – abhaken, was neu angesetzt wird
+      </h3>
+      {gruppen.map((g) => (
+        <FavoritenGruppeAuswahl key={g.id} gruppe={g} gewaehlt={gewaehlt} schalte={schalte} />
+      ))}
+    </section>
+  );
+}
+
+function FavoritenGruppeAuswahl({
+  gruppe,
+  gewaehlt,
+  schalte,
+}: {
+  gruppe: FavoritenGruppe;
+  gewaehlt: Set<string | undefined>;
+  schalte: (f: Favorit, an: boolean) => void;
+}) {
+  const anzahl = gruppe.medikamente.filter((m) => gewaehlt.has(m.id)).length;
+  return (
+    <details className="notiz__fav-gruppe">
+      <summary>
+        <ChevronRight size={18} strokeWidth={2} aria-hidden="true" className="notiz__fav-pfeil" />
+        <span>{gruppe.titel}</span>
+        {anzahl > 0 && <span className="notiz__fav-zahl">{anzahl} gewählt</span>}
+      </summary>
+      {gruppe.medikamente.length === 0 ? (
+        <p className="notiz__hinweis">Noch keine Medikamente in dieser Gruppe.</p>
+      ) : (
+        <ul>
+          {gruppe.medikamente.map((m) => (
+            <li key={m.id}>
+              <label className="notiz__fav">
+                <input
+                  type="checkbox"
+                  checked={gewaehlt.has(m.id)}
+                  onChange={(e) => schalte(m, e.target.checked)}
+                />
+                <span>
+                  <strong>
+                    {m.name}
+                    {m.staerke && ` ${m.staerke}`}
+                  </strong>
+                  <span className="notiz__fav-dosis">
+                    {[dosisText(m.dosis) + (hatSchema(m.dosis) && m.einheit ? ` ${m.einheit}` : ''), m.grund, m.hinweis]
+                      .filter((t) => t.trim())
+                      .join(' · ')}
+                  </span>
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      )}
+    </details>
   );
 }
 

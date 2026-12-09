@@ -361,6 +361,106 @@
   color: var(--text-hell);
 }
 
+/* Medikamentenfavoriten: aufklappbare Gruppen mit Haken */
+.notiz__favoriten {
+  display: grid;
+  gap: 6px;
+}
+
+.notiz__favoriten h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--text-hell);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notiz__fav-gruppe {
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+}
+
+.notiz__fav-gruppe summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--petrol);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.notiz__fav-gruppe summary::-webkit-details-marker {
+  display: none;
+}
+
+.notiz__fav-pfeil {
+  flex: none;
+  transition: rotate 160ms var(--raus);
+}
+
+.notiz__fav-gruppe[open] .notiz__fav-pfeil {
+  rotate: 90deg;
+}
+
+.notiz__fav-zahl {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ton-neu);
+  color: #fff;
+  font-size: 13px;
+}
+
+.notiz__fav-gruppe ul {
+  display: grid;
+  margin: 0;
+  padding: 0 6px 8px;
+  list-style: none;
+}
+
+.notiz__fav {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.notiz__fav:hover {
+  background: color-mix(in srgb, var(--petrol) 6%, transparent);
+}
+
+.notiz__fav input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ton-neu);
+}
+
+.notiz__fav > span {
+  display: grid;
+  gap: 2px;
+}
+
+.notiz__fav-dosis {
+  color: var(--text-hell);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notiz__fav-pfeil {
+    transition: none;
+  }
+}
+
 .notiz__dazu {
   display: flex;
   flex-wrap: wrap;

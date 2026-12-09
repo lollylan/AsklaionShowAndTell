@@ -1,0 +1,127 @@
+/* Einstellungen → Medikamentenfavoriten */
+
+.einstellungen.favoriten {
+  max-width: 860px;
+}
+
+.favoriten__gruppen {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.favoriten__gruppe {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--linie);
+  border-radius: 10px;
+  background: var(--flaeche);
+}
+
+.favoriten__kopf,
+.favoriten__reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.favoriten input {
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+}
+
+.favoriten input:focus-visible {
+  border-color: var(--petrol);
+  outline: 2px solid var(--petrol-hauch);
+}
+
+.favoriten__titel {
+  flex: 1;
+  font-family: var(--schrift-titel);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.favoriten__liste {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favoriten__med {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--petrol) 4%, transparent);
+}
+
+.favoriten__name {
+  flex: 1 1 220px;
+  font-weight: 700;
+}
+
+.favoriten__staerke,
+.favoriten__einheit {
+  flex: 0 1 140px;
+}
+
+.favoriten__schema {
+  display: flex;
+  gap: 4px;
+}
+
+.favoriten__schema input {
+  width: 46px;
+  text-align: center;
+}
+
+.favoriten__frei {
+  flex: 1 1 220px;
+}
+
+.favoriten__grund,
+.favoriten__hinweis {
+  flex: 1 1 240px;
+}
+
+.favoriten__knoepfe {
+  display: flex;
+  gap: 2px;
+}
+
+.favoriten__knoepfe button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--petrol);
+}
+
+.favoriten__knoepfe button:hover:not(:disabled) {
+  border-color: var(--petrol);
+  background: var(--petrol-hauch);
+}
+
+.favoriten__knoepfe button:disabled {
+  color: #b5bfc8;
+}
+
+.favoriten__gruppe > .knopf {
+  justify-self: start;
+}

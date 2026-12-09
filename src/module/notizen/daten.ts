@@ -51,6 +51,8 @@ export interface MedZeile {
   grund: string;
   /** Hinweis zur Einnahme, z. B. „vor dem Frühstück“. */
   hinweis: string;
+  /** Aus diesem Medikamentenfavoriten übernommen (favoriten.ts); der Haken dort nimmt sie wieder heraus. */
+  favorit?: string;
 }
 
 export interface MedikationZustand {
@@ -271,7 +273,7 @@ export function entpackeFreitext(paket: string): FreitextZustand | null {
 export function verpackeMedikation(m: MedikationZustand): string | null {
   const zeilen = gueltigeZeilen(m);
   if (zeilen.length === 0) return null;
-  return JSON.stringify(zeilen.map(({ id: _weg, ...rest }) => rest));
+  return JSON.stringify(zeilen.map(({ id: _weg, favorit: _auch, ...rest }) => rest));
 }
 
 export function entpackeMedikation(paket: string): MedikationZustand | null {

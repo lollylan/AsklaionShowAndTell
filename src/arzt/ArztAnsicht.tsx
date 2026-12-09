@@ -5,6 +5,7 @@ import { LEERE_SITZUNG, useSitzung, type Schnappschuss, type Sitzung } from '../
 import { findeModul, modulZustand, sichtbareModule, zusatzfunktionen, zuschaltbareModule } from '../kern/register';
 import { istModulAn, useModulAn, useZuschaltung } from '../kern/zuschaltung';
 import { useTranskript } from '../transkription/transkription';
+import { verbindeFavoriten } from '../module/notizen/favoriten';
 import { TranskriptSteuerung } from '../transkription/Steuerung';
 import { TRANSKRIPTION } from '../transkription/funktion';
 import { Einstellungen } from './Einstellungen';
@@ -146,6 +147,7 @@ export function ArztAnsicht({ sitzung }: { sitzung: Sitzung }) {
   // Transkriptionsassistent: Der Stand kommt immer an, die Steuerung oben rechts erscheint
   // nur, wenn er an diesem Rechner zugeschaltet ist und der Server ihn anbietet.
   const transkript = useTranskript(sitzung);
+  useEffect(() => verbindeFavoriten(sitzung), [sitzung]);
   const transkriptAn = useModulAn(TRANSKRIPTION.id) && transkript.verfuegbar;
 
   return (

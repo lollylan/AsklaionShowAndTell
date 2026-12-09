@@ -194,6 +194,34 @@
   border-top: 1px solid var(--auf-petrol-linie);
 }
 
+/* Bereiche der Einstellungen (Zusatzmodule, Audio, …) */
+.einstellungen-reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--linie);
+}
+
+.einstellungen-reiter button {
+  margin-bottom: -1px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-hell);
+  font-weight: 700;
+}
+
+.einstellungen-reiter button:hover {
+  color: var(--petrol);
+}
+
+.einstellungen-reiter button[aria-selected='true'] {
+  border-bottom-color: var(--kupfer);
+  color: var(--petrol);
+}
+
 .einstellungen {
   max-width: 640px;
 }

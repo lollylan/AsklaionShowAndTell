@@ -53,7 +53,7 @@ export function Modellwahl({ sitzung, transkript }: { sitzung: Sitzung; transkri
 
   return (
     <section className="einstellungen" aria-labelledby="einstellungen-modell">
-      <h2 id="einstellungen-modell">Sprachmodell des Transkriptionsassistenten</h2>
+      <h2 id="einstellungen-modell">Sprachmodell</h2>
       <p className="einstellungen__erklaerung">
         Mit diesem Modell schreibt der Assistent aus dem Transkript die Dokumentation. Zur Wahl stehen
         die Modelle, die auf dem Ollama-Server installiert sind. Größere Modelle schreiben meist

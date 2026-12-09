@@ -52,7 +52,7 @@ export function NormbefundEditor({ sitzung, transkript }: { sitzung: Sitzung; tr
 
   return (
     <section className="einstellungen" aria-labelledby="einstellungen-normbefunde">
-      <h2 id="einstellungen-normbefunde">Normalbefunde des Transkriptionsassistenten</h2>
+      <h2 id="einstellungen-normbefunde">Normalbefunde</h2>
       <p className="einstellungen__erklaerung">
         Die Bilder unter der Steuerung oben rechts: Ein Klick setzt den Wortlaut als Zeile in „Kontext
         und Notizen“, ein zweiter nimmt ihn heraus. Die Liste gilt für alle Zimmer an diesem Server.

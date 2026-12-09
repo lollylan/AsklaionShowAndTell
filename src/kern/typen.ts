@@ -137,6 +137,13 @@ export interface Modul<Z extends object> {
     /** Was das Ausblenden sonst noch bewirkt; erscheint unter dem Schalter. */
     hinweis?: string;
   };
+  /**
+   * Teile, die das Modul zu „Einstellungen“ im Arztfenster beisteuert, solange es an diesem
+   * Gerät eingeschaltet ist. `audio` erscheint im Bereich Audio unter „Sprachausgabe“.
+   */
+  einstellungen?: {
+    audio?: ComponentType;
+  };
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

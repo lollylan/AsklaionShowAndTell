@@ -37,7 +37,7 @@ export interface Sitzung {
    * Ton (binär). Ohne Server wirkungslos.
    */
   sende: (daten: object | ArrayBuffer) => void;
-  /** Hört auf Nachrichten des Nebenkanals (Art beginnt mit „sprache-“ oder „transkript-“). */
+  /** Hört auf Nachrichten des Nebenkanals (Art beginnt mit „sprache-“, „transkript-“ oder „favoriten“). */
   beiNachricht: (hoerer: (nachricht: Nebennachricht) => void) => () => void;
 }
 
@@ -126,7 +126,11 @@ function starteMitRelay(rolle: Rolle, raum: string): Sitzung {
       } catch {
         return;
       }
-      if (nachricht.t?.startsWith('sprache-') || nachricht.t?.startsWith('transkript-')) {
+      if (
+        nachricht.t?.startsWith('sprache-') ||
+        nachricht.t?.startsWith('transkript-') ||
+        nachricht.t?.startsWith('favoriten')
+      ) {
         if (nebenhoerer.size === 0) verpasst.push(nachricht as Nebennachricht);
         else nebenhoerer.forEach((h) => h(nachricht as Nebennachricht));
       } else if (nachricht.t === 'taste') {
