@@ -24,6 +24,27 @@ export interface Normbefund {
   text: string;
 }
 
+/** Ein geprüfter Kode aus dem Abschnitt LD. */
+export interface LdKode {
+  kode: string;
+  /** Diagnosesicherheit: G, V, A oder Z. */
+  endung: string;
+  /** Klassentitel aus dem Katalog. */
+  titel: string;
+  /** Die Diagnose, wie das Sprachmodell sie benannt hatte. */
+  diagnose: string;
+  /** bestaetigt = Kode des Modells passt, zugeordnet = aus dem Katalog gewählt, ungeprueft = nur vorhanden. */
+  art: 'bestaetigt' | 'zugeordnet' | 'ungeprueft';
+}
+
+/** Ergebnis der ICD-Prüfung von LD (nur, wenn der Server einen Katalog hat). */
+export interface LdPruefung {
+  katalog: string;
+  kodes: LdKode[];
+  /** Diagnosen, zu denen sich kein Kode fand; sie stehen nicht in der Dokumentation. */
+  offen: string[];
+}
+
 export type Lage = 'aus' | 'laeuft' | 'pause' | 'schreibt' | 'fertig';
 
 export interface Transkript {
@@ -39,6 +60,7 @@ export interface Transkript {
   /** Zeitpunkt (Date.now()) dieser Meldung, damit die Uhr dazwischen weiterläuft. */
   seit: number;
   ergebnis: string;
+  ld: LdPruefung | null;
   /** id des Formats der letzten Dokumentation. */
   format: string | null;
   /** Kontext und Notizen des Arztes, wie der Server sie kennt (nach dem Neuladen). */
@@ -61,6 +83,7 @@ const LEER: Transkript = {
   sekunden: 0,
   seit: 0,
   ergebnis: '',
+  ld: null,
   format: null,
   notiz: '',
   fehler: null,
@@ -90,6 +113,7 @@ export function useTranskript(sitzung: Sitzung): Transkript {
                 sekunden: Number(n.sekunden) || 0,
                 seit: Date.now(),
                 ergebnis: String(n.ergebnis ?? ''),
+                ld: (n.ld as LdPruefung | null) ?? null,
                 format: (n.format as string | null) ?? null,
                 notiz: String(n.notiz ?? ''),
                 fehler: (n.fehler as string | null) ?? null,

@@ -288,6 +288,32 @@ export function TranskriptSteuerung({
               <pre aria-live="off" aria-busy={lage === 'schreibt'}>
                 {transkript.ergebnis || (lage === 'schreibt' ? 'Das Sprachmodell liest die Mitschrift …' : '–')}
               </pre>
+              {lage === 'fertig' && transkript.ld && (
+                <div className="transkript__ld">
+                  <h4>LD geprüft gegen {transkript.ld.katalog}</h4>
+                  {transkript.ld.kodes.length > 0 && (
+                    <ul>
+                      {transkript.ld.kodes.map((k) => (
+                        <li key={k.kode} title={k.diagnose ? `Im Gespräch: ${k.diagnose}` : undefined}>
+                          <strong>
+                            {k.kode}
+                            {k.endung}
+                          </strong>{' '}
+                          {k.titel}
+                          {k.art === 'ungeprueft' && <em> – nicht gegen den Klartext geprüft</em>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {transkript.ld.offen.length > 0 && (
+                    <p className="meldung" role="alert">
+                      <TriangleAlert size={18} strokeWidth={1.75} aria-hidden="true" />
+                      Ohne passenden ICD-10-Kode, deshalb nicht in LD – bitte von Hand kodieren:{' '}
+                      {transkript.ld.offen.join('; ')}
+                    </p>
+                  )}
+                </div>
+              )}
               {lage === 'fertig' && (
                 <>
                   <div className="transkript__reihe">

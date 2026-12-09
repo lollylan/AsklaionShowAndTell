@@ -315,6 +315,41 @@
   user-select: text;
 }
 
+/* Was die Kodes in LD bedeuten – nur zum Gegenlesen, nicht Teil der kopierten Dokumentation */
+.transkript__ld {
+  display: grid;
+  gap: 6px;
+}
+
+.transkript__ld h4 {
+  margin: 0;
+  font-family: var(--schrift-text);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-hell);
+}
+
+.transkript__ld ul {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-hell);
+}
+
+.transkript__ld strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.transkript__ld em {
+  font-style: normal;
+  color: var(--kupfer-dunkel);
+}
+
 .transkript__reihe {
   display: flex;
   flex-wrap: wrap;

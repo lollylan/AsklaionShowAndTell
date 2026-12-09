@@ -15,10 +15,19 @@
 // Raums, nie an den Patientenbildschirm. „Neue Sitzung“ und „Verwerfen“ löschen alles, ein
 // verlassener Raum verliert es mit dem Aufräumen des Relays. Auf der Platte liegen nur die
 // Ausgabeformate (transkription-formate.json) und die Normalbefunde (transkription-normbefunde.json).
+//
+// ICD-10 (nur Praxisfassung): Liegt server/privat/icd.mjs mit seinem Katalog vor, wird der
+// Abschnitt LD nach dem Schreiben gegen die ICD-10-GM geprüft und enthält danach je Zeile nur
+// einen Kode, den es gibt, mit Diagnosesicherheit („J06.9G“). Ohne den Ordner – im öffentlichen
+// Quelltext – bleibt LD, wie das Modell es schreibt.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ERFUNDEN, alsWav, hole, verbinde } from './sprache.mjs';
+
+const icdDatei = new URL('./privat/icd.mjs', import.meta.url);
+/** @type {typeof import('./privat/icd.mjs') | null} */
+const icd = existsSync(fileURLToPath(icdDatei)) ? await import(icdDatei.href) : null;
 
 const ABTASTRATE = 16000;
 const RAHMEN = 480; // 30 ms
@@ -244,6 +253,9 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
     }
   }
 
+  const katalog = icd?.ladeKatalog() ?? null;
+  if (katalog) console.log(`Transkription: LD wird gegen ${katalog.name} geprüft (${katalog.anzahl} Kodes).`);
+
   /** @type {Map<string, any>} */
   const raeume = new Map();
   let dolmetscherHoert = () => false;
@@ -262,6 +274,10 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
         naechste: 1,
         sekunden: 0,
         ergebnis: '',
+        /** Die Antwort des Modells vor der ICD-Prüfung; Grundlage für Änderungswünsche. */
+        roh: '',
+        /** Ergebnis der ICD-Prüfung von LD: { katalog, kodes, offen } oder null. */
+        ld: null,
         format: null,
         notiz: '',
         fehler: null,
@@ -293,6 +309,7 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
     offen: raum.teile.filter((t) => !t.text).length,
     sekunden: Math.round(raum.sekunden),
     ergebnis: raum.ergebnis,
+    ld: raum.ld,
     format: raum.format,
     notiz: raum.notiz,
     fehler: raum.fehler,
@@ -442,6 +459,51 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
     return saeubere(roh);
   }
 
+  /**
+   * Kurze Rückfrage ohne Strom, etwa „welcher dieser Kodes passt?“. Die Antwort folgt dem
+   * JSON-Schema, soweit der Server das kann (Ollama: format, OpenAI: response_format).
+   */
+  async function frageKurz(nachrichten, schema, signal, mitZusatz = true) {
+    const ollama = new URL(modell.url).pathname.endsWith('/api/chat');
+    const zusatz = mitZusatz
+      ? Object.fromEntries(Object.entries(modell.zusatz ?? {}).filter(([, wert]) => wert !== null))
+      : {};
+    const anfrage = ollama
+      ? {
+          model: modell.modell,
+          messages: nachrichten,
+          stream: false,
+          keep_alive: '30m',
+          format: schema,
+          options: { num_ctx: modell.kontext, temperature: 0 },
+          ...zusatz,
+        }
+      : {
+          model: modell.modell,
+          messages: nachrichten,
+          stream: false,
+          temperature: 0,
+          ...(mitZusatz
+            ? { response_format: { type: 'json_schema', json_schema: { name: 'antwort', schema, strict: true } } }
+            : {}),
+          ...zusatz,
+        };
+    const antwort = await fetch(modell.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...kopf(modell.schluessel) },
+      body: JSON.stringify(anfrage),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
+    });
+    if (!antwort.ok) {
+      const text = await antwort.text().catch(() => '');
+      if (antwort.status === 400 && mitZusatz) return frageKurz(nachrichten, schema, signal, false);
+      throw new Error(`Antwort ${antwort.status} ${text.slice(0, 200)}`);
+    }
+    const daten = await antwort.json();
+    const roh = String((ollama ? daten.message?.content : daten.choices?.[0]?.message?.content) ?? '');
+    return roh.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  }
+
   /** Aus dem Transkript die Dokumentation machen. Mit `wunsch` wird die vorige überarbeitet. */
   async function schreibe(name, raum, wunsch) {
     const lauf = raum.lauf;
@@ -453,9 +515,10 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
     }
     const format = formatVon(raum.format);
     raum.format = format.id;
-    const vorher = raum.ergebnis;
+    const vorher = { ergebnis: raum.ergebnis, roh: raum.roh, ld: raum.ld };
+    const mitLd = katalog && icd.hatLd(format.prompt);
     const nachrichten = [
-      { role: 'system', content: format.prompt },
+      { role: 'system', content: format.prompt + (mitLd ? icd.LD_ZUSATZ : '') },
       {
         role: 'user',
         content:
@@ -463,15 +526,17 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
           `Transkript des Gesprächs:\n${transkript}`,
       },
     ];
-    if (wunsch && vorher) {
+    if (wunsch && vorher.ergebnis) {
       nachrichten.push(
-        { role: 'assistant', content: vorher },
+        // Mit dem Klartext der Diagnosen, wie das Modell ihn geschrieben hatte
+        { role: 'assistant', content: vorher.roh || vorher.ergebnis },
         { role: 'user', content: `Überarbeite die Dokumentation im selben Format. Änderungswunsch: ${wunsch}` },
       );
     }
 
     raum.lage = 'schreibt';
     raum.ergebnis = '';
+    raum.ld = null;
     raum.fehler = null;
     raum.abbruch = new AbortController();
     sendeStand(name, raum);
@@ -490,12 +555,22 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
         raum.abbruch.signal,
       );
       if (raum.lauf !== lauf) return;
+      raum.roh = text;
       raum.ergebnis = text;
+      if (katalog && text) {
+        // LD: nur Kodes, die es gibt. Solange bleibt die Lage „schreibt“, damit nichts
+        // Ungeprüftes in die Zwischenablage geht.
+        const signal = raum.abbruch.signal;
+        const geprueft = await icd.pruefeLd(text, katalog, (n, schema) => frageKurz(n, schema, signal));
+        if (raum.lauf !== lauf) return;
+        raum.ergebnis = geprueft.text;
+        raum.ld = geprueft.ld;
+      }
       raum.lage = 'fertig';
       if (!text) raum.fehler = `Das Sprachmodell (${modell.modell}) hat nichts geantwortet.`;
     } catch (fehler) {
       if (raum.lauf !== lauf) return;
-      raum.ergebnis = vorher;
+      Object.assign(raum, vorher);
       raum.lage = 'fertig';
       raum.fehler = `Das Sprachmodell antwortet nicht (${modell.url}, Modell ${modell.modell}). Läuft Ollama? Das Transkript bleibt erhalten.`;
       console.error(`Transkription: Sprachmodell fehlgeschlagen – ${fehler.message}`);
@@ -512,6 +587,8 @@ export function erzeugeTranskription(einstellungen, erkennungVorgabe, sende) {
     raum.teile = [];
     raum.sekunden = 0;
     raum.ergebnis = '';
+    raum.roh = '';
+    raum.ld = null;
     raum.fehler = null;
     raum.erkennen = Promise.resolve();
     if (mitNotiz) raum.notiz = '';
