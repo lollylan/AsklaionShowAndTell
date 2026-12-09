@@ -1,11 +1,11 @@
 import './steuerung.css';
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
   Ban,
   Check,
-  ChevronRight,
+  ChevronDown,
   Star,
   MonitorPlay,
   NotebookPen,
@@ -32,7 +32,7 @@ import {
   type MedZeile,
   type MedikationZustand,
 } from './daten';
-import { useFavoriten, zeileAusFavorit, type Favorit, type FavoritenGruppe } from './favoriten';
+import { useFavoriten, zeileAusFavorit, type Favorit } from './favoriten';
 
 const SYMBOL: Record<Art, typeof Plus> = { neu: Plus, geaendert: RefreshCw, abgesetzt: Ban, bleibt: Check };
 
@@ -232,6 +232,8 @@ function MedikationEingabe({
 
   return (
     <section className="notiz__med" aria-label="Medikationsänderung">
+      <Favoriten zeilen={zeilen} aendern={aendern} />
+
       <datalist id={liste}>
         {NAMEN.map((n) => (
           <option key={n} value={n} />
@@ -264,8 +266,6 @@ function MedikationEingabe({
           </li>
         ))}
       </ol>
-
-      <Favoriten zeilen={zeilen} aendern={aendern} />
 
       <div className="notiz__dazu" role="group" aria-label="Medikament hinzufügen">
         {ARTEN.map((a) => {
@@ -302,9 +302,11 @@ function MedikationEingabe({
 }
 
 /**
- * Medikamentenfavoriten als aufklappbare Gruppen: Ein Haken setzt das Medikament mit fertiger
- * Dosierung als „Neu ansetzen“ in den Plan, das Abhaken nimmt die Zeile wieder heraus.
- * Gepflegt unter Einstellungen → Medikamentenfavoriten.
+ * Medikamentenfavoriten oben im Plan: je Gruppe ein Knopf, der ein schwebendes Auswahlfeld
+ * öffnet (drei Favoriten je Zeile). Es schiebt nichts zur Seite und bleibt offen, solange man
+ * Haken setzt; ein Haken setzt das Medikament mit fertiger Dosierung als „Neu ansetzen“ in den
+ * Plan, das Abhaken nimmt die Zeile wieder heraus. Gepflegt unter Einstellungen →
+ * Medikamentenfavoriten.
  */
 function Favoriten({
   zeilen,
@@ -314,6 +316,27 @@ function Favoriten({
   aendern: (neu: (alt: MedikationZustand) => MedikationZustand) => void;
 }) {
   const { gruppen } = useFavoriten();
+  const [offen, setOffen] = useState<string | null>(null);
+  const rahmen = useRef<HTMLDivElement>(null);
+  const feld = useId();
+
+  // Klick daneben oder Escape schließt das Auswahlfeld.
+  useEffect(() => {
+    if (!offen) return;
+    const daneben = (e: PointerEvent) => {
+      if (!rahmen.current?.contains(e.target as Node)) setOffen(null);
+    };
+    const taste = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOffen(null);
+    };
+    document.addEventListener('pointerdown', daneben);
+    document.addEventListener('keydown', taste);
+    return () => {
+      document.removeEventListener('pointerdown', daneben);
+      document.removeEventListener('keydown', taste);
+    };
+  }, [offen]);
+
   if (gruppen.length === 0) return null;
   const gewaehlt = new Set(zeilen.map((z) => z.favorit).filter(Boolean));
   const schalte = (f: Favorit, an: boolean) =>
@@ -324,65 +347,71 @@ function Favoriten({
           : { zeilen: [...alt.zeilen, zeileAusFavorit(f)] }
         : { zeilen: alt.zeilen.filter((z) => z.favorit !== f.id) },
     );
-  return (
-    <section className="notiz__favoriten" aria-label="Favoriten">
-      <h3>
-        <Star size={16} strokeWidth={2} aria-hidden="true" />
-        Favoriten – abhaken, was neu angesetzt wird
-      </h3>
-      {gruppen.map((g) => (
-        <FavoritenGruppeAuswahl key={g.id} gruppe={g} gewaehlt={gewaehlt} schalte={schalte} />
-      ))}
-    </section>
-  );
-}
+  const gruppe = gruppen.find((g) => g.id === offen) ?? null;
 
-function FavoritenGruppeAuswahl({
-  gruppe,
-  gewaehlt,
-  schalte,
-}: {
-  gruppe: FavoritenGruppe;
-  gewaehlt: Set<string | undefined>;
-  schalte: (f: Favorit, an: boolean) => void;
-}) {
-  const anzahl = gruppe.medikamente.filter((m) => gewaehlt.has(m.id)).length;
   return (
-    <details className="notiz__fav-gruppe">
-      <summary>
-        <ChevronRight size={18} strokeWidth={2} aria-hidden="true" className="notiz__fav-pfeil" />
-        <span>{gruppe.titel}</span>
-        {anzahl > 0 && <span className="notiz__fav-zahl">{anzahl} gewählt</span>}
-      </summary>
-      {gruppe.medikamente.length === 0 ? (
-        <p className="notiz__hinweis">Noch keine Medikamente in dieser Gruppe.</p>
-      ) : (
-        <ul>
-          {gruppe.medikamente.map((m) => (
-            <li key={m.id}>
-              <label className="notiz__fav">
-                <input
-                  type="checkbox"
-                  checked={gewaehlt.has(m.id)}
-                  onChange={(e) => schalte(m, e.target.checked)}
-                />
-                <span>
-                  <strong>
-                    {m.name}
-                    {m.staerke && ` ${m.staerke}`}
-                  </strong>
-                  <span className="notiz__fav-dosis">
-                    {[dosisText(m.dosis) + (hatSchema(m.dosis) && m.einheit ? ` ${m.einheit}` : ''), m.grund, m.hinweis]
-                      .filter((t) => t.trim())
-                      .join(' · ')}
-                  </span>
-                </span>
-              </label>
-            </li>
-          ))}
-        </ul>
+    <div className="notiz__favoriten" ref={rahmen}>
+      <div className="notiz__fav-leiste" role="group" aria-label="Favoriten">
+        <span className="notiz__fav-titel">
+          <Star size={16} strokeWidth={2} aria-hidden="true" />
+          Favoriten
+        </span>
+        {gruppen.map((g) => {
+          const anzahl = g.medikamente.filter((m) => gewaehlt.has(m.id)).length;
+          return (
+            <button
+              key={g.id}
+              type="button"
+              className="notiz__fav-knopf"
+              aria-expanded={offen === g.id}
+              aria-controls={offen === g.id ? feld : undefined}
+              onClick={() => setOffen((alt) => (alt === g.id ? null : g.id))}
+            >
+              {g.titel}
+              {anzahl > 0 && <span className="notiz__fav-zahl">{anzahl}</span>}
+              <ChevronDown size={16} strokeWidth={2} aria-hidden="true" className="notiz__fav-pfeil" />
+            </button>
+          );
+        })}
+      </div>
+
+      {gruppe && (
+        <div className="notiz__fav-feld" id={feld} role="group" aria-label={gruppe.titel}>
+          {gruppe.medikamente.length === 0 ? (
+            <p className="notiz__hinweis">Noch keine Medikamente in dieser Gruppe.</p>
+          ) : (
+            <ul>
+              {gruppe.medikamente.map((m) => (
+                <li key={m.id}>
+                  <label className="notiz__fav">
+                    <input
+                      type="checkbox"
+                      checked={gewaehlt.has(m.id)}
+                      onChange={(e) => schalte(m, e.target.checked)}
+                    />
+                    <span>
+                      <strong>
+                        {m.name}
+                        {m.staerke && ` ${m.staerke}`}
+                      </strong>
+                      <span className="notiz__fav-dosis">
+                        {dosisText(m.dosis) + (hatSchema(m.dosis) && m.einheit ? ` ${m.einheit}` : '')}
+                      </span>
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="notiz__fav-fuss">
+            <span>Abgehakte Medikamente stehen unten als „Neu“ und lassen sich dort anpassen.</span>
+            <button type="button" className="knopf" onClick={() => setOffen(null)}>
+              Fertig
+            </button>
+          </div>
+        </div>
       )}
-    </details>
+    </div>
   );
 }
 
