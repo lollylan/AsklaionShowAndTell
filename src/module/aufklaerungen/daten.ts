@@ -35,6 +35,8 @@ import { VERSORGUNG } from './daten/versorgung';
 import { LID_HAUT } from './daten/lid-haut';
 import { KRAETZE } from './daten/kraetze';
 import { GESCHLECHTSKRANKHEITEN } from './daten/geschlechtskrankheiten';
+import { AUTISMUS } from './daten/autismus';
+import { BALANITIS } from './daten/balanitis';
 
 export { GEBIETE, SEITEN } from './daten/typen';
 export type { Blattseite, GebietId, Krankheit, SeiteId } from './daten/typen';
@@ -54,6 +56,7 @@ const gruppen: Krankheit[][] = [
   MAGEN_BAUCHWAND,
   AFTER,
   KOPF,
+  AUTISMUS,
   SEELE_ALTER,
   VERLETZUNGEN,
   HAUT,
@@ -61,6 +64,7 @@ const gruppen: Krankheit[][] = [
   HAUT_WEITERE,
   LID_HAUT,
   KRAETZE,
+  BALANITIS,
   BESCHWERDEN,
   BESCHWERDEN_WEITERE,
   ARBEIT,
