@@ -15,8 +15,14 @@ const I = 'impfungen:';
 const V = 'vorsorge:';
 const P = 'ablaeufe:';
 const O = 'orthopaedie:';
+const T = 'testungen:';
 
 const GRUPPEN: string[][] = [
+  // Testungen
+  [T + 'phq9', A + 'depression'],
+  [T + 'uhrentest', A + 'demenz'],
+  [T + 'farbsehen', T + 'sehschaerfe', T + 'amsler'],
+
   // Herz und Gefäße
   [A + 'bluthochdruck', W + 'blutdruck', M + 'ramipril', M + 'candesartan', M + 'amlodipin', M + 'hct', A + 'langzeitmessung'],
   [A + 'khk', K + 'herz', M + 'ass', M + 'atorvastatin', M + 'bisoprolol', A + 'ekg', W + 'ldl', P + 'dmp'],

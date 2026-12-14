@@ -1,0 +1,390 @@
+/* Bühne der Testungen. Maße in px auf 1920 × 1080. Anleitungen auf Petrol wie die übrigen
+   Module; die eigentlichen Tests auf hellem Grund, damit Farben und Kontraste stimmen. */
+
+.testbuehne {
+  position: absolute;
+  inset: 0;
+  color: var(--auf-petrol);
+}
+
+.testbuehne[data-hell='true'] {
+  background: #f7f7f5;
+  color: var(--text);
+}
+
+.testbuehne__seite {
+  position: absolute;
+  inset: 0;
+  animation: test-ein 700ms var(--raus) both;
+}
+
+@keyframes test-ein {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+/* ---------- Start ---------- */
+
+.teststart {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.teststart__titel {
+  max-width: 1300px;
+  margin-bottom: 48px;
+  font-family: var(--schrift-titel);
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.teststart__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 36px;
+  color: var(--auf-petrol-leise);
+}
+
+/* ---------- Anleitung ---------- */
+
+.testanleitung {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 560px;
+  align-items: center;
+  gap: 90px;
+  padding: 0 120px;
+}
+
+.testanleitung__zusatz {
+  margin-bottom: 10px;
+  font-size: 30px;
+  color: var(--auf-petrol-leise);
+}
+
+.testanleitung h2 {
+  margin-bottom: 36px;
+  font-size: 76px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--auf-petrol);
+}
+
+.testanleitung__schritte {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+  font-size: 33px;
+  line-height: 1.32;
+}
+
+.testanleitung__schritte li {
+  position: relative;
+  padding-inline-start: 64px;
+  counter-increment: schritt;
+}
+
+.testanleitung__schritte li::before {
+  content: counter(schritt);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--auf-petrol);
+  color: var(--petrol-dunkel);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.testanleitung__hinweis {
+  margin-top: 34px;
+  padding-top: 18px;
+  max-width: 1000px;
+  font-size: 28px;
+  line-height: 1.35;
+  color: var(--auf-petrol-leise);
+  background: linear-gradient(var(--kupfer-hell), var(--kupfer-hell)) left top / 96px 4px
+    no-repeat;
+}
+
+.testanleitung__bild {
+  display: grid;
+  place-items: center;
+}
+
+.testanleitung__tafel {
+  width: 540px;
+  height: 540px;
+}
+
+.testanleitung__tafel .testtafel {
+  width: 100%;
+  height: 100%;
+}
+
+.testanleitung__abstand {
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+}
+
+.testanleitung__abstand svg {
+  padding: 30px;
+  border-radius: 12px;
+  background: #fff;
+  box-sizing: content-box;
+}
+
+.testanleitung__abstand p {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 30px;
+  color: var(--auf-petrol-leise);
+}
+
+.testanleitung__abstand strong {
+  font-family: var(--schrift-titel);
+  font-size: 96px;
+  line-height: 1.1;
+  color: var(--auf-petrol);
+}
+
+.testanleitung__skala {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.testanleitung__skala li {
+  padding: 20px 28px;
+  border: 2px solid var(--auf-petrol-linie);
+  border-radius: 12px;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+/* ---------- Farbtafeln ---------- */
+
+.testtafelseite {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.testtafelseite__tafel {
+  width: 960px;
+  height: 960px;
+}
+
+.testtafelseite__tafel .testtafel {
+  width: 100%;
+  height: 100%;
+}
+
+.testtafelseite__frage {
+  position: absolute;
+  left: 80px;
+  bottom: 70px;
+  max-width: 380px;
+  font-family: var(--schrift-titel);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--petrol);
+}
+
+/* ---------- Sehzeichen ---------- */
+
+.testsehen,
+.testamsler {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.testsehen__auge {
+  position: absolute;
+  left: 80px;
+  top: 56px;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.testsehen__zeile {
+  display: block;
+}
+
+/* ---------- Amsler-Gitter ---------- */
+
+.testamsler__rand {
+  position: absolute;
+  left: 80px;
+  bottom: 70px;
+  display: grid;
+  gap: 18px;
+  max-width: 380px;
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.testamsler__auge {
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.testamsler__rand span {
+  display: block;
+  color: var(--text-hell);
+}
+
+.testamsler__rand strong {
+  font-family: var(--schrift-titel);
+  font-size: 56px;
+  color: var(--petrol);
+}
+
+/* ---------- Messbalken ---------- */
+
+.testmessung {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 60px;
+  font-size: 40px;
+  color: var(--text-hell);
+}
+
+/* ---------- Uhrentest, Ende des Fragebogens ---------- */
+
+.testzeichnen {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  top: 50%;
+  display: grid;
+  gap: 40px;
+  translate: 0 -50%;
+}
+
+.testzeichnen p {
+  max-width: 1500px;
+  font-family: var(--schrift-titel);
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.testzeichnen .testzeichnen__leise {
+  font-family: var(--schrift-text);
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--auf-petrol-leise);
+}
+
+/* ---------- PHQ-9 ---------- */
+
+.testphq {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 70px 120px 90px;
+}
+
+.testphq__einleitung {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 60px;
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--auf-petrol-leise);
+}
+
+.testphq__einleitung span:first-child {
+  max-width: 1300px;
+}
+
+.testphq__nummer {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.testphq__frage {
+  align-self: center;
+  max-width: 1560px;
+  font-size: 72px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--auf-petrol);
+}
+
+.testphq__frage[data-lang='true'] {
+  font-size: 50px;
+  line-height: 1.25;
+}
+
+.testphq__antworten {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.testphq__antwort {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 24px 28px;
+  border: 3px solid var(--auf-petrol-linie);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--auf-petrol);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background 220ms var(--raus),
+    border-color 220ms var(--raus);
+}
+
+.testphq__antwort[data-gewaehlt='true'] {
+  border-color: var(--kupfer-hell);
+  background: var(--kupfer);
+  color: #fff;
+}

@@ -1,0 +1,23 @@
+.test-zettel ul,
+.test-zettel ol {
+  margin: 6px 0;
+  padding-inline-start: 20px;
+}
+
+.test-zettel__amsler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+
+.test-zettel__amsler svg {
+  flex: none;
+}
+
+.test-zettel__amsler ol {
+  flex: 1;
+  min-width: 50mm;
+}

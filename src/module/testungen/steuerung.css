@@ -1,0 +1,409 @@
+.tests {
+  display: grid;
+  gap: 40px;
+  max-width: 860px;
+}
+
+.tests h2 {
+  margin-bottom: 14px;
+  font-size: 17px;
+}
+
+.tests__hilfe {
+  max-width: 68ch;
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.tests__wahl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.tests__testknopf {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 64px;
+  text-align: start;
+}
+
+.tests__testknopf small {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.tests__laeuft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 8px;
+  background: var(--kupfer);
+  color: #fff;
+}
+
+.tests__laeuft > span {
+  flex: 1;
+}
+
+.tests__laeuft svg {
+  flex: none;
+}
+
+.tests__laeuft .knopf {
+  border-color: #fff;
+  color: var(--kupfer-dunkel);
+}
+
+.tests__blaettern {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 22px;
+}
+
+.tests__seiten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.tests__seitenknopf {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  background: var(--flaeche);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-hell);
+}
+
+.tests__seitenknopf:hover {
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+.tests__seitenknopf[aria-pressed='true'] {
+  border-color: var(--kupfer);
+  background: var(--kupfer);
+  color: #fff;
+}
+
+.tests__teil {
+  display: grid;
+  gap: 14px;
+}
+
+.tests__feld {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.tests__marke {
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.tests__wahlreihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.knopf.tests__klein {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+.knopf.tests__stufe {
+  min-width: 48px;
+  padding-inline: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tests__zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Tafeln und PHQ-Fragen: eine Zeile je Bild */
+
+.tests__tafeln,
+.tests__phq {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--linie);
+  list-style: none;
+}
+
+.tests__tafeln li,
+.tests__phq li {
+  display: grid;
+  grid-template-columns: 34px 96px 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--linie);
+}
+
+.tests__phq li {
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+}
+
+.tests__tafeln li[data-gezeigt='true'],
+.tests__phq li[data-gezeigt='true'] {
+  background: var(--petrol-hauch);
+}
+
+.tests__phq li[data-warn='true'] .tests__phqname {
+  font-weight: 700;
+  color: var(--kupfer-dunkel);
+}
+
+.tests__tafelnr {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--linie);
+  border-radius: 50%;
+  background: var(--flaeche);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-hell);
+}
+
+.tests__tafelnr:hover {
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+.tests__tafelart {
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.tests__zahl {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--petrol);
+}
+
+.tests__bewertung {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.tests__urteil {
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.tests__urteil .tests__hilfe {
+  font-weight: 400;
+}
+
+.tests__alarm {
+  max-width: none;
+  border-color: var(--kupfer);
+  font-weight: 700;
+}
+
+/* Sehtest */
+
+.tests__richtungen {
+  display: grid;
+  grid-template-columns: 80px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.tests__pfeile {
+  display: flex;
+  gap: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--petrol-hauch);
+  color: var(--petrol);
+}
+
+.tests__visus {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--linie);
+}
+
+.tests__visus > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--linie);
+}
+
+.tests__visus dt {
+  color: var(--text-hell);
+}
+
+.tests__visus dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--petrol);
+}
+
+.tests__weg {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-hell);
+}
+
+.tests__weg:hover {
+  background: var(--petrol-hauch);
+  color: var(--kupfer-dunkel);
+}
+
+/* Uhrentest */
+
+.tests__shulman {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tests__shulmanknopf {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  text-align: start;
+}
+
+.tests__shulmanknopf:hover {
+  border-color: var(--petrol);
+}
+
+.tests__shulmanknopf > strong {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--petrol-hauch);
+  color: var(--petrol);
+}
+
+.tests__shulmanknopf b {
+  display: block;
+  color: var(--petrol);
+}
+
+.tests__shulmanknopf small {
+  display: block;
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.tests__shulmanknopf[aria-pressed='true'] {
+  border-color: var(--kupfer);
+  background: var(--warmweiss);
+}
+
+.tests__shulmanknopf[aria-pressed='true'] > strong {
+  background: var(--kupfer);
+  color: #fff;
+}
+
+/* Ergebnis */
+
+.tests__ergebnis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+}
+
+.tests__ergebniskopf {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-hell);
+}
+
+.tests__ergebniszeile {
+  font-size: 14px;
+}
+
+/* Einrichten */
+
+.tests__einrichten .meldung {
+  margin-bottom: 12px;
+}
+
+.tests__einrichten .tests__hilfe {
+  margin-bottom: 12px;
+}
+
+.tests__cm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-hell);
+}
+
+.tests__cm input {
+  width: 90px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  background: var(--flaeche);
+  font-size: 15px;
+  color: var(--text);
+}
+
+.tests__quellen {
+  max-width: 80ch;
+  font-size: 12px;
+  color: var(--text-hell);
+}
