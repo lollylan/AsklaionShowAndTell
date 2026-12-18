@@ -2646,5 +2646,230 @@
       "Manchmal sieht man einen Milbengang: einen feinen, leicht geschwungenen Strich von wenigen Millimetern, am Ende ein dunkler Punkt – die Milbe.",
       "Am Körper zeigt sich oft ein juckender Ausschlag mit vielen kleinen Knötchen und Kratzspuren, auch dort, wo gar keine Milben sitzen."
     ]
+  },
+  "zysten": {
+    "titel": "So sieht eine Zyste im Ultraschall aus",
+    "aufnahmen": [
+      {
+        "datei": "zysten-1.jpg",
+        "titel": "Einfache Zyste in der Niere",
+        "art": "Ultraschall",
+        "urheber": "Kristoffer Lindskov Hansen, Michael Bachmann Nielsen, Caroline Ewertsen",
+        "lizenz": "CC BY 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Simple_cyst_with_posterior_enhancement.jpg",
+        "marken": [
+          {
+            "x": 0.56,
+            "y": 0.43,
+            "text": "Zyste"
+          },
+          {
+            "x": 0.57,
+            "y": 0.78,
+            "text": "heller dahinter"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Die Zyste ist rund, glatt begrenzt und ganz schwarz: Flüssigkeit wirft keinen Schall zurück.",
+      "Hinter der Zyste ist das Bild heller, weil der Schall durch die Flüssigkeit ungehindert durchkommt.",
+      "An diesen Zeichen erkennt man eine einfache, harmlose Zyste sicher."
+    ]
+  },
+  "leberzyste": {
+    "aufnahmen": [
+      {
+        "datei": "leberzyste-1.jpg",
+        "titel": "Leber mit Zyste",
+        "art": "Ultraschall",
+        "urheber": "R. Badea und Simona Ioanitescu",
+        "lizenz": "CC BY 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_liver_cyst.jpg",
+        "marken": [
+          {
+            "x": 0.53,
+            "y": 0.35,
+            "text": "Leber"
+          },
+          {
+            "x": 0.28,
+            "y": 0.72,
+            "text": "Zyste"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Unten in der Leber liegt eine große, runde, schwarze Zyste mit glattem Rand.",
+      "Das Lebergewebe drumherum ist gleichmäßig grau – die Leber ist gesund.",
+      "Die Kreuzchen sind Messpunkte: So lässt sich die Größe bei der nächsten Kontrolle vergleichen."
+    ]
+  },
+  "nierenzyste": {
+    "aufnahmen": [
+      {
+        "datei": "nierenzyste-1.jpg",
+        "titel": "Niere mit Zyste",
+        "art": "Ultraschall",
+        "urheber": "Ptrump16",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Renal_cyst_ultrasound.jpg",
+        "marken": [
+          {
+            "x": 0.32,
+            "y": 0.4,
+            "text": "Niere"
+          },
+          {
+            "x": 0.47,
+            "y": 0.68,
+            "text": "Zyste"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Oben liegt die Niere, an ihrem unteren Rand hängt eine runde, schwarze Zyste.",
+      "Sie ist glatt begrenzt und innen ganz gleichmäßig: eine einfache Nierenzyste.",
+      "Die gelben Linien sind Messungen der Größe."
+    ]
+  },
+  "eierstockzyste": {
+    "aufnahmen": [
+      {
+        "datei": "eierstockzyste-1.jpg",
+        "titel": "Kleine Zyste, etwa 2 cm",
+        "art": "Ultraschall",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2cmleftovariancyst.png",
+        "marken": [
+          {
+            "x": 0.6,
+            "y": 0.29,
+            "text": "Zyste"
+          }
+        ]
+      },
+      {
+        "datei": "eierstockzyste-2.jpg",
+        "titel": "Große Zyste, etwa 5 cm",
+        "art": "Ultraschall",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:LargeLeftOvCyst5cm.png",
+        "marken": [
+          {
+            "x": 0.5,
+            "y": 0.3,
+            "text": "Zyste"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Beide Bilder stammen aus dem Ultraschall durch die Scheide. Die Zyste ist jeweils der schwarze, glatte Raum im Eierstock.",
+      "Links eine kleine Zyste, wie sie im Zyklus oft entsteht. Rechts eine große mit fünf Zentimetern.",
+      "Große Zysten werden genauer beobachtet, weil sie den Eierstock schwer machen und sich selten drehen können."
+    ]
+  },
+  "baker-zyste": {
+    "aufnahmen": [
+      {
+        "datei": "baker-zyste-1.jpg",
+        "titel": "Zyste in der Kniekehle",
+        "art": "Ultraschall",
+        "urheber": "Intermedichbo",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Baker's_cyst.jpg",
+        "marken": [
+          {
+            "x": 0.51,
+            "y": 0.28,
+            "text": "Zyste"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "In der Kniekehle liegt eine längliche, schwarze Zyste, gefüllt mit Gelenkflüssigkeit.",
+      "Diese ist gut vier Zentimeter lang. Im Ultraschall lässt sie sich leicht von einer Thrombose unterscheiden."
+    ]
+  },
+  "ganglion": {
+    "aufnahmen": [
+      {
+        "datei": "ganglion-1.jpg",
+        "titel": "Überbein am Handrücken",
+        "art": "Foto",
+        "urheber": "Esturcke",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Ganglion-cyst.jpg",
+        "marken": [
+          {
+            "x": 0.15,
+            "y": 0.27,
+            "text": "Überbein"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Auf dem Handrücken, kurz vor dem Handgelenk, wölbt sich eine glatte, runde Beule vor.",
+      "Sie fühlt sich prall an und ist leicht verschieblich. Beim Beugen der Hand tritt sie oft deutlicher hervor."
+    ]
+  },
+  "gruetzbeutel": {
+    "aufnahmen": [
+      {
+        "datei": "gruetzbeutel-1.jpg",
+        "titel": "Grützbeutel am Ohrläppchen",
+        "art": "Foto",
+        "urheber": "JonathanRR",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Epidermal_Cyst_ear.JPG",
+        "marken": [
+          {
+            "x": 0.53,
+            "y": 0.55,
+            "text": "Grützbeutel"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Am Ohrläppchen sitzt eine runde, hautfarbene Kugel unter der Haut.",
+      "So sieht ein Grützbeutel oft aus: glatt, nicht gerötet und schmerzlos. Entzündet wäre er rot, heiß und druckempfindlich."
+    ]
+  },
+  "brustzyste": {
+    "aufnahmen": [
+      {
+        "datei": "brustzyste-1.jpg",
+        "titel": "Zwei Zysten in der Brust",
+        "art": "Ultraschall",
+        "urheber": "schomynv",
+        "lizenz": "Public Domain, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Mamma_cyst.jpg",
+        "marken": [
+          {
+            "x": 0.4,
+            "y": 0.35,
+            "text": "Zyste"
+          },
+          {
+            "x": 0.53,
+            "y": 0.3,
+            "text": "Zyste"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Im Drüsengewebe der Brust liegen zwei kleine, runde, schwarze Zysten nebeneinander.",
+      "Glatter Rand und schwarzer Inhalt zeigen: Es sind einfache Zysten, gefüllt mit Flüssigkeit.",
+      "Mit Ultraschall lässt sich so ein getasteter Knoten schnell und ohne Strahlung einordnen."
+    ]
   }
 }

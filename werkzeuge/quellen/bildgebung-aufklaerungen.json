@@ -1048,5 +1048,97 @@
       0.9
     ],
     "farbe": true
+  },
+  {
+    "ziel": "zysten-1.jpg",
+    "datei": "Simple cyst with posterior enhancement.jpg",
+    "zuschnitt": [
+      0.06,
+      0.04,
+      0.9,
+      0.92
+    ]
+  },
+  {
+    "ziel": "leberzyste-1.jpg",
+    "datei": "Ultrasonography of a liver cyst.jpg",
+    "zuschnitt": [
+      0.05,
+      0.04,
+      0.9,
+      0.92
+    ]
+  },
+  {
+    "ziel": "nierenzyste-1.jpg",
+    "datei": "Renal cyst ultrasound.jpg",
+    "zuschnitt": [
+      0.03,
+      0.08,
+      0.5,
+      0.88
+    ]
+  },
+  {
+    "ziel": "eierstockzyste-1.jpg",
+    "datei": "2cmleftovariancyst.png",
+    "zuschnitt": [
+      0.02,
+      0.12,
+      0.98,
+      0.92
+    ]
+  },
+  {
+    "ziel": "eierstockzyste-2.jpg",
+    "datei": "LargeLeftOvCyst5cm.png",
+    "zuschnitt": [
+      0.0,
+      0.17,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "ziel": "baker-zyste-1.jpg",
+    "datei": "Baker's cyst.jpg",
+    "zuschnitt": [
+      0.24,
+      0.12,
+      0.98,
+      0.86
+    ]
+  },
+  {
+    "ziel": "ganglion-1.jpg",
+    "datei": "Ganglion-cyst.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      0.62
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "gruetzbeutel-1.jpg",
+    "datei": "Epidermal Cyst ear.JPG",
+    "zuschnitt": [
+      0.05,
+      0.3,
+      0.8,
+      0.85
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "brustzyste-1.jpg",
+    "datei": "Mamma cyst.jpg",
+    "zuschnitt": [
+      0.04,
+      0.04,
+      0.96,
+      0.75
+    ]
   }
 ]

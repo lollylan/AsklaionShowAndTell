@@ -15,6 +15,7 @@ export type GebietId =
   | 'alter'
   | 'haut'
   | 'beschwerden'
+  | 'zysten'
   | 'arbeit'
   | 'kur'
   | 'versorgung'
@@ -32,6 +33,7 @@ export const GEBIETE: { id: GebietId; name: string }[] = [
   { id: 'alter', name: 'Älter werden' },
   { id: 'haut', name: 'Haut' },
   { id: 'beschwerden', name: 'Beschwerden abklären' },
+  { id: 'zysten', name: 'Zysten' },
   { id: 'arbeit', name: 'Arbeit und Krankschreibung' },
   { id: 'kur', name: 'Kur, Reha und Hilfsmittel' },
   { id: 'versorgung', name: 'Rund ums Gesundheitswesen' },

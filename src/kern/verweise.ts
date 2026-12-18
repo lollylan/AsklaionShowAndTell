@@ -66,6 +66,15 @@ const GRUPPEN: string[][] = [
   [A + 'reizdarm', A + 'unvertraeglichkeiten', M + 'macrogol'],
   [A + 'gallensteine', A + 'ultraschall', K + 'bauchorgane'],
   [A + 'nierensteine', A + 'ultraschall', M + 'metamizol', M + 'tamsulosin'],
+
+  // Zysten
+  [A + 'zysten', A + 'leberzyste', A + 'nierenzyste', A + 'pankreaszyste', A + 'eierstockzyste', A + 'baker-zyste', A + 'ganglion', A + 'gruetzbeutel', A + 'brustzyste', A + 'ultraschall'],
+  [A + 'leberzyste', A + 'fettleber', A + 'blutwerte', K + 'bauchorgane'],
+  [A + 'nierenzyste', A + 'nierenschwaeche', A + 'bluthochdruck', K + 'bauchorgane'],
+  [A + 'pankreaszyste', K + 'bauchorgane', A + 'diabetes-typ-2'],
+  [A + 'eierstockzyste', K + 'weiblich', K + 'becken', P + 'notfall'],
+  [A + 'baker-zyste', A + 'arthrose', O + 'gonarthrose', A + 'thrombose', K + 'knie'],
+  [A + 'ganglion', K + 'hand', O + 'karpaltunnel'],
   [A + 'prostatavergroesserung', M + 'tamsulosin', A + 'psa', K + 'maennlich', V + 'prostata'],
   [A + 'darmkrebsvorsorge', V + 'darmkrebs', K + 'bauchorgane'],
   [A + 'darmspiegelung', A + 'darmkrebsvorsorge', V + 'darmkrebs', A + 'haemorrhoiden', K + 'bauchorgane'],

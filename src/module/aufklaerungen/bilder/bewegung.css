@@ -545,6 +545,27 @@
   .aufkblatt__bild .harnwegsinfekt-wand {
     animation: harnwegsinfekt-wand 1.4s ease-out 2.2s both;
   }
+
+  /* Zysten: die Zyste füllt sich langsam; Schmerzstrahlen pochen; der Eierstock dreht sich am Stiel. */
+  .aufkblatt__bild .zysten-blase-form,
+  .aufkblatt__bild .leberzyste-zyste-form,
+  .aufkblatt__bild .pankreaszyste-zyste-form,
+  .aufkblatt__bild .eierstockzyste-zyste-form,
+  .aufkblatt__bild .baker-zyste-zyste-form,
+  .aufkblatt__bild .ganglion-zyste-form,
+  .aufkblatt__bild .gruetzbeutel-zyste-form,
+  .aufkblatt__bild .brustzyste-zyste-form {
+    animation: zb-zyste-fuellen 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+  .aufkblatt__bild .zysten-notfall-schmerz,
+  .aufkblatt__bild .eierstockzyste-stieldrehung-schmerz {
+    animation: zysten-schmerz 1.8s ease-in-out 2.4s infinite;
+  }
+  .aufkblatt__bild .eierstockzyste-stieldrehung-dreh {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: eierstockzyste-stieldrehung-dreh 2s cubic-bezier(0.65, 0, 0.35, 1) 1.2s both;
+  }
 }
 
 @keyframes herzschwaeche-gesund {
@@ -1543,5 +1564,36 @@
 @keyframes karotisstenose-behandlung-fluss {
   from {
     opacity: 0;
+  }
+}
+
+/* Die Zyste wächst aus einem kleinen Bläschen auf ihre Größe. */
+@keyframes zb-zyste-fuellen {
+  from {
+    transform: scale(0.45);
+  }
+}
+@keyframes zysten-schmerz {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+/* Der Eierstock schwingt am Stiel herum und bleibt verdreht hängen. */
+@keyframes eierstockzyste-stieldrehung-dreh {
+  0% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-24deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+  100% {
+    transform: rotate(0deg);
   }
 }

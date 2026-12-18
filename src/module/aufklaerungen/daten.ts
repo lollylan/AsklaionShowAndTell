@@ -37,6 +37,7 @@ import { KRAETZE } from './daten/kraetze';
 import { GESCHLECHTSKRANKHEITEN } from './daten/geschlechtskrankheiten';
 import { AUTISMUS } from './daten/autismus';
 import { BALANITIS } from './daten/balanitis';
+import { ZYSTEN } from './daten/zysten';
 
 export { GEBIETE, SEITEN } from './daten/typen';
 export type { Blattseite, GebietId, Krankheit, SeiteId } from './daten/typen';
@@ -67,6 +68,7 @@ const gruppen: Krankheit[][] = [
   BALANITIS,
   BESCHWERDEN,
   BESCHWERDEN_WEITERE,
+  ZYSTEN,
   ARBEIT,
   KUR,
   UNTERSUCHUNGEN,
