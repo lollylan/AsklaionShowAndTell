@@ -3431,14 +3431,56 @@
     ]
   },
   "magengeschwuer": {
-    "aufnahmen": [],
+    "aufnahmen": [
+      {
+        "datei": "magengeschwuer-1.jpg",
+        "titel": "Geschwüre im Magen",
+        "art": "Endoskopie",
+        "urheber": "Med_Chaos",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Gastric_Ulcer_Antrum.jpg",
+        "marken": [
+          {
+            "x": 0.37,
+            "y": 0.12,
+            "text": "Geschwür mit weißlichem Belag"
+          },
+          {
+            "x": 0.74,
+            "y": 0.59,
+            "text": "zweites Geschwür"
+          }
+        ]
+      }
+    ],
     "saetze": [
       "Der Blick bei einer Magenspiegelung in den unteren Teil des Magens: Zwei offene Stellen in der Schleimhaut sind mit einem weißlich-gelben Belag bedeckt.",
       "So sieht ein Geschwür aus. Bei der Spiegelung werden dort auch Gewebeproben genommen."
     ]
   },
   "aortenstenose": {
-    "aufnahmen": [],
+    "aufnahmen": [
+      {
+        "datei": "aortenstenose-1.jpg",
+        "titel": "Verengte Aortenklappe",
+        "art": "Foto",
+        "urheber": "CDC, Dr. Edwin P. Ewing, Jr.",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Aortic_stenosis_rotated.jpg",
+        "marken": [
+          {
+            "x": 0.51,
+            "y": 0.49,
+            "text": "nur noch enge Öffnung"
+          },
+          {
+            "x": 0.42,
+            "y": 0.4,
+            "text": "verdickte, steife Klappensegel"
+          }
+        ]
+      }
+    ],
     "saetze": [
       "Eine verengte Aortenklappe, von oben auf die Klappe gesehen. Die Segel sind dick, hart und miteinander verwachsen.",
       "In der Mitte bleibt nur eine kleine Öffnung. Durch sie muss das Herz bei jedem Schlag das Blut pressen."
@@ -3516,7 +3558,28 @@
     ]
   },
   "grauer-star": {
-    "aufnahmen": [],
+    "aufnahmen": [
+      {
+        "datei": "grauer-star-1.jpg",
+        "titel": "Grauer Star",
+        "art": "Foto",
+        "urheber": "National Eye Institute (NIH)",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Cataract_(28464844371).png",
+        "marken": [
+          {
+            "x": 0.45,
+            "y": 0.5,
+            "text": "trübe Linse hinter der Pupille"
+          },
+          {
+            "x": 0.3,
+            "y": 0.62,
+            "text": "Regenbogenhaut"
+          }
+        ]
+      }
+    ],
     "saetze": [
       "Normalerweise ist die Pupille schwarz, weil man durch die klare Linse ins dunkle Auge sieht. Hier ist die Linse dahinter milchig-grau und bräunlich getrübt.",
       "Das ist ein weit fortgeschrittener grauer Star. Bei der Operation wird diese trübe Linse durch eine klare Kunstlinse ersetzt."
@@ -3551,14 +3614,76 @@
     ]
   },
   "makuladegeneration": {
-    "aufnahmen": [],
+    "aufnahmen": [
+      {
+        "datei": "makuladegeneration-1.jpg",
+        "titel": "Gesunde Netzhaut",
+        "art": "Foto",
+        "urheber": "National Eye Institute (NIH)",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Fundus_photograph-normal_retina_EDA06.JPG",
+        "marken": [
+          {
+            "x": 0.48,
+            "y": 0.5,
+            "text": "Makula"
+          },
+          {
+            "x": 0.13,
+            "y": 0.44,
+            "text": "Sehnerv"
+          }
+        ]
+      },
+      {
+        "datei": "makuladegeneration-2.jpg",
+        "titel": "Makuladegeneration",
+        "art": "Foto",
+        "urheber": "National Eye Institute (NIH)",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Intermediate_age_related_macular_degeneration.jpg",
+        "marken": [
+          {
+            "x": 0.55,
+            "y": 0.47,
+            "text": "gelbe Ablagerungen um die Makula"
+          },
+          {
+            "x": 0.17,
+            "y": 0.42,
+            "text": "Sehnerv"
+          }
+        ]
+      }
+    ],
     "saetze": [
       "Links eine gesunde Netzhaut: In der Mitte liegt die Makula als etwas dunklere Stelle, links der helle Sehnerv.",
       "Rechts sind rund um die Makula viele kleine gelbe Ablagerungen zu sehen. Sie sind ein Zeichen der trockenen Makuladegeneration."
     ]
   },
   "nagelpilz": {
-    "aufnahmen": [],
+    "aufnahmen": [
+      {
+        "datei": "nagelpilz-1.jpg",
+        "titel": "Nagelpilz am großen Zeh",
+        "art": "Foto",
+        "urheber": "Medguy (englische Wikipedia)",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Toefungus.jpg",
+        "marken": [
+          {
+            "x": 0.5,
+            "y": 0.33,
+            "text": "gelblicher, trüber Nagel"
+          },
+          {
+            "x": 0.48,
+            "y": 0.5,
+            "text": "bröckeliger Rand"
+          }
+        ]
+      }
+    ],
     "saetze": [
       "Der Nagel am großen Zeh ist gelblich, trüb und verdickt. Vorne bröckelt er, darunter sitzen krümelige Reste.",
       "Ob es wirklich ein Pilz ist, zeigt eine Probe vom Nagel. Erst dann beginnen wir mit der Behandlung."
@@ -3713,6 +3838,26 @@
             "text": "Flecken, Bläschen und Krusten nebeneinander"
           }
         ]
+      },
+      {
+        "datei": "kinderkrankheiten-3.jpg",
+        "titel": "Masern",
+        "art": "Foto",
+        "urheber": "CDC (National Center for Immunization and Respiratory Diseases)",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Photo_of_childhood_rash_obtained_from_measles.jpg",
+        "marken": [
+          {
+            "x": 0.5,
+            "y": 0.45,
+            "text": "großfleckiger roter Ausschlag"
+          },
+          {
+            "x": 0.06,
+            "y": 0.83,
+            "text": "Bauchnabel"
+          }
+        ]
       }
     ],
     "saetze": [
@@ -3721,7 +3866,28 @@
     ]
   },
   "umknicken": {
-    "aufnahmen": [],
+    "aufnahmen": [
+      {
+        "datei": "umknicken-1.jpg",
+        "titel": "Bluterguss nach dem Umknicken",
+        "art": "Foto",
+        "urheber": "Boldie",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Sprained_foot.jpg",
+        "marken": [
+          {
+            "x": 0.2,
+            "y": 0.56,
+            "text": "Bluterguss unter dem Knöchel"
+          },
+          {
+            "x": 0.14,
+            "y": 0.42,
+            "text": "geschwollener Knöchel"
+          }
+        ]
+      }
+    ],
     "saetze": [
       "Einige Tage nach dem Umknicken: Der Knöchel ist geschwollen, darunter hat sich ein blauvioletter Bluterguss gebildet.",
       "Das Blut stammt aus den gezerrten oder eingerissenen Bändern. Es sackt langsam nach unten und verblasst in zwei bis drei Wochen."
