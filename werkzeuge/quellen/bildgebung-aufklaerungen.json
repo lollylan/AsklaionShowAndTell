@@ -1335,5 +1335,222 @@
       0.96
     ],
     "farbe": true
+  },
+  {
+    "ziel": "ced-1.jpg",
+    "datei": "Kolon-transversum.jpg",
+    "zuschnitt": [
+      0.12,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "ced-2.jpg",
+    "datei": "Ulcerative colitis.jpg",
+    "zuschnitt": [
+      0.3,
+      0.0,
+      1.0,
+      0.86
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "magengeschwuer-1.jpg",
+    "datei": "Gastric Ulcer Antrum.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "aortenstenose-1.jpg",
+    "datei": "Aortic stenosis rotated.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "bauchaortenaneurysma-1.jpg",
+    "datei": "US normal abdominal aorta.JPG",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      0.9
+    ]
+  },
+  {
+    "ziel": "bauchaortenaneurysma-2.jpg",
+    "datei": "Ultrasonography of abdominal aortic aneurysm in axial plane.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "ziel": "lungenembolie-1.jpg",
+    "datei": "SaddlePE.PNG",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "ziel": "grauer-star-1.jpg",
+    "datei": "Cataract (28464844371).png",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "gruener-star-1.jpg",
+    "datei": "Glaukompapille2.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "makuladegeneration-1.jpg",
+    "datei": "Fundus photograph-normal retina EDA06.JPG",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "makuladegeneration-2.jpg",
+    "datei": "Intermediate age related macular degeneration.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "nagelpilz-1.jpg",
+    "datei": "Toefungus.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "seborrhoisches-ekzem-1.jpg",
+    "datei": "Seborrhoeic dermatitis highres.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      0.72
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "kleiepilz-1.jpg",
+    "datei": "Tinea versicolor1.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "vitiligo-1.jpg",
+    "datei": "Vitiligo2.JPG",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "aphthen-mundgeruch-1.jpg",
+    "datei": "Aphthous ulcers on lip.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "kinderkrankheiten-1.jpg",
+    "datei": "Hand foot and mouth disease.JPG",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "kinderkrankheiten-2.jpg",
+    "datei": "Chickenpox Adult back (cropped).jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "kinderkrankheiten-3.jpg",
+    "datei": "Photo of childhood rash obtained from measles.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "umknicken-1.jpg",
+    "datei": "Sprained foot.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
   }
 ]

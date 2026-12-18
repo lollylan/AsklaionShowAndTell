@@ -3380,5 +3380,351 @@
       "Der Blick mit der Ohrlupe in den Gehörgang: Ein brauner Pfropf aus Ohrenschmalz verschließt ihn, das Trommelfell ist nicht mehr zu sehen.",
       "Hält der Pfropf fest, weichen Sie ihn mit Olivenöl auf und spülen ihn mit Audispray adult heraus. Klappt das nicht, saugt ihn der Hals-Nasen-Ohren-Arzt ab."
     ]
+  },
+  "ced": {
+    "nach": "diagnose",
+    "aufnahmen": [
+      {
+        "datei": "ced-1.jpg",
+        "titel": "Gesunder Dickdarm",
+        "art": "Endoskopie",
+        "urheber": "Joachim Guntau (Endoskopiebilder.de)",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Kolon-transversum.jpg",
+        "marken": [
+          {
+            "x": 0.55,
+            "y": 0.42,
+            "text": "glatte, glänzende Schleimhaut"
+          },
+          {
+            "x": 0.3,
+            "y": 0.75,
+            "text": "feine Blutgefäße sichtbar"
+          }
+        ]
+      },
+      {
+        "datei": "ced-2.jpg",
+        "titel": "Colitis ulcerosa",
+        "art": "Endoskopie",
+        "urheber": "Sebb (englische Wikipedia)",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Ulcerative_colitis.jpg",
+        "marken": [
+          {
+            "x": 0.55,
+            "y": 0.45,
+            "text": "entzündete, gerötete Schleimhaut"
+          },
+          {
+            "x": 0.35,
+            "y": 0.6,
+            "text": "kleine offene Stellen"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Links der Blick in einen gesunden Dickdarm bei der Darmspiegelung: Die Schleimhaut ist glatt und glänzt, feine Äderchen schimmern durch.",
+      "Rechts bei einer Colitis ulcerosa: Die Schleimhaut ist fleckig gerötet, geschwollen und hat kleine wunde Stellen. Deshalb blutet sie leicht."
+    ]
+  },
+  "magengeschwuer": {
+    "aufnahmen": [],
+    "saetze": [
+      "Der Blick bei einer Magenspiegelung in den unteren Teil des Magens: Zwei offene Stellen in der Schleimhaut sind mit einem weißlich-gelben Belag bedeckt.",
+      "So sieht ein Geschwür aus. Bei der Spiegelung werden dort auch Gewebeproben genommen."
+    ]
+  },
+  "aortenstenose": {
+    "aufnahmen": [],
+    "saetze": [
+      "Eine verengte Aortenklappe, von oben auf die Klappe gesehen. Die Segel sind dick, hart und miteinander verwachsen.",
+      "In der Mitte bleibt nur eine kleine Öffnung. Durch sie muss das Herz bei jedem Schlag das Blut pressen."
+    ]
+  },
+  "bauchaortenaneurysma": {
+    "aufnahmen": [
+      {
+        "datei": "bauchaortenaneurysma-1.jpg",
+        "titel": "Normale Bauchschlagader",
+        "art": "Ultraschall",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:US_normal_abdominal_aorta.JPG",
+        "marken": [
+          {
+            "x": 0.45,
+            "y": 0.43,
+            "text": "Bauchschlagader, etwa 2 cm weit"
+          }
+        ]
+      },
+      {
+        "datei": "bauchaortenaneurysma-2.jpg",
+        "titel": "Aussackung der Bauchschlagader",
+        "art": "Ultraschall",
+        "urheber": "Mikael Häggström",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_abdominal_aortic_aneurysm_in_axial_plane.jpg",
+        "marken": [
+          {
+            "x": 0.52,
+            "y": 0.72,
+            "text": "stark erweiterte Bauchschlagader"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Beide Bilder zeigen die Bauchschlagader im Ultraschall im Querschnitt, als dunklen Kreis. Links ist sie normal weit, etwa zwei Zentimeter.",
+      "Rechts ist sie zu einer großen Aussackung erweitert. Mit dem Ultraschall lässt sich die Weite genau messen und kontrollieren."
+    ]
+  },
+  "lungenembolie": {
+    "aufnahmen": [
+      {
+        "datei": "lungenembolie-1.jpg",
+        "titel": "Gerinnsel in den Lungenschlagadern",
+        "art": "CT",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:SaddlePE.PNG",
+        "marken": [
+          {
+            "x": 0.37,
+            "y": 0.49,
+            "text": "Gerinnsel"
+          },
+          {
+            "x": 0.59,
+            "y": 0.47,
+            "text": "Gerinnsel"
+          },
+          {
+            "x": 0.42,
+            "y": 0.25,
+            "text": "Herz und große Gefäße"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Ein CT des Brustkorbs mit Kontrastmittel. Die Blutgefäße erscheinen hell, die Lunge schwarz.",
+      "In den Schlagadern zu beiden Lungen sitzen dunkle Aussparungen: Das sind Blutgerinnsel, die den Blutfluss behindern."
+    ]
+  },
+  "grauer-star": {
+    "aufnahmen": [],
+    "saetze": [
+      "Normalerweise ist die Pupille schwarz, weil man durch die klare Linse ins dunkle Auge sieht. Hier ist die Linse dahinter milchig-grau und bräunlich getrübt.",
+      "Das ist ein weit fortgeschrittener grauer Star. Bei der Operation wird diese trübe Linse durch eine klare Kunstlinse ersetzt."
+    ]
+  },
+  "gruener-star": {
+    "aufnahmen": [
+      {
+        "datei": "gruener-star-1.jpg",
+        "titel": "Geschädigter Sehnerv",
+        "art": "Foto",
+        "urheber": "Snoop (deutsche Wikipedia)",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Glaukompapille2.jpg",
+        "marken": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "text": "blasser, tief ausgehöhlter Sehnerv"
+          },
+          {
+            "x": 0.62,
+            "y": 0.22,
+            "text": "Blutgefäße der Netzhaut"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Der Blick in den Augenhintergrund auf die Stelle, an der der Sehnerv das Auge verlässt. Gesund ist sie rosa mit einer kleinen Mulde in der Mitte.",
+      "Hier ist die Mulde sehr groß und blass: Viele Nervenfasern sind beim grünen Star schon verloren gegangen. Genau darauf schaut der Augenarzt bei der Früherkennung."
+    ]
+  },
+  "makuladegeneration": {
+    "aufnahmen": [],
+    "saetze": [
+      "Links eine gesunde Netzhaut: In der Mitte liegt die Makula als etwas dunklere Stelle, links der helle Sehnerv.",
+      "Rechts sind rund um die Makula viele kleine gelbe Ablagerungen zu sehen. Sie sind ein Zeichen der trockenen Makuladegeneration."
+    ]
+  },
+  "nagelpilz": {
+    "aufnahmen": [],
+    "saetze": [
+      "Der Nagel am großen Zeh ist gelblich, trüb und verdickt. Vorne bröckelt er, darunter sitzen krümelige Reste.",
+      "Ob es wirklich ein Pilz ist, zeigt eine Probe vom Nagel. Erst dann beginnen wir mit der Behandlung."
+    ]
+  },
+  "seborrhoisches-ekzem": {
+    "aufnahmen": [
+      {
+        "datei": "seborrhoisches-ekzem-1.jpg",
+        "titel": "Seborrhoisches Ekzem neben der Nase",
+        "art": "Foto",
+        "urheber": "Roymishali",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Seborrhoeic_dermatitis_highres.jpg",
+        "marken": [
+          {
+            "x": 0.2,
+            "y": 0.55,
+            "text": "rote, leicht schuppende Haut"
+          },
+          {
+            "x": 0.83,
+            "y": 0.55,
+            "text": "auf beiden Seiten gleich"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "In den Falten neben den Nasenflügeln ist die Haut auf beiden Seiten gerötet und schuppt fein.",
+      "Das ist eine typische Stelle für das seborrhoische Ekzem, denn hier gibt es viele Talgdrüsen."
+    ]
+  },
+  "kleiepilz": {
+    "aufnahmen": [
+      {
+        "datei": "kleiepilz-1.jpg",
+        "titel": "Kleiepilz am Bauch",
+        "art": "Foto",
+        "urheber": "Sarahrosenau (Flickr)",
+        "lizenz": "CC BY-SA 2.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Tinea_versicolor1.jpg",
+        "marken": [
+          {
+            "x": 0.3,
+            "y": 0.55,
+            "text": "helle, scharf begrenzte Flecken"
+          },
+          {
+            "x": 0.55,
+            "y": 0.42,
+            "text": "Flecken fließen zusammen"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Auf gebräunter Haut sind viele kleine, helle Flecken zu sehen. Sie sind scharf begrenzt und fließen zum Teil zu größeren Flächen zusammen.",
+      "Die Flecken bräunen in der Sonne nicht mit. Deshalb fallen sie oft erst im Sommer auf."
+    ]
+  },
+  "vitiligo": {
+    "aufnahmen": [
+      {
+        "datei": "vitiligo-1.jpg",
+        "titel": "Weißfleckenkrankheit an den Händen",
+        "art": "Foto",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Vitiligo2.JPG",
+        "marken": [
+          {
+            "x": 0.74,
+            "y": 0.42,
+            "text": "milchig weiße Flecken"
+          },
+          {
+            "x": 0.38,
+            "y": 0.42,
+            "text": "auch an der anderen Hand"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Auf beiden Handrücken und an den Fingern sind scharf begrenzte, weiße Flecken zu sehen. Dort fehlt der Farbstoff der Haut.",
+      "Auf dunkler Haut fällt das besonders auf. Die Flecken sind nicht ansteckend und nicht gefährlich."
+    ]
+  },
+  "aphthen-mundgeruch": {
+    "nach": "aphthen",
+    "aufnahmen": [
+      {
+        "datei": "aphthen-mundgeruch-1.jpg",
+        "titel": "Aphthen an der Unterlippe",
+        "art": "Foto",
+        "urheber": "Noorus",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Aphthous_ulcers_on_lip.jpg",
+        "marken": [
+          {
+            "x": 0.42,
+            "y": 0.59,
+            "text": "Aphthe mit weißlichem Belag"
+          },
+          {
+            "x": 0.55,
+            "y": 0.48,
+            "text": "zweite Aphthe"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "An der Innenseite der Unterlippe sitzen zwei kleine, runde Aphthen, jede etwa drei Millimeter groß.",
+      "Typisch ist der weißlich-gelbe Belag mit dem roten Rand. Meist heilen sie in ein bis zwei Wochen von selbst ab."
+    ]
+  },
+  "kinderkrankheiten": {
+    "aufnahmen": [
+      {
+        "datei": "kinderkrankheiten-1.jpg",
+        "titel": "Hand-Fuß-Mund-Krankheit",
+        "art": "Foto",
+        "urheber": "Gzzz",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Hand_foot_and_mouth_disease.JPG",
+        "marken": [
+          {
+            "x": 0.15,
+            "y": 0.29,
+            "text": "Bläschen an den Fingern"
+          },
+          {
+            "x": 0.62,
+            "y": 0.72,
+            "text": "rote Flecken in der Handfläche"
+          }
+        ]
+      },
+      {
+        "datei": "kinderkrankheiten-2.jpg",
+        "titel": "Windpocken",
+        "art": "Foto",
+        "urheber": "F malan",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Chickenpox_Adult_back_(cropped).jpg",
+        "marken": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "text": "Flecken, Bläschen und Krusten nebeneinander"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Bei der Hand-Fuß-Mund-Krankheit sitzen Bläschen und rote Flecken an Fingern und Handfläche. Bei Windpocken stehen rote Flecken, Bläschen und Krusten nebeneinander.",
+      "Bei Masern fließt ein großfleckiger, roter Ausschlag über den ganzen Körper zusammen, hier am Bauch. Vor Windpocken und Masern schützt die Impfung."
+    ]
+  },
+  "umknicken": {
+    "aufnahmen": [],
+    "saetze": [
+      "Einige Tage nach dem Umknicken: Der Knöchel ist geschwollen, darunter hat sich ein blauvioletter Bluterguss gebildet.",
+      "Das Blut stammt aus den gezerrten oder eingerissenen Bändern. Es sackt langsam nach unten und verblasst in zwei bis drei Wochen."
+    ]
   }
 }

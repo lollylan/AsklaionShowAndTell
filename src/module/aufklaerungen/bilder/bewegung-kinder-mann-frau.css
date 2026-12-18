@@ -1,0 +1,70 @@
+/* Bewegungen der Zeichnungen aus daten/kinder-mann-frau.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* nebenhoden-prostatitis: der entzündete Nebenhoden schwillt an, nachdem die Keime aufgestiegen sind. */
+  .aufkblatt__bild .nebenhoden-prostatitis-entz-form {
+    animation: nebenhoden-prostatitis-schwellen 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.4s both;
+  }
+
+  /* nebenhoden-prostatitis-torsion: der Hoden dreht sich am Strang quer und bleibt so; der Schmerz pocht. */
+  .aufkblatt__bild .nebenhoden-prostatitis-torsion-dreh {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nebenhoden-prostatitis-torsion-dreh 2s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+  }
+  .aufkblatt__bild .nebenhoden-prostatitis-torsion-schmerz {
+    animation: nebenhoden-prostatitis-pochen 1.8s ease-in-out 2.6s infinite;
+  }
+
+  /* nebenhoden-prostatitis-prostata: die Prostata schwillt an, am Damm pocht der Schmerz. */
+  .aufkblatt__bild .nebenhoden-prostatitis-prostata-form {
+    animation: nebenhoden-prostatitis-schwellen 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+  .aufkblatt__bild .nebenhoden-prostatitis-prostata-schmerz {
+    animation: nebenhoden-prostatitis-pochen 1.8s ease-in-out 1.8s infinite;
+  }
+
+  /* regelschmerzen-endometriose: die Gebärmutter zieht sich im ruhigen Rhythmus zusammen. */
+  .aufkblatt__bild .regelschmerzen-endometriose-krampf-form {
+    animation: regelschmerzen-endometriose-krampf 4s ease-in-out 1s infinite;
+  }
+
+  /* regelschmerzen-endometriose-herde: die Schokoladenzyste füllt sich. */
+  .aufkblatt__bild .regelschmerzen-endometriose-herde-zyste-form {
+    animation: zb-zyste-fuellen 2.4s cubic-bezier(0.16, 1, 0.3, 1) 2.6s both;
+  }
+}
+
+@keyframes nebenhoden-prostatitis-schwellen {
+  from {
+    transform: scale(0.72);
+  }
+}
+
+/* Von tief und senkrecht hängend hoch in die Querlage; der Endzustand ist das gezeichnete Bild. */
+@keyframes nebenhoden-prostatitis-torsion-dreh {
+  from {
+    transform: translateY(40px) rotate(90deg);
+  }
+}
+
+@keyframes nebenhoden-prostatitis-pochen {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes regelschmerzen-endometriose-krampf {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.95);
+  }
+}

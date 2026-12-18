@@ -1,0 +1,161 @@
+/* Bewegungen der Zeichnungen aus daten/stoffwechsel-blut.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ---------- diabetes-typ-1: Abwehrzellen kommen heran, die Insulinzellen vergehen ---------- */
+
+  .aufkblatt__bild .diabetes-typ-1-abwehr {
+    animation: diabetes-typ-1-abwehr 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+
+  @keyframes diabetes-typ-1-abwehr {
+    from {
+      transform: translate(var(--d-x), var(--d-y));
+      opacity: 0;
+    }
+    to {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+  }
+
+  .aufkblatt__bild .diabetes-typ-1-zelle {
+    animation: diabetes-typ-1-zelle 1.2s ease-in-out both;
+  }
+
+  @keyframes diabetes-typ-1-zelle {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* ---------- diabetes-typ-1-insulin: die Spitzen zu den Mahlzeiten wachsen aus der Basis ---------- */
+
+  .aufkblatt__bild .diabetes-typ-1-insulin-spitze {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: diabetes-typ-1-insulin-spitze 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes diabetes-typ-1-insulin-spitze {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  /* ---------- hepatitis: Viren schweben, die Entzündungsherde blühen auf ---------- */
+
+  .aufkblatt__bild .hepatitis-virus {
+    animation: hepatitis-virus 5s ease-in-out infinite;
+  }
+
+  @keyframes hepatitis-virus {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(6px, -8px);
+    }
+  }
+
+  .aufkblatt__bild .hepatitis-herd-form {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hepatitis-herd 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes hepatitis-herd {
+    from {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* ---------- hepatitis-test: das Röhrchen füllt sich, die Spritze kommt heran ---------- */
+
+  .aufkblatt__bild .hepatitis-test-blut {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: hepatitis-test-blut 2s ease-out 0.5s both;
+  }
+
+  @keyframes hepatitis-test-blut {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  .aufkblatt__bild .hepatitis-test-spritze {
+    animation: hepatitis-test-spritze 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.8s both;
+  }
+
+  @keyframes hepatitis-test-spritze {
+    from {
+      transform: translate(-40px, 0);
+    }
+    to {
+      transform: translate(0, 0);
+    }
+  }
+
+  /* ---------- hepatitis-behandlung: C verschwindet nach der Kur, B schrumpft und bleibt klein ---------- */
+
+  .aufkblatt__bild .hepatitis-behandlung-weg {
+    animation: hepatitis-behandlung-weg 1s ease-in-out 3.4s both;
+  }
+
+  @keyframes hepatitis-behandlung-weg {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  .aufkblatt__bild .hepatitis-behandlung-klein-form {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hepatitis-behandlung-klein 2.4s ease-in-out 1s both;
+  }
+
+  @keyframes hepatitis-behandlung-klein {
+    from {
+      transform: scale(2.4);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* ---------- blutarmut-beschwerden: das Herz klopft schnell ---------- */
+
+  .aufkblatt__bild .blutarmut-beschwerden-herz-form {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blutarmut-beschwerden-herz 0.6s ease-in-out 3.4s infinite;
+  }
+
+  @keyframes blutarmut-beschwerden-herz {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    30% {
+      transform: scale(1.1);
+    }
+  }
+}

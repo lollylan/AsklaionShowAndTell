@@ -1,0 +1,90 @@
+/* Bewegungen der Zeichnungen aus daten/haut-mund.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* nagelpilz: der Nagel verdickt sich, darunter sammeln sich die Krümel. */
+  .aufkblatt__bild .nagelpilz-nagel-form {
+    animation: nagelpilz-dicker 2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+  .aufkblatt__bild .nagelpilz-kruemel-form {
+    animation: zb-zyste-fuellen 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
+  }
+
+  /* nagelpilz-ursachen: der Fußpilz breitet sich aus, später erscheint der Pilz im Nagel. */
+  .aufkblatt__bild .nagelpilz-ursachen-pilz-form {
+    animation: zb-zyste-fuellen 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+  .aufkblatt__bild .nagelpilz-ursachen-nagel-form {
+    animation: zb-zyste-fuellen 1.6s cubic-bezier(0.16, 1, 0.3, 1) 2.8s both;
+  }
+
+  /* hyperhidrose: an Händen und Füßen perlen die Tropfen im Wechsel ab. */
+  .aufkblatt__bild .hyperhidrose-tropfen-haende,
+  .aufkblatt__bild .hyperhidrose-tropfen-fuesse {
+    animation: hyperhidrose-perlen 3s ease-in 1.2s infinite;
+  }
+  .aufkblatt__bild .hyperhidrose-tropfen-fuesse {
+    animation-delay: 2.7s;
+  }
+
+  /* aphthen-mundgeruch: die vergrößerte Aphthe wird deutlich. */
+  .aufkblatt__bild .aphthen-mundgeruch-aphthe-form {
+    animation: zb-zyste-fuellen 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
+  }
+
+  /* aphthen-mundgeruch-quellen: der Zungenbelag leuchtet zweimal auf. */
+  .aufkblatt__bild .aphthen-mundgeruch-quellen-belag {
+    animation: aphthen-mundgeruch-quellen-leuchten 1.4s ease-in-out 0.8s 2;
+  }
+
+  /* aphthen-mundgeruch-zunge: der Reiniger zieht dreimal von hinten nach vorn. */
+  .aufkblatt__bild .aphthen-mundgeruch-zunge-reiniger {
+    animation: aphthen-mundgeruch-zunge-ziehen 2.4s ease-in-out 0.6s 3;
+  }
+}
+
+@keyframes nagelpilz-dicker {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+
+@keyframes hyperhidrose-perlen {
+  0%,
+  55% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes aphthen-mundgeruch-quellen-leuchten {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes aphthen-mundgeruch-zunge-ziehen {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(230px);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(230px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}

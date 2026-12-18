@@ -45,6 +45,14 @@ import { HNO_NERVEN } from './daten/hno-nerven';
 import { NERVEN } from './daten/nerven';
 import { HAND_HERZ } from './daten/hand-herz';
 import { SEELE_WEITERE } from './daten/seele-weitere';
+import { DARM_CHRONISCH } from './daten/darm-chronisch';
+import { STOFFWECHSEL_BLUT } from './daten/stoffwechsel-blut';
+import { GEFAESSE_WEITERE } from './daten/gefaesse-weitere';
+import { AUGEN } from './daten/augen';
+import { HAUT_MUND } from './daten/haut-mund';
+import { HAUT_FLECKEN } from './daten/haut-flecken';
+import { KINDER_MANN_FRAU } from './daten/kinder-mann-frau';
+import { SEELE_SPRUNGGELENK } from './daten/seele-sprunggelenk';
 
 export { GEBIETE, SEITEN } from './daten/typen';
 export type { Blattseite, GebietId, Krankheit, SeiteId } from './daten/typen';
@@ -83,6 +91,14 @@ const gruppen: Krankheit[][] = [
   NERVEN,
   HAND_HERZ,
   SEELE_WEITERE,
+  DARM_CHRONISCH,
+  STOFFWECHSEL_BLUT,
+  GEFAESSE_WEITERE,
+  AUGEN,
+  HAUT_MUND,
+  HAUT_FLECKEN,
+  KINDER_MANN_FRAU,
+  SEELE_SPRUNGGELENK,
   ARBEIT,
   KUR,
   UNTERSUCHUNGEN,

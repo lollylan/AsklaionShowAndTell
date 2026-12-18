@@ -1,5 +1,13 @@
 /* Bühne der Aufklärungen. Maße in px auf 1920 × 1080. */
 @import './bilder/bewegung.css';
+@import './bilder/bewegung-darm-chronisch.css';
+@import './bilder/bewegung-stoffwechsel-blut.css';
+@import './bilder/bewegung-gefaesse-weitere.css';
+@import './bilder/bewegung-augen.css';
+@import './bilder/bewegung-haut-mund.css';
+@import './bilder/bewegung-haut-flecken.css';
+@import './bilder/bewegung-kinder-mann-frau.css';
+@import './bilder/bewegung-seele-sprunggelenk.css';
 @import './bilder/bewegung-seele-weitere.css';
 @import './bilder/bewegung-hand-herz.css';
 @import './bilder/bewegung-nerven.css';

@@ -1,0 +1,157 @@
+/* Bewegungen der Zeichnungen aus daten/seele-sprunggelenk.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ---------- panikattacken: das Herz schlägt schnell ---------- */
+
+  .aufkblatt__bild .panikattacken-herz-form {
+    animation: panikattacken-herz 1.1s ease-in-out 0.4s infinite;
+  }
+
+  @keyframes panikattacken-herz {
+    0%,
+    60%,
+    100% {
+      transform: scale(1);
+    }
+    25% {
+      transform: scale(1.14);
+    }
+  }
+
+  /* ---------- panikattacken-atmen: einatmen (3 s), doppelt so lang ausatmen (6 s) ---------- */
+
+  .aufkblatt__bild .panikattacken-atmen-ball-form {
+    animation: panikattacken-atmen-ball 9s ease-in-out 0.6s infinite both;
+  }
+
+  @keyframes panikattacken-atmen-ball {
+    0%,
+    100% {
+      transform: scale(0.62);
+    }
+    33.3% {
+      transform: scale(1);
+    }
+  }
+
+  .aufkblatt__bild .panikattacken-atmen-takt {
+    animation: panikattacken-atmen-takt 9s linear 0.6s infinite both;
+  }
+
+  @keyframes panikattacken-atmen-takt {
+    0% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    33.3% {
+      opacity: 1;
+      transform: translateX(180px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(540px);
+    }
+  }
+
+  /* ---------- panikattacken-vermeiden: der Kreis um das Zuhause zieht sich zusammen ---------- */
+
+  .aufkblatt__bild .panikattacken-vermeiden-enger-form {
+    animation: panikattacken-vermeiden-enger 3s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+  }
+
+  @keyframes panikattacken-vermeiden-enger {
+    from {
+      transform: scale(2.45);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* ---------- umknicken: der Fuß kippt nach innen, der Knöchel schwillt ---------- */
+
+  .aufkblatt__bild .umknicken-kippen {
+    transform-box: view-box;
+    transform-origin: 494px 500px;
+    animation: umknicken-kippen 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+  }
+
+  @keyframes umknicken-kippen {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(20deg);
+    }
+  }
+
+  .aufkblatt__bild .umknicken-schwellung-form {
+    animation: umknicken-schwellung 3s ease-in-out 2.4s infinite both;
+  }
+
+  @keyframes umknicken-schwellung {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  /* ---------- umknicken-roentgen: die Druckpunkte pochen ---------- */
+
+  .aufkblatt__bild .umknicken-roentgen-punkt-form {
+    animation: umknicken-roentgen-punkt 2.4s ease-in-out 1.4s infinite;
+  }
+
+  @keyframes umknicken-roentgen-punkt {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.35);
+    }
+  }
+
+  /* ---------- umknicken-uebungen: die Figuren halten wankend das Gleichgewicht ---------- */
+
+  .aufkblatt__bild .umknicken-uebungen-links {
+    transform-box: view-box;
+    transform-origin: 200px 552px;
+    animation: umknicken-uebungen-links 5s ease-in-out 0.4s infinite;
+  }
+
+  .aufkblatt__bild .umknicken-uebungen-rechts {
+    transform-box: view-box;
+    transform-origin: 520px 590px;
+    animation: umknicken-uebungen-rechts 4s ease-in-out 0.4s infinite;
+  }
+
+  @keyframes umknicken-uebungen-links {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    30% {
+      transform: rotate(1.5deg);
+    }
+    70% {
+      transform: rotate(-1.5deg);
+    }
+  }
+
+  @keyframes umknicken-uebungen-rechts {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(4deg);
+    }
+    75% {
+      transform: rotate(-4deg);
+    }
+  }
+}
