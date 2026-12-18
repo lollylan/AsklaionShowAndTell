@@ -1,0 +1,99 @@
+/* Bewegungen der Zeichnungen aus daten/hand-herz.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* schnellender-finger: die Sehne zieht, das Knötchen hakt am Ringband, schnappt durch und
+     gleitet langsam zurück (Rhythmus). */
+  .aufkblatt__bild .schnellender-finger-sehne {
+    animation: schnellender-finger-sehne 5s ease-in-out 1s infinite;
+  }
+
+  /* schleimbeutelentzuendung: der Beutel füllt sich und wölbt die Haut nach oben. */
+  .aufkblatt__bild .schleimbeutelentzuendung-schwellung {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: schleimbeutelentzuendung-schwellung 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+  }
+
+  /* Ellenbogen, Knie, Hüfte: die Schwellung wächst einmal an und bleibt. */
+  .aufkblatt__bild .schleimbeutelentzuendung-ellenbogen-beule-form,
+  .aufkblatt__bild .schleimbeutelentzuendung-knie-beule-form,
+  .aufkblatt__bild .schleimbeutelentzuendung-huefte-beutel-form {
+    animation: schleimbeutelentzuendung-beule 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+  }
+
+  /* schleimbeutelentzuendung-huefte: der Schmerz außen pocht ruhig. */
+  .aufkblatt__bild .schleimbeutelentzuendung-huefte-schmerz {
+    animation: schleimbeutelentzuendung-huefte-schmerz 2.4s ease-in-out 2.4s infinite;
+  }
+
+  /* extrasystolen: zwei gleichmäßige Schläge, ein zu früher kleiner, Pause, ein kräftiger. */
+  .aufkblatt__bild .extrasystolen-herz-form {
+    animation: extrasystolen-herz 4s ease-in-out 0.4s infinite;
+  }
+}
+
+/* 0–30 %: ziehen bis ans Ringband, 30–42 %: hängen, 46 %: durchgeschnappt, ab 62 %: zurück. */
+@keyframes schnellender-finger-sehne {
+  0%,
+  6% {
+    transform: translateX(0);
+  }
+  30%,
+  42% {
+    transform: translateX(14px);
+  }
+  46%,
+  62% {
+    transform: translateX(118px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes schleimbeutelentzuendung-schwellung {
+  from {
+    transform: scale(0.7, 0.2);
+  }
+}
+
+@keyframes schleimbeutelentzuendung-beule {
+  from {
+    transform: scale(0.35);
+  }
+}
+
+@keyframes schleimbeutelentzuendung-huefte-schmerz {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Schläge bei 0 %, 22 % und dem Extraschlag bei 34 %; nach der Pause der kräftige bei 70 %. */
+@keyframes extrasystolen-herz {
+  0%,
+  8%,
+  22%,
+  30%,
+  34%,
+  40%,
+  70%,
+  82%,
+  100% {
+    transform: scale(1);
+  }
+  4%,
+  26% {
+    transform: scale(1.08);
+  }
+  37% {
+    transform: scale(1.03);
+  }
+  75% {
+    transform: scale(1.14);
+  }
+}

@@ -15,7 +15,8 @@ export type Aufnahmeart =
   | 'Angiografie'
   | 'Mikroskop'
   | 'Foto'
-  | 'EKG';
+  | 'EKG'
+  | 'EEG';
 
 /** Ein Bild aus einer freien Quelle (meist Wikimedia Commons). */
 export interface Aufnahme {

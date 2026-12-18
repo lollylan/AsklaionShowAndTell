@@ -1,0 +1,102 @@
+/* Bewegungen der Zeichnungen aus daten/hno-nerven.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* tinnitus-hoersturz: das Ohrgeräusch schwillt leise an und ab. */
+  .aufkblatt__bild .tinnitus-hoersturz-wellen {
+    animation: tinnitus-hoersturz-wellen 2.6s ease-in-out 2.6s infinite;
+  }
+
+  /* nasenbluten: das Gefäßgeflecht pocht sanft. */
+  .aufkblatt__bild .nasenbluten-pochen-form {
+    animation: nasenbluten-pochen 2s ease-in-out 0.6s infinite;
+  }
+
+  /* restless-legs: die Beine zucken unruhig, das Kribbeln flackert. */
+  .aufkblatt__bild .restless-legs-beine {
+    animation: restless-legs-beine 2.4s ease-in-out 0.6s infinite;
+  }
+  .aufkblatt__bild .restless-legs-kribbeln {
+    animation: restless-legs-kribbeln 1.6s ease-in-out 1.6s infinite;
+  }
+
+  /* wadenkraempfe: der verkrampfte Muskel zieht sich zusammen und pocht. */
+  .aufkblatt__bild .wadenkraempfe-krampf-form {
+    animation: wadenkraempfe-krampf 1.8s ease-in-out 1s infinite;
+  }
+
+  /* wadenkraempfe-dehnen: der gestreckte Fuß wird zum Körper gezogen und gehalten. */
+  .aufkblatt__bild .wadenkraempfe-dehnen-fuss {
+    transform-box: view-box;
+    transform-origin: 548px 482px;
+    animation: wadenkraempfe-dehnen-fuss 6s ease-in-out 0.6s infinite;
+  }
+}
+
+@keyframes tinnitus-hoersturz-wellen {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes nasenbluten-pochen {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes restless-legs-beine {
+  0%,
+  30%,
+  60%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(4px, -6px);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  45% {
+    transform: translate(3px, -4px);
+  }
+}
+
+@keyframes restless-legs-kribbeln {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes wadenkraempfe-krampf {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08, 0.94);
+  }
+}
+
+@keyframes wadenkraempfe-dehnen-fuss {
+  0%,
+  100% {
+    transform: rotate(55deg);
+  }
+  35%,
+  85% {
+    transform: rotate(0deg);
+  }
+}

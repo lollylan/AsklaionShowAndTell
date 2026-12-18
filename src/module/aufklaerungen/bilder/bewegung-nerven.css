@@ -1,0 +1,73 @@
+/* Bewegungen der Zeichnungen aus daten/nerven.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* parkinson-zeichen: die Hand zittert leicht in Ruhe (Rhythmus). */
+  .aufkblatt__bild .parkinson-zeichen-hand-form {
+    animation: parkinson-zeichen-hand 0.9s ease-in-out 1.4s infinite;
+  }
+
+  /* parkinson-medikamente: der Minutenzeiger läuft einmal um die Uhr. */
+  .aufkblatt__bild .parkinson-medikamente-zeiger {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: parkinson-medikamente-zeiger 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
+  }
+
+  /* epilepsie: links breitet sich der Herd aus, rechts das Gewitter über das ganze Gehirn. */
+  .aufkblatt__bild .epilepsie-herd-form {
+    animation: epilepsie-ausbreiten 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+  }
+  .aufkblatt__bild .epilepsie-ganz-form {
+    animation: epilepsie-ausbreiten 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.8s both;
+  }
+  /* Blitze glimmen ruhig auf (kein Flackern), dann bleiben sie stehen. */
+  .aufkblatt__bild .epilepsie-blitz {
+    animation: epilepsie-blitz 1.6s ease-in-out 2.4s 3 both;
+  }
+
+  /* raynaud-selbst: Wärme steigt vom Taschenwärmer auf. */
+  .aufkblatt__bild .raynaud-selbst-waerme {
+    animation: raynaud-selbst-waerme 2.4s ease-in-out 1.6s infinite;
+  }
+}
+
+@keyframes parkinson-zeichen-hand {
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes parkinson-medikamente-zeiger {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes epilepsie-ausbreiten {
+  from {
+    transform: scale(0.15);
+  }
+}
+
+@keyframes epilepsie-blitz {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes raynaud-selbst-waerme {
+  0% {
+    transform: translateY(10px);
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

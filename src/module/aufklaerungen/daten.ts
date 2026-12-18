@@ -38,6 +38,13 @@ import { GESCHLECHTSKRANKHEITEN } from './daten/geschlechtskrankheiten';
 import { AUTISMUS } from './daten/autismus';
 import { BALANITIS } from './daten/balanitis';
 import { ZYSTEN } from './daten/zysten';
+import { DARM_WEITERE } from './daten/darm-weitere';
+import { HAUT_INFEKTE } from './daten/haut-infekte';
+import { INFEKTE_HNO } from './daten/infekte-hno';
+import { HNO_NERVEN } from './daten/hno-nerven';
+import { NERVEN } from './daten/nerven';
+import { HAND_HERZ } from './daten/hand-herz';
+import { SEELE_WEITERE } from './daten/seele-weitere';
 
 export { GEBIETE, SEITEN } from './daten/typen';
 export type { Blattseite, GebietId, Krankheit, SeiteId } from './daten/typen';
@@ -69,6 +76,13 @@ const gruppen: Krankheit[][] = [
   BESCHWERDEN,
   BESCHWERDEN_WEITERE,
   ZYSTEN,
+  DARM_WEITERE,
+  HAUT_INFEKTE,
+  INFEKTE_HNO,
+  HNO_NERVEN,
+  NERVEN,
+  HAND_HERZ,
+  SEELE_WEITERE,
   ARBEIT,
   KUR,
   UNTERSUCHUNGEN,

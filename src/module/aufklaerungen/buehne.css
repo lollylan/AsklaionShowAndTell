@@ -1,5 +1,12 @@
 /* Bühne der Aufklärungen. Maße in px auf 1920 × 1080. */
 @import './bilder/bewegung.css';
+@import './bilder/bewegung-seele-weitere.css';
+@import './bilder/bewegung-hand-herz.css';
+@import './bilder/bewegung-nerven.css';
+@import './bilder/bewegung-hno-nerven.css';
+@import './bilder/bewegung-infekte-hno.css';
+@import './bilder/bewegung-haut-infekte.css';
+@import './bilder/bewegung-darm-weitere.css';
 
 .aufkbuehne {
   position: absolute;

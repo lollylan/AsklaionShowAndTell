@@ -1,0 +1,96 @@
+/* Bewegungen der Zeichnungen aus daten/infekte-hno.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ---------- pfeiffersches-druesenfieber: Lymphknoten schwellen an, dann wächst die Milz ---------- */
+
+  .aufkblatt__bild .pfeiffersches-druesenfieber-knoten-form {
+    animation: pfeiffersches-druesenfieber-schwellen 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+  }
+  .aufkblatt__bild .pfeiffersches-druesenfieber-milz-form {
+    animation: pfeiffersches-druesenfieber-milz 2.4s cubic-bezier(0.16, 1, 0.3, 1) 2s both;
+  }
+
+  /* ---------- pfeiffersches-druesenfieber-sport: die Milz wächst unter den Rippen ---------- */
+
+  .aufkblatt__bild .pfeiffersches-druesenfieber-sport-milz-form {
+    animation: pfeiffersches-druesenfieber-milz 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+
+  /* ---------- scheidenpilz-flora: die Milchsäurebakterien verschwinden, andere wuchern ---------- */
+
+  .aufkblatt__bild .scheidenpilz-flora-weg {
+    animation: scheidenpilz-flora-weg 1.6s ease-in-out 1.4s both;
+  }
+
+  /* ---------- ohrenschmalz: der Pfropf wächst zu ---------- */
+
+  .aufkblatt__bild .ohrenschmalz-pfropf-form {
+    animation: ohrenschmalz-pfropf 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+  }
+
+  /* ---------- ohrenschmalz-wattestaebchen: das Stäbchen schiebt das Ohrenschmalz tiefer ---------- */
+
+  .aufkblatt__bild .ohrenschmalz-wattestaebchen-stab {
+    animation: ohrenschmalz-wattestaebchen-stab 3.2s linear 0.6s both;
+  }
+  .aufkblatt__bild .ohrenschmalz-wattestaebchen-schmalz {
+    animation: ohrenschmalz-wattestaebchen-schmalz 3.2s linear 0.6s both;
+  }
+}
+
+@keyframes pfeiffersches-druesenfieber-schwellen {
+  from {
+    transform: scale(0.5);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes pfeiffersches-druesenfieber-milz {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes scheidenpilz-flora-weg {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ohrenschmalz-pfropf {
+  from {
+    transform: scale(0.35, 0.6);
+  }
+  to {
+    transform: scale(1, 1);
+  }
+}
+
+/* Stäbchen fährt gleichmäßig 180 px weit hinein; das Schmalz liegt erst still und wird ab dem
+   Moment, in dem die Watte es berührt (58 %), im selben Tempo mitgeschoben. */
+@keyframes ohrenschmalz-wattestaebchen-stab {
+  from {
+    transform: translateX(-180px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes ohrenschmalz-wattestaebchen-schmalz {
+  0%,
+  58% {
+    transform: translateX(-80px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

@@ -2871,5 +2871,514 @@
       "Glatter Rand und schwarzer Inhalt zeigen: Es sind einfache Zysten, gefüllt mit Flüssigkeit.",
       "Mit Ultraschall lässt sich so ein getasteter Knoten schnell und ohne Strahlung einordnen."
     ]
+  },
+  "schilddruesenzyste": {
+    "aufnahmen": [
+      {
+        "datei": "schilddruesenzyste-1.jpg",
+        "titel": "Schilddrüse mit Zyste",
+        "art": "Ultraschall",
+        "urheber": "Nevit Dilmen",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Ultrasound_Scan_ND_110208101923_1020300.jpg",
+        "marken": [
+          {
+            "x": 0.45,
+            "y": 0.22,
+            "text": "Zyste"
+          },
+          {
+            "x": 0.5,
+            "y": 0.62,
+            "text": "heller dahinter"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Im Schilddrüsenlappen liegt eine große, runde, dunkle Zyste mit glattem Rand.",
+      "Darunter ist das Bild heller: Der Schall kommt durch die Flüssigkeit ungehindert hindurch.",
+      "Ob eine Zyste rein flüssig ist oder feste Anteile hat, sieht man im Ultraschall gut – danach richtet sich, wie es weitergeht."
+    ]
+  },
+  "erysipel": {
+    "aufnahmen": [
+      {
+        "datei": "erysipel-1.jpg",
+        "titel": "Wundrose am Unterschenkel",
+        "art": "Foto",
+        "urheber": "John Campbell",
+        "lizenz": "CC0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Cellulitis_left_leg_(44699141152).jpg",
+        "marken": [
+          {
+            "x": 0.45,
+            "y": 0.5,
+            "text": "gerötete, geschwollene Haut"
+          },
+          {
+            "x": 0.92,
+            "y": 0.33,
+            "text": "Rand mit Stift markiert"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Der Unterschenkel ist bis zum Fuß flächig gerötet, geschwollen und warm.",
+      "Den Rand der Rötung zeichnet man mit einem Stift nach. So sieht man am nächsten Tag, ob sie sich weiter ausbreitet oder zurückgeht."
+    ]
+  },
+  "abszess": {
+    "aufnahmen": [
+      {
+        "datei": "abszess-1.jpg",
+        "titel": "Abszess am Knie",
+        "art": "Foto",
+        "urheber": "CDC/Bruno Coignard, M.D.; Jeff Hageman, M.H.S.",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Cutaneous_abscess_MRSA_staphylococcus_aureus_7826_lores.jpg",
+        "marken": [
+          {
+            "x": 0.4,
+            "y": 0.5,
+            "text": "Eiter tritt aus"
+          },
+          {
+            "x": 0.6,
+            "y": 0.3,
+            "text": "gerötete, pralle Schwellung"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Auf dem Knie wölbt sich eine pralle, gerötete Beule vor. In der Mitte ist die Haut dünn, dort tritt schon etwas Eiter aus.",
+      "Ein solcher Abszess heilt meist erst, wenn der Eiter abfließen kann."
+    ]
+  },
+  "eingewachsener-zehennagel": {
+    "aufnahmen": [
+      {
+        "datei": "eingewachsener-zehennagel-1.jpg",
+        "titel": "Eingewachsener Nagel am großen Zeh",
+        "art": "Foto",
+        "urheber": "ExistentialExplosion at English Wikipedia",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Ingrown_nail_002_cropped.jpg",
+        "marken": [
+          {
+            "x": 0.2,
+            "y": 0.33,
+            "text": "entzündeter Nagelwall"
+          },
+          {
+            "x": 0.6,
+            "y": 0.3,
+            "text": "Nagel"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Am Rand des Nagels ist der Nagelwall gerötet und geschwollen.",
+      "Dort hat sich wildes Fleisch gebildet, das leicht blutet und nässt."
+    ]
+  },
+  "kopflaeuse": {
+    "aufnahmen": [
+      {
+        "datei": "kopflaeuse-1.jpg",
+        "titel": "Kopflaus zwischen Haaren",
+        "art": "Foto",
+        "urheber": "Gilles San Martin",
+        "lizenz": "CC BY-SA 2.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Male_human_head_louse.jpg",
+        "marken": [
+          {
+            "x": 0.55,
+            "y": 0.42,
+            "text": "Laus, etwa drei Millimeter"
+          },
+          {
+            "x": 0.15,
+            "y": 0.85,
+            "text": "Haar"
+          }
+        ]
+      },
+      {
+        "datei": "kopflaeuse-2.jpg",
+        "titel": "Nisse am Haar",
+        "art": "Foto",
+        "urheber": "Gilles San Martin",
+        "lizenz": "CC BY-SA 2.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Human_head_louse_egg.jpg",
+        "marken": [
+          {
+            "x": 0.4,
+            "y": 0.55,
+            "text": "Nisse (Ei)"
+          },
+          {
+            "x": 0.82,
+            "y": 0.5,
+            "text": "fest angeklebt"
+          },
+          {
+            "x": 0.15,
+            "y": 0.88,
+            "text": "Haar"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Links eine Kopflaus, stark vergrößert, zwischen den Haaren. Mit bloßem Auge ist sie nur ein kleiner, grauer bis bräunlicher Punkt.",
+      "Rechts eine Nisse: Das Ei ist fest an das Haar geklebt und lässt sich nicht einfach abschütteln, anders als Schuppen."
+    ]
+  },
+  "impetigo": {
+    "aufnahmen": [
+      {
+        "datei": "impetigo-1.jpg",
+        "titel": "Borkenflechte am Arm",
+        "art": "Foto",
+        "urheber": "Evanherk at Dutch Wikipedia",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Impetigo_elbow.jpg",
+        "marken": [
+          {
+            "x": 0.55,
+            "y": 0.3,
+            "text": "honiggelbe Krusten"
+          },
+          {
+            "x": 0.35,
+            "y": 0.87,
+            "text": "neue kleine Herde"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Auf geröteter Haut sitzen die typischen honiggelben Krusten.",
+      "Daneben entstehen neue kleine Herde. Durch Kratzen breitet sich die Infektion schnell weiter aus."
+    ]
+  },
+  "dupuytren": {
+    "aufnahmen": [
+      {
+        "datei": "dupuytren-1.jpg",
+        "titel": "Strang in der Hohlhand",
+        "art": "Foto",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Dupuytren%27s2010.JPG",
+        "marken": [
+          {
+            "x": 0.42,
+            "y": 0.42,
+            "text": "Strang in der Hohlhand"
+          },
+          {
+            "x": 0.62,
+            "y": 0.12,
+            "text": "gebeugter Finger"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "In der Hohlhand zieht ein harter Strang zum Finger, der Pfeil zeigt darauf.",
+      "Der Finger ist gebeugt und lässt sich nicht mehr ganz flach auf den Tisch legen."
+    ]
+  },
+  "fazialisparese": {
+    "aufnahmen": [
+      {
+        "datei": "fazialisparese-1.jpg",
+        "titel": "Gesichtslähmung beim Lächeln",
+        "art": "Foto",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Bellspalsy.JPG",
+        "marken": [
+          {
+            "x": 0.36,
+            "y": 0.75,
+            "text": "gelähmte Seite: Mundwinkel bleibt stehen"
+          },
+          {
+            "x": 0.76,
+            "y": 0.7,
+            "text": "gesunde Seite zieht"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Der Mann versucht zu lächeln. Nur eine Seite des Mundes bewegt sich und zieht den Mund schief.",
+      "Auf der gelähmten Seite, im Bild links, bleibt der Mundwinkel stehen und die Falte neben der Nase ist verstrichen."
+    ]
+  },
+  "raynaud": {
+    "aufnahmen": [
+      {
+        "datei": "raynaud-1.jpg",
+        "titel": "Weiße Finger bei Kälte",
+        "art": "Foto",
+        "urheber": "Niklas D",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Raynaud-Syndrom.JPG",
+        "marken": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "text": "weiße Finger"
+          },
+          {
+            "x": 0.78,
+            "y": 0.88,
+            "text": "Handrücken normal durchblutet"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Mehrere Finger sind scharf begrenzt weiß, wie abgeschnürt. Der Rest der Hand hat eine normale Farbe.",
+      "Nach einigen Minuten im Warmen kehrt das Blut zurück. Dann werden die Finger erst blau und schließlich rot."
+    ]
+  },
+  "divertikulitis": {
+    "aufnahmen": [
+      {
+        "datei": "divertikulitis-1.jpg",
+        "titel": "Divertikel im Dickdarm",
+        "art": "Endoskopie",
+        "urheber": "Jmarchn",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Diverticulosis_(two_diverticula)_02.jpg",
+        "marken": [
+          {
+            "x": 0.1,
+            "y": 0.5,
+            "text": "Divertikel"
+          },
+          {
+            "x": 0.32,
+            "y": 0.56,
+            "text": "Divertikel"
+          },
+          {
+            "x": 0.72,
+            "y": 0.22,
+            "text": "Darm geht weiter"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Bei der Darmspiegelung sieht man in der Darmwand kleine runde Öffnungen. Das sind die Divertikel, kleine Säckchen nach außen.",
+      "Hier sind sie nicht entzündet. Bei einer Divertikulitis entzündet sich ein solches Säckchen."
+    ]
+  },
+  "madenwuermer": {
+    "aufnahmen": [
+      {
+        "datei": "madenwuermer-1.jpg",
+        "titel": "Ei eines Madenwurms",
+        "art": "Mikroskop",
+        "urheber": "Ajay Kumar Chaurasiya",
+        "lizenz": "CC BY 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Egg_of_Enterobius_vermicularis.jpg",
+        "marken": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "text": "Wurmei, etwa ein Zwanzigstel Millimeter"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Unter dem Mikroskop sieht man ein Wurmei: oval, auf einer Seite etwas abgeflacht, mit einer dicken, durchsichtigen Schale.",
+      "Mit bloßem Auge sind die Eier nicht zu sehen. Man findet sie mit einem Klebestreifen, den man morgens kurz auf den After drückt."
+    ]
+  },
+  "pfeiffersches-druesenfieber": {
+    "aufnahmen": [
+      {
+        "datei": "pfeiffersches-druesenfieber-1.jpg",
+        "titel": "Mandeln mit Belägen",
+        "art": "Foto",
+        "urheber": "Fateagued at English Wikipedia",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Mono_tonsils.JPG",
+        "marken": [
+          {
+            "x": 0.18,
+            "y": 0.5,
+            "text": "weißliche Beläge"
+          },
+          {
+            "x": 0.62,
+            "y": 0.35,
+            "text": "stark geschwollene Mandel"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Die Mandeln sind stark geschwollen und stoßen in der Mitte fast aneinander.",
+      "Auf ihnen liegen weißlich-gelbe Beläge. Das sieht aus wie eine eitrige Mandelentzündung, wird aber von einem Virus ausgelöst."
+    ]
+  },
+  "extrasystolen": {
+    "aufnahmen": [
+      {
+        "datei": "extrasystolen-1.jpg",
+        "titel": "Extraschlag im EKG",
+        "art": "EKG",
+        "urheber": "G.steph.rocket",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Extrasistole_isolata.JPG",
+        "marken": [
+          {
+            "x": 0.11,
+            "y": 0.4,
+            "text": "normaler Schlag"
+          },
+          {
+            "x": 0.56,
+            "y": 0.32,
+            "text": "Extraschlag"
+          },
+          {
+            "x": 0.75,
+            "y": 0.36,
+            "text": "Pause"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Das EKG zeigt drei Ableitungen übereinander. Die normalen Schläge sind schmal und sehen alle gleich aus.",
+      "In der Mitte kommt ein Schlag zu früh: Er ist breit und sieht ganz anders aus. Danach folgt eine kleine Pause."
+    ]
+  },
+  "epilepsie": {
+    "nach": "abklaerung",
+    "aufnahmen": [
+      {
+        "datei": "epilepsie-1.jpg",
+        "titel": "Hirnströme bei einer Absence",
+        "art": "EEG",
+        "urheber": "Bromfield EB, Cavazos JE, Sirven JI, editors.",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:EEG_Absence_seizure.png",
+        "marken": [
+          {
+            "x": 0.1,
+            "y": 0.2,
+            "text": "ruhige Hirnströme"
+          },
+          {
+            "x": 0.5,
+            "y": 0.08,
+            "text": "Anfall: große, gleichmäßige Wellen"
+          },
+          {
+            "x": 0.86,
+            "y": 0.2,
+            "text": "wieder ruhig"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Jede Linie zeigt die Hirnströme an einer Stelle des Kopfes. Links und rechts sind sie unruhig und flach, so wie im Wachzustand üblich.",
+      "In der Mitte schlagen plötzlich alle Linien gleichzeitig in großen, gleichmäßigen Wellen aus. Das ist eine kurze Abwesenheit, eine Absence, von wenigen Sekunden."
+    ]
+  },
+  "insektenstich-allergie": {
+    "aufnahmen": [
+      {
+        "datei": "insektenstich-allergie-1.jpg",
+        "titel": "Große Schwellung nach Wespenstich",
+        "art": "Foto",
+        "urheber": "Niels Kolditz",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Wespenstich.jpg",
+        "marken": [
+          {
+            "x": 0.42,
+            "y": 0.82,
+            "text": "geschwollene Hand nach dem Stich"
+          },
+          {
+            "x": 0.3,
+            "y": 0.2,
+            "text": "andere Hand zum Vergleich"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Nach einem Wespenstich ist die ganze untere Hand bis zum Handgelenk dick geschwollen. Oben liegt zum Vergleich die gesunde Hand.",
+      "Das ist eine große Lokalreaktion. Sie ist unangenehm, aber nicht gefährlich, solange der übrige Körper nicht reagiert."
+    ]
+  },
+  "schleimbeutelentzuendung": {
+    "nach": "ellenbogen",
+    "aufnahmen": [
+      {
+        "datei": "schleimbeutelentzuendung-1.jpg",
+        "titel": "Geschwollener Schleimbeutel am Ellenbogen",
+        "art": "Foto",
+        "urheber": "Peter van der Sluijs",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Slijmbeursontsteking_in_de_elleboog.jpg",
+        "marken": [
+          {
+            "x": 0.68,
+            "y": 0.45,
+            "text": "prall gefüllter Schleimbeutel"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "An der Spitze des Ellenbogens wölbt sich eine weiche, runde Schwellung vor, wie ein kleiner Ball.",
+      "Das ist der Schleimbeutel, der sich mit Flüssigkeit gefüllt hat. Ist er gerötet, heiß und schmerzt stark, kann er entzündet sein."
+    ]
+  },
+  "ohrenschmalz": {
+    "aufnahmen": [
+      {
+        "datei": "ohrenschmalz-1.jpg",
+        "titel": "Pfropf aus Ohrenschmalz",
+        "art": "Endoskopie",
+        "urheber": "Didier Descouens",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:BouchonCerumen.jpg",
+        "marken": [
+          {
+            "x": 0.6,
+            "y": 0.55,
+            "text": "Pfropf aus Ohrenschmalz"
+          },
+          {
+            "x": 0.2,
+            "y": 0.3,
+            "text": "Haut des Gehörgangs"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Der Blick mit der Ohrlupe in den Gehörgang: Ein brauner Pfropf aus Ohrenschmalz verschließt ihn, das Trommelfell ist nicht mehr zu sehen.",
+      "Hält der Pfropf fest, weichen Sie ihn mit Olivenöl auf und spülen ihn mit Audispray adult heraus. Klappt das nicht, saugt ihn der Hals-Nasen-Ohren-Arzt ab."
+    ]
   }
 }

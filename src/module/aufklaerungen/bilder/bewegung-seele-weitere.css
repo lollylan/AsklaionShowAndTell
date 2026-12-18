@@ -1,0 +1,41 @@
+/* Bewegungen der Zeichnungen aus daten/seele-weitere.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ptbs-atmung: zum Mitatmen, vier Sekunden ein (der Kreis wird groß), sechs Sekunden aus. */
+  .aufkblatt__bild .ptbs-atmung-form {
+    animation: ptbs-atmung-form 10s ease-in-out 0.4s infinite;
+  }
+
+  /* insektenstich-allergie: die Schwellung quillt auf (Verzögerung über --zb-ab). */
+  .aufkblatt__bild .insektenstich-allergie-schwellung-form {
+    animation: insektenstich-allergie-schwellen 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--zb-ab, 0s) both;
+  }
+
+  /* insektenstich-allergie-notfallset: der Autoinjektor fährt von außen an den Oberschenkel. */
+  .aufkblatt__bild .insektenstich-allergie-notfallset-pen {
+    animation: insektenstich-allergie-notfallset-pen 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.8s both;
+  }
+}
+
+@keyframes ptbs-atmung-form {
+  0%,
+  100% {
+    transform: scale(0.72);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+@keyframes insektenstich-allergie-schwellen {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+@keyframes insektenstich-allergie-notfallset-pen {
+  from {
+    transform: translateX(-70px);
+    opacity: 0.3;
+  }
+}

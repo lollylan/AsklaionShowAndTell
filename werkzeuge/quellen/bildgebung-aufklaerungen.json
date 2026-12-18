@@ -1140,5 +1140,200 @@
       0.96,
       0.75
     ]
+  },
+  {
+    "ziel": "schilddruesenzyste-1.jpg",
+    "datei": "Ultrasound Scan ND 110208101923 1020300.jpg",
+    "zuschnitt": [
+      0.22,
+      0.13,
+      0.6,
+      0.92
+    ]
+  },
+  {
+    "ziel": "erysipel-1.jpg",
+    "datei": "Cellulitis left leg (44699141152).jpg",
+    "zuschnitt": [
+      0,
+      0.17,
+      1,
+      0.85
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "abszess-1.jpg",
+    "datei": "Cutaneous abscess MRSA staphylococcus aureus 7826 lores.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "eingewachsener-zehennagel-1.jpg",
+    "datei": "Ingrown nail 002 cropped.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "kopflaeuse-1.jpg",
+    "datei": "Male human head louse.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "kopflaeuse-2.jpg",
+    "datei": "Human head louse egg.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "impetigo-1.jpg",
+    "datei": "Impetigo elbow.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "dupuytren-1.jpg",
+    "datei": "Dupuytren's2010.JPG",
+    "zuschnitt": [
+      0.0,
+      0.05,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "fazialisparese-1.jpg",
+    "datei": "Bellspalsy.JPG",
+    "zuschnitt": [
+      0,
+      0.12,
+      1,
+      0.97
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "raynaud-1.jpg",
+    "datei": "Raynaud-Syndrom.JPG",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "divertikulitis-1.jpg",
+    "datei": "Diverticulosis (two diverticula) 02.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      0.97,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "madenwuermer-1.jpg",
+    "datei": "Egg of Enterobius vermicularis.jpg",
+    "zuschnitt": [
+      0.42,
+      0.16,
+      0.75,
+      0.84
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "pfeiffersches-druesenfieber-1.jpg",
+    "datei": "Mono tonsils.JPG",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "extrasystolen-1.jpg",
+    "datei": "Extrasistole isolata.JPG",
+    "zuschnitt": [
+      0,
+      0.02,
+      1,
+      0.9
+    ]
+  },
+  {
+    "ziel": "epilepsie-1.jpg",
+    "datei": "EEG Absence seizure.png",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "ziel": "insektenstich-allergie-1.jpg",
+    "datei": "Wespenstich.jpg",
+    "zuschnitt": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "schleimbeutelentzuendung-1.jpg",
+    "datei": "Slijmbeursontsteking in de elleboog.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      0.8,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "ohrenschmalz-1.jpg",
+    "datei": "BouchonCerumen.jpg",
+    "zuschnitt": [
+      0.04,
+      0.04,
+      0.96,
+      0.96
+    ],
+    "farbe": true
   }
 ]

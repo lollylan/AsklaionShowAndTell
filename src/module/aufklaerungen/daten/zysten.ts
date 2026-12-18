@@ -307,6 +307,76 @@ export const ZYSTEN: Krankheit[] = [
       'Bitte rasch kommen, wenn der Knoten rot, heiß und sehr schmerzhaft wird, sich Eiter bildet, ein roter Streifen entsteht oder Fieber dazukommt.',
   },
   {
+    id: 'schilddruesenzyste',
+    name: 'Zysten in der Schilddrüse',
+    zusatz: 'Schilddrüsenzyste',
+    gebiet: 'zysten',
+    suche:
+      'schilddrüsenzyste schilddruesenzyste schilddrüse zyste zystischer knoten kolloidzyste struma knotenstruma hals punktion feinnadelpunktion tsh ultraschall',
+    seiten: [
+      {
+        id: 'was',
+        titel: 'Was ist eine Schilddrüsenzyste?',
+        kurz: 'Schilddrüsenzyste',
+        bild: 'schilddruesenzyste',
+        saetze: [
+          'Schilddrüsenzysten sind mit Flüssigkeit gefüllte Bläschen in der Schilddrüse. Sie sind sehr häufig, oft zusammen mit Knoten.',
+          'Meist fallen sie zufällig im Ultraschall auf und machen keine Beschwerden. Oft sind es mehrere, wenige Millimeter groß.',
+          'Rein flüssige Zysten sind gutartig. Die Schilddrüse arbeitet meist ganz normal.',
+          'Große Zysten kann man am Hals sehen oder tasten. Manchmal drücken sie beim Schlucken.',
+        ],
+      },
+      {
+        id: 'kontrolle',
+        titel: 'Kontrolle und Behandlung',
+        kurz: 'Kontrolle',
+        saetze: [
+          'Wir bestimmen den Blutwert TSH und schauen die Zyste im Ultraschall an: Größe, Rand und ob feste Anteile darin sind.',
+          'Kleine, rein flüssige Zysten brauchen keine oder nur seltene Kontrollen. Größere sehen wir anfangs nach sechs bis zwölf Monaten wieder an.',
+          'Hat eine Zyste feste Anteile, wird sie wie ein Knoten beurteilt, manchmal mit einer feinen Nadel untersucht.',
+          'Drückt eine große Zyste, kann man sie mit einer Nadel absaugen. Kommt sie wieder, hilft eine Verödung oder selten eine Operation.',
+        ],
+      },
+    ],
+    warnung:
+      'Selten blutet eine Zyste ein: Der Hals schwillt plötzlich an und schmerzt – bitte am selben Tag kommen. Bei Atemnot oder starken Schluckbeschwerden sofort 112.',
+  },
+  {
+    id: 'hodenzyste',
+    name: 'Zysten am Hoden',
+    zusatz: 'Nebenhodenzyste, Spermatozele',
+    gebiet: 'zysten',
+    suche:
+      'hodenzyste hoden zyste nebenhodenzyste nebenhoden spermatozele samenzyste hydrozele wasserbruch hodensack skrotum knoten hoden urologie hodentorsion',
+    seiten: [
+      {
+        id: 'was',
+        titel: 'Was ist eine Zyste am Hoden?',
+        kurz: 'Hodenzyste',
+        bild: 'hodenzyste',
+        saetze: [
+          'Meist sitzt die Zyste nicht im Hoden selbst, sondern am Nebenhoden, der dem Hoden hinten oben aufliegt. Fachwort: Nebenhodenzyste oder Spermatozele.',
+          'Solche Zysten sind sehr häufig und fast immer gutartig. Oft sind es mehrere, auf einer oder beiden Seiten.',
+          'Man tastet eine kleine, glatte, pralle Kugel oberhalb des Hodens, die sich vom Hoden abgrenzen lässt.',
+          'Sammelt sich Flüssigkeit um den ganzen Hoden, heißt das Wasserbruch (Hydrozele). Auch er ist meist harmlos.',
+        ],
+      },
+      {
+        id: 'kontrolle',
+        titel: 'Kontrolle und Behandlung',
+        kurz: 'Kontrolle',
+        saetze: [
+          'Jede neue Schwellung am Hoden gehört einmal untersucht. Mit Ultraschall erkennt man eine Zyste sicher und kann Hodenkrebs ausschließen.',
+          'Eine Zyste am Nebenhoden muss nicht behandelt werden. Eigene Kontrollen sind nicht nötig, solange sie sich nicht verändert.',
+          'Tasten Sie Ihre Hoden einmal im Monat ab. Fällt Ihnen etwas Neues auf, kommen Sie.',
+          'Stört die Zyste beim Sitzen oder Sport oder wird sie sehr groß, kann sie operiert werden. Danach kann die Fruchtbarkeit auf dieser Seite leiden.',
+        ],
+      },
+    ],
+    warnung:
+      'Plötzlicher, starker Schmerz im Hoden ist immer ein Notfall, auch bei Kindern und Jugendlichen: sofort in die Klinik oder 112 – der Hoden kann sich verdreht haben. Ein harter Knoten im Hoden selbst gehört rasch zur Urologie.',
+  },
+  {
     id: 'brustzyste',
     name: 'Zysten in der Brust',
     zusatz: 'Brustzyste',

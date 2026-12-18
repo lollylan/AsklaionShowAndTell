@@ -1,0 +1,55 @@
+/* Bewegungen der Zeichnungen aus daten/haut-infekte.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* erysipel: die Rötung breitet sich aus, danach wird der Rand angezeichnet. */
+  .aufkblatt__bild .erysipel-rot-form {
+    animation: zb-zyste-fuellen 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+
+  /* abszess: der Eiter sammelt sich im Haarbalg und in der Höhle. */
+  .aufkblatt__bild .abszess-furunkel-form,
+  .aufkblatt__bild .abszess-eiter-form {
+    animation: zb-zyste-fuellen 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+  }
+
+  /* eingewachsener-zehennagel: der Nagelwall schwillt an. */
+  .aufkblatt__bild .eingewachsener-zehennagel-wall-form {
+    animation: eingewachsener-zehennagel-wall 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+
+  /* kopflaeuse: die Laus bewegt sich ganz leicht hin und her. */
+  .aufkblatt__bild .kopflaeuse-laus-form {
+    animation: kopflaeuse-laus 4s ease-in-out 0.6s infinite;
+  }
+
+  /* kopflaeuse-ansteckung: die Laus krabbelt vom linken Kopf hinüber. */
+  .aufkblatt__bild .kopflaeuse-ansteckung-laus {
+    animation: kopflaeuse-ansteckung-laus 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+  }
+}
+
+@keyframes eingewachsener-zehennagel-wall {
+  from {
+    transform: scaleX(0.3);
+    opacity: 0.2;
+  }
+}
+
+@keyframes kopflaeuse-laus {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes kopflaeuse-ansteckung-laus {
+  from {
+    transform: translate(-80px, 20px);
+  }
+}

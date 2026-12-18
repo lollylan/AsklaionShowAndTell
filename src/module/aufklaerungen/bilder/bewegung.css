@@ -554,7 +554,9 @@
   .aufkblatt__bild .baker-zyste-zyste-form,
   .aufkblatt__bild .ganglion-zyste-form,
   .aufkblatt__bild .gruetzbeutel-zyste-form,
-  .aufkblatt__bild .brustzyste-zyste-form {
+  .aufkblatt__bild .brustzyste-zyste-form,
+  .aufkblatt__bild .schilddruesenzyste-zyste-form,
+  .aufkblatt__bild .hodenzyste-zyste-form {
     animation: zb-zyste-fuellen 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
   }
   .aufkblatt__bild .zysten-notfall-schmerz,

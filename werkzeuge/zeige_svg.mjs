@@ -8,7 +8,7 @@
 
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -56,12 +56,27 @@ svg{width:720px;height:auto;max-height:720px;overflow:visible}
 const seite = path.join(ordner, 'seite.html');
 writeFileSync(seite, html);
 
+// Auf dem Mac auch Chrome, Edge oder das Chromium von Playwright (~/Library/Caches/ms-playwright).
+const playwright = path.join(process.env.HOME ?? '', 'Library/Caches/ms-playwright');
+const playwrightChromium = existsSync(playwright)
+  ? readdirSync(playwright)
+      .filter((d) => /^chromium-\d+$/.test(d))
+      .sort()
+      .reverse()
+      .flatMap((d) => [
+        path.join(playwright, d, 'chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'),
+        path.join(playwright, d, 'chrome-mac/Chromium.app/Contents/MacOS/Chromium'),
+      ])
+  : [];
 const browser = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   '/opt/pw-browsers/chromium',
   '/usr/bin/chromium',
   '/usr/bin/google-chrome',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+  ...playwrightChromium,
 ].find((p) => existsSync(p));
 if (!browser) {
   console.error('Weder Chrome noch Edge gefunden.');
