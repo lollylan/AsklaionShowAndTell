@@ -84,6 +84,20 @@ export const UEBUNGEN_BEIN: Uebung[] = [
     dosis: '10 Wiederholungen, 2- bis 3-mal täglich',
     achtung: 'Die Ferse und der Ballen bleiben am Boden.',
   },
+  {
+    id: 'einbeinstand',
+    name: 'Einbeinstand',
+    ziel: 'Trainiert das Gleichgewicht und stabilisiert den Knöchel – beugt Stürzen und erneutem Umknicken vor.',
+    ausgang: 'Stellen Sie sich aufrecht hinter einen stabilen Stuhl oder an die Küchenzeile, eine Hand liegt leicht auf.',
+    schritte: [
+      'Heben Sie einen Fuß vom Boden ab, das Knie am Standbein bleibt leicht gebeugt.',
+      'Schauen Sie geradeaus auf einen festen Punkt und bleiben Sie ruhig stehen.',
+      'Klappt das gut, halten Sie sich nur noch mit einem Finger fest, später gar nicht mehr.',
+      'Wer sicher steht, übt mit geschlossenen Augen und danach auf einem festen Kissen.',
+    ],
+    dosis: '3 × 30 Sekunden je Bein, 1- bis 2-mal täglich',
+    achtung: 'Immer in Griffnähe zum Stuhl bleiben. Wer leicht stürzt, hält sich durchgehend fest und lässt die Augen offen.',
+  },
 
   // ---------- Knie und Hüfte ----------
   {

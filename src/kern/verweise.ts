@@ -179,7 +179,7 @@ const GRUPPEN: string[][] = [
   [A + 'burnout', A + 'depression', A + 'muedigkeit', A + 'schlafstoerung', M + 'sertralin', P + 'wiedereingliederung'],
   [A + 'alkohol', A + 'fettleber', A + 'leberwerte', A + 'depression', A + 'schlafstoerung', A + 'rauchstopp'],
   [A + 'trauer', A + 'depression', A + 'schlafstoerung', M + 'mirtazapin', A + 'palliativversorgung'],
-  [A + 'stuerze', A + 'osteoporose', A + 'gehhilfen', A + 'schwindel', A + 'viele-medikamente', M + 'vitamin-d', M + 'zopiclon'],
+  [A + 'stuerze', O + 'uebung-einbeinstand', O + 'uebung-aufstehen-stuhl', A + 'osteoporose', A + 'gehhilfen', A + 'schwindel', A + 'viele-medikamente', M + 'vitamin-d', M + 'zopiclon'],
   [A + 'viele-medikamente', A + 'stuerze', A + 'nierenschwaeche', M + 'ibuprofen', M + 'zopiclon', A + 'demenz'],
   [A + 'schwerhoerigkeit', K + 'ohr', A + 'demenz', A + 'mittelohrentzuendung', A + 'schwindel'],
 
@@ -264,7 +264,7 @@ const GRUPPEN: string[][] = [
   [A + 'panikattacken', A + 'angststoerung', M + 'sertralin', M + 'citalopram', A + 'ekg', A + 'schilddruesenueberfunktion', A + 'extrasystolen', A + 'brustschmerz', A + 'medikamentenabhaengigkeit'],
   [A + 'medikamentenabhaengigkeit', A + 'schlafstoerung', A + 'alkohol', A + 'stuerze', A + 'viele-medikamente', A + 'demenz', M + 'zopiclon', M + 'tilidin', M + 'pregabalin', A + 'kopfschmerz'],
   [A + 'kopfschmerz', A + 'migraene', A + 'medikamentenabhaengigkeit', M + 'ibuprofen', M + 'paracetamol'],
-  [A + 'umknicken', K + 'fuss', A + 'bandagen', M + 'ibuprofen', M + 'diclofenac', A + 'thrombose', O + 'uebung-fersen-heben-stufe', O + 'uebung-wade-dehnen-wand', O + 'uebung-zehen-greifen', O + 'achillessehne'],
+  [A + 'umknicken', K + 'fuss', A + 'bandagen', M + 'ibuprofen', M + 'diclofenac', A + 'thrombose', O + 'uebung-einbeinstand', O + 'uebung-fersen-heben-stufe', O + 'uebung-wade-dehnen-wand', O + 'uebung-zehen-greifen', O + 'achillessehne'],
   [A + 'ced', A + 'reizdarm', A + 'darmspiegelung', A + 'darmkrebsvorsorge', A + 'eisenmangel', A + 'rauchstopp', M + 'prednisolon', K + 'bauchorgane'],
   [A + 'zoeliakie-laktose', A + 'unvertraeglichkeiten', A + 'reizdarm', A + 'eisenmangel', A + 'magenspiegelung', A + 'osteoporose', A + 'hashimoto', A + 'diabetes-typ-1', K + 'bauchorgane'],
   [A + 'magengeschwuer', A + 'gastritis', A + 'magenspiegelung', A + 'reflux', M + 'pantoprazol', M + 'omeprazol', M + 'amoxicillin', M + 'ibuprofen', M + 'diclofenac', M + 'ass', K + 'bauchorgane'],
