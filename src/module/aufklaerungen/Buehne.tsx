@@ -14,6 +14,7 @@ import { Aufnahmen } from '../../buehne/Aufnahmen';
 import { Zeigecursor, useZeigecursor, type Zeigeorte } from '../../buehne/Zeigecursor';
 import { findeManoever, type Ohr } from './manoever';
 import { ManoeverKarten } from './ManoeverKarten';
+import { usePassung } from './passung';
 
 export function Buehne({ zustand }: BuehneProps<AufklaerungsZustand>) {
   const krankheit = findeKrankheit(zustand.thema);
@@ -68,6 +69,7 @@ function Blatt({
   const letzte = nr === seiten.length - 1;
   const manoever = findeManoever(aktuell.manoever);
   const { blatt, ort } = useZeigecursor<HTMLElement>(manoever ? null : zeige, aktuell.id, ZEIGEORTE);
+  usePassung(blatt, aktuell.id);
 
   if (manoever) {
     return (
