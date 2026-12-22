@@ -53,6 +53,33 @@ import { HAUT_MUND } from './daten/haut-mund';
 import { HAUT_FLECKEN } from './daten/haut-flecken';
 import { KINDER_MANN_FRAU } from './daten/kinder-mann-frau';
 import { SEELE_SPRUNGGELENK } from './daten/seele-sprunggelenk';
+import { BAUCH_AKUT } from './daten/bauch-akut';
+import { ABKLAERUNG_ALLGEMEIN } from './daten/abklaerung-allgemein';
+import { ABKLAERUNG_BLUT } from './daten/abklaerung-blut';
+import { HERZ_WEITERE } from './daten/herz-weitere';
+import { SEELE_KOERPER_SUCHT } from './daten/seele-koerper-sucht';
+import { SEELE_SCHWER } from './daten/seele-schwer';
+import { SOZIAL_GELD } from './daten/sozial-geld';
+import { VERSORGUNG_WEITERE } from './daten/versorgung-weitere';
+import { HAUT_KNOTEN } from './daten/haut-knoten';
+import { HAUT_AUSSCHLAG } from './daten/haut-ausschlag';
+import { HAUT_ALTER_WUNDEN } from './daten/haut-alter-wunden';
+import { HAUT_SONNE_STICHE } from './daten/haut-sonne-stiche';
+import { INFEKTE_ATEMWEGE } from './daten/infekte-atemwege';
+import { INFEKTE_DARM_KEIME } from './daten/infekte-darm-keime';
+import { INFEKTE_SCHWER } from './daten/infekte-schwer';
+import { LUNGE_WEITERE } from './daten/lunge-weitere';
+import { NERVEN_WEITERE } from './daten/nerven-weitere';
+import { SCHLAF_KIEFER } from './daten/schlaf-kiefer';
+import { GELENKE_WEITERE } from './daten/gelenke-weitere';
+import { RUECKEN_MUSKELN } from './daten/ruecken-muskeln';
+import { AFTER_LEBER } from './daten/after-leber';
+import { MANN } from './daten/mann';
+import { FRAU } from './daten/frau';
+import { ALTER_WEITERE } from './daten/alter-weitere';
+import { UNTERSUCHUNGEN_HERZ_BILD } from './daten/untersuchungen-herz-bild';
+import { UNTERSUCHUNGEN_WEITERE } from './daten/untersuchungen-weitere';
+import { REISE } from './daten/reise';
 
 export { GEBIETE, SEITEN } from './daten/typen';
 export type { Blattseite, GebietId, Krankheit, SeiteId } from './daten/typen';
@@ -106,6 +133,33 @@ const gruppen: Krankheit[][] = [
   LABOR,
   VERFUEGUNGEN,
   VERSORGUNG,
+  BAUCH_AKUT,
+  ABKLAERUNG_ALLGEMEIN,
+  ABKLAERUNG_BLUT,
+  HERZ_WEITERE,
+  SEELE_KOERPER_SUCHT,
+  SEELE_SCHWER,
+  SOZIAL_GELD,
+  VERSORGUNG_WEITERE,
+  HAUT_KNOTEN,
+  HAUT_AUSSCHLAG,
+  HAUT_ALTER_WUNDEN,
+  HAUT_SONNE_STICHE,
+  INFEKTE_ATEMWEGE,
+  INFEKTE_DARM_KEIME,
+  INFEKTE_SCHWER,
+  LUNGE_WEITERE,
+  NERVEN_WEITERE,
+  SCHLAF_KIEFER,
+  GELENKE_WEITERE,
+  RUECKEN_MUSKELN,
+  AFTER_LEBER,
+  MANN,
+  FRAU,
+  ALTER_WEITERE,
+  UNTERSUCHUNGEN_HERZ_BILD,
+  UNTERSUCHUNGEN_WEITERE,
+  REISE,
 ];
 
 const rang = new Map(GEBIETE.map((g, i) => [g.id, i]));

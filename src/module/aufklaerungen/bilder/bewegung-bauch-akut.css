@@ -1,0 +1,41 @@
+/*
+ * Eigene Bewegungen der Zeichnungen zu Blinddarmentzündung, Leistenbruch,
+ * Bauchspeicheldrüsenentzündung und Nierenbeckenentzündung. Regeln wie in bewegung.css:
+ * nur auf der Bühne, nur ohne „Bewegung reduzieren“, das ruhende Bild ist der Endzustand.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* blinddarmentzuendung-operation: der abgetrennte Wurmfortsatz verblasst */
+  .aufkblatt__bild .blinddarmentzuendung-operation-weg {
+    animation: blinddarmentzuendung-operation-weg 2s ease-in-out 1.8s both;
+  }
+}
+
+@keyframes blinddarmentzuendung-operation-weg {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* leistenhernie: die Beule tritt langsam hervor und geht wieder zurück */
+  .aufkblatt__bild .leistenhernie-beule-form {
+    animation: leistenhernie-beule 6s ease-in-out 0.8s infinite both;
+  }
+}
+
+@keyframes leistenhernie-beule {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45%,
+  60% {
+    transform: scale(0.45);
+    opacity: 0.5;
+  }
+}

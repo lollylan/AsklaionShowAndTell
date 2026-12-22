@@ -1,0 +1,70 @@
+/*
+ * Bewegung für die Zeichnungen der Gruppe „Untersuchungen an Herz und Knochen, Bildverfahren“
+ * (Regeln siehe bewegung.css): nur am Bildschirm in der Bühne und ohne „Bewegung reduzieren“.
+ * Ruhend zeigt jede Zeichnung ihren Endzustand.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* belastungs-ekg: das Schwungrad dreht sich gleichmäßig. */
+  .aufkblatt__bild .belastungs-ekg-rad-form {
+    animation: belastungs-ekg-rad 4s linear 0.4s infinite;
+  }
+
+  /* herzultraschall: das Herz schlägt ruhig. */
+  .aufkblatt__bild .herzultraschall-schlag-form {
+    animation: herzultraschall-schlag 1.4s ease-in-out 0.6s infinite;
+  }
+
+  /* roentgen-ct-mrt-ring: Röhre und Messfühler kreisen um die Mitte des Rings. */
+  .aufkblatt__bild .roentgen-ct-mrt-ring-dreh {
+    transform-box: view-box;
+    transform-origin: 250px 350px;
+    animation: roentgen-ct-mrt-ring-dreh 8s linear 0.6s infinite;
+  }
+
+  /* knochendichtemessung: der Messarm gleitet über Lende und Hüfte und zurück. */
+  .aufkblatt__bild .knochendichtemessung-arm {
+    animation: knochendichtemessung-arm 9s ease-in-out 0.8s infinite;
+  }
+}
+
+@keyframes belastungs-ekg-rad {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes herzultraschall-schlag {
+  0%,
+  45%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(0.94);
+  }
+}
+
+@keyframes roentgen-ct-mrt-ring-dreh {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes knochendichtemessung-arm {
+  0%,
+  10%,
+  100% {
+    transform: translateY(0);
+  }
+  50%,
+  60% {
+    transform: translateY(400px);
+  }
+}

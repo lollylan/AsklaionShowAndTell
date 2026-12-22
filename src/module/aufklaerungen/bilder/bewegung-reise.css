@@ -1,0 +1,63 @@
+/* Bewegungen der Zeichnungen aus daten/reise.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* ---------- reisethrombose-fusswippe: Fersen und Fußspitzen heben und senken sich ---------- */
+
+  .aufkblatt__bild .reisethrombose-fusswippe-fuss-l {
+    animation: reisethrombose-fusswippe-fuss-l 3.2s ease-in-out 0.6s infinite;
+  }
+  .aufkblatt__bild .reisethrombose-fusswippe-bein-l {
+    animation: reisethrombose-fusswippe-bein-l 3.2s ease-in-out 0.6s infinite;
+  }
+  .aufkblatt__bild .reisethrombose-fusswippe-fuss-r {
+    animation: reisethrombose-fusswippe-fuss-r 3.2s ease-in-out 2.2s infinite;
+  }
+  .aufkblatt__bild .reisethrombose-fusswippe-bein-r {
+    animation: reisethrombose-fusswippe-bein-r 3.2s ease-in-out 2.2s infinite;
+  }
+
+  /* Drehpunkt links ist die Fußspitze (298/370), rechts die Ferse (500/370), in Einheiten der Zeichnung. */
+  @keyframes reisethrombose-fusswippe-fuss-l {
+    0%,
+    100% {
+      transform: translate(298px, 370px) rotate(0deg) translate(-298px, -370px);
+    }
+    40%,
+    60% {
+      transform: translate(298px, 370px) rotate(24deg) translate(-298px, -370px);
+    }
+  }
+
+  @keyframes reisethrombose-fusswippe-bein-l {
+    0%,
+    100% {
+      transform: translate(0px, 0px);
+    }
+    40%,
+    60% {
+      transform: translate(26px, -44px);
+    }
+  }
+
+  @keyframes reisethrombose-fusswippe-fuss-r {
+    0%,
+    100% {
+      transform: translate(500px, 370px) rotate(0deg) translate(-500px, -370px);
+    }
+    40%,
+    60% {
+      transform: translate(500px, 370px) rotate(-22deg) translate(-500px, -370px);
+    }
+  }
+
+  @keyframes reisethrombose-fusswippe-bein-r {
+    0%,
+    100% {
+      transform: translate(0px, 0px);
+    }
+    40%,
+    60% {
+      transform: translate(-17px, -8px);
+    }
+  }
+}

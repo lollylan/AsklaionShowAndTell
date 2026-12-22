@@ -64,8 +64,8 @@ export default function HerzinfarktZeichen() {
         Linker Arm
       </Etikett>
 
-      <Zeiger von={[560, 472]} nach={[386, 472]} />
-      <Etikett x={690} y={480} anker="end">
+      <Zeiger von={[528, 482]} nach={[386, 472]} />
+      <Etikett x={690} y={492} anker="end">
         Oberbauch
       </Etikett>
 

@@ -1,0 +1,26 @@
+/* Bewegungen der Zeichnungen aus daten/haut-knoten.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* lipom: der Knoten lässt sich unter der Haut sachte hin und her schieben. */
+  .aufkblatt__bild .lipom-knoten {
+    animation: lipom-knoten 3.2s ease-in-out 0.8s 3 both;
+  }
+
+  /* steissbeinfistel-formen: der Abszess schwillt an. */
+  .aufkblatt__bild .steissbeinfistel-formen-abszess-form {
+    animation: zb-zyste-fuellen 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+  }
+}
+
+@keyframes lipom-knoten {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-16px);
+  }
+  75% {
+    transform: translateX(16px);
+  }
+}

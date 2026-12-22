@@ -1,0 +1,20 @@
+/* Bewegungen der Zeichnungen aus daten/haut-alter-wunden.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* offenes-bein-selbst: der Fuß wippt im Sprunggelenk auf und ab. */
+  .aufkblatt__bild .offenes-bein-selbst-fuss {
+    transform-box: fill-box;
+    transform-origin: 13px 13px;
+    animation: offenes-bein-selbst-fuss 1.8s ease-in-out 2s infinite;
+  }
+}
+
+@keyframes offenes-bein-selbst-fuss {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-32deg);
+  }
+}

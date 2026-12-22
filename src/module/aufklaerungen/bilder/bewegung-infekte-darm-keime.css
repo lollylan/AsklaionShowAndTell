@@ -1,0 +1,36 @@
+/* Bewegungen der Zeichnungen aus daten/infekte-darm-keime.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* clostridien-durchfall-selbst: die abgespülten Sporen tauchen unter der Hand auf und sinken ab. */
+  .aufkblatt__bild .clostridien-durchfall-selbst-sporen {
+    animation: clostridien-durchfall-selbst-sporen 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+  }
+
+  /* mrsa: die Besiedlungsorte heben sich nacheinander kurz hervor. */
+  .aufkblatt__bild .mrsa-ort-form {
+    animation: zb-wecken 1.4s ease-in-out var(--zb-ab, 0s) 2;
+  }
+
+  /* mrsa-besiedlung: die Entzündung um die Wunde breitet sich aus. */
+  .aufkblatt__bild .mrsa-besiedlung-rot-form {
+    animation: zb-zyste-fuellen 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.6s both;
+  }
+
+  /* mundsoor: der Spatel schiebt den Belag zur Seite, darunter wird es rot. */
+  .aufkblatt__bild .mundsoor-spatel {
+    animation: mundsoor-spatel 2.4s cubic-bezier(0.65, 0, 0.35, 1) 1.6s both;
+  }
+}
+
+@keyframes clostridien-durchfall-selbst-sporen {
+  from {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+}
+
+@keyframes mundsoor-spatel {
+  from {
+    transform: translate(-70px, -50px);
+  }
+}

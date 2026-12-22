@@ -1,0 +1,45 @@
+/* Bewegungen der Zeichnungen aus daten/mann.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* vorhautverengung-paraphimose: der Schmerz an der geschwollenen Eichel pocht ruhig. */
+  .aufkblatt__bild .vorhautverengung-paraphimose-schmerz {
+    animation: vorhautverengung-paraphimose-pochen 2s ease-in-out 1.4s infinite;
+  }
+
+  /* hodenschmerz-torsion: der Hoden dreht sich am Strang hoch in die Querlage und bleibt so; der Schmerz pocht. */
+  .aufkblatt__bild .hodenschmerz-torsion-dreh {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hodenschmerz-torsion-dreh 2s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+  }
+  .aufkblatt__bild .hodenschmerz-torsion-schmerz {
+    animation: hodenschmerz-torsion-pochen 2s ease-in-out 2.6s infinite;
+  }
+}
+
+@keyframes vorhautverengung-paraphimose-pochen {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Von tief und senkrecht hängend hoch in die Querlage; der Endzustand ist das gezeichnete Bild. */
+@keyframes hodenschmerz-torsion-dreh {
+  from {
+    transform: translateY(40px) rotate(90deg);
+  }
+}
+
+@keyframes hodenschmerz-torsion-pochen {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}

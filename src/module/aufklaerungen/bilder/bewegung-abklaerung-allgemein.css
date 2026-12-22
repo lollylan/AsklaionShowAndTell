@@ -1,0 +1,20 @@
+/*
+ * Bewegung für die Zeichnungen der allgemeinen Beschwerden (Fieber, Lymphknoten, Nachtschweiß,
+ * Gewichtsverlust). Regeln wie in bewegung.css: nur auf der Bühne, nur ohne „Bewegung reduzieren“.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* geschwollene-lymphknoten-tasten: der harmlose Knoten lässt sich hin- und herschieben. */
+  .aufkblatt__bild .geschwollene-lymphknoten-tasten-lose {
+    animation: geschwollene-lymphknoten-tasten-lose 2.8s ease-in-out 0.6s infinite;
+  }
+}
+
+@keyframes geschwollene-lymphknoten-tasten-lose {
+  25% {
+    transform: translateX(-16px);
+  }
+  75% {
+    transform: translateX(16px);
+  }
+}

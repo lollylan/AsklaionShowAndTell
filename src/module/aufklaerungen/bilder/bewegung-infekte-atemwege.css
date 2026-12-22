@@ -1,0 +1,38 @@
+/* Bewegungen der Zeichnungen aus daten/infekte-atemwege.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* pseudokrupp-warnzeichen: die Einziehungen treten im ruhigen Atemtakt hervor. */
+  .aufkblatt__bild .pseudokrupp-warnzeichen-einziehung {
+    animation: pseudokrupp-warnzeichen-einziehung 3s ease-in-out 0.8s infinite;
+  }
+
+  /* gehoergangsentzuendung-tropfen: der Tropfen fällt aus dem Fläschchen ins Ohr. */
+  .aufkblatt__bild .gehoergangsentzuendung-tropfen-fall {
+    animation: gehoergangsentzuendung-tropfen-fall 2.4s ease-in 0.8s infinite;
+  }
+}
+
+@keyframes pseudokrupp-warnzeichen-einziehung {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes gehoergangsentzuendung-tropfen-fall {
+  0% {
+    transform: translateY(-34px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

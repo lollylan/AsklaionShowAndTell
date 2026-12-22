@@ -1,0 +1,38 @@
+/*
+ * Eigene Bewegungen der Zeichnungen zu Rippenprellung und Rippenbruch. Regeln wie in bewegung.css:
+ * nur auf der Bühne, nur ohne „Bewegung reduzieren“, das ruhende Bild ist der Endzustand.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* rippenprellung-atmen: links hebt sich die Lunge kaum, rechts deutlich */
+  .aufkblatt__bild .rippenprellung-atmen-flach-form {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: rippenprellung-atmen-flach 4s ease-in-out 0.4s infinite;
+  }
+  .aufkblatt__bild .rippenprellung-atmen-tief-form {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: rippenprellung-atmen-tief 4s ease-in-out 0.4s infinite;
+  }
+}
+
+@keyframes rippenprellung-atmen-flach {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.985);
+  }
+}
+
+@keyframes rippenprellung-atmen-tief {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+}

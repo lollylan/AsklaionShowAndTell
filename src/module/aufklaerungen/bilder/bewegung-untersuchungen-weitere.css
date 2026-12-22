@@ -1,0 +1,21 @@
+/* Bewegungen der Zeichnungen aus daten/untersuchungen-weitere.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* allergietest-prick: die Quaddeln wachsen nacheinander heran und bleiben stehen. */
+  .aufkblatt__bild .allergietest-prick-quaddel {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: allergietest-prick-quaddel 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes allergietest-prick-quaddel {
+  from {
+    transform: scale(0.15);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

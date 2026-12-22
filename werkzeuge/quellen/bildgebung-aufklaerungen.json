@@ -250,7 +250,7 @@
       0.03,
       0.05,
       0.97,
-      1.0
+      1
     ]
   },
   {
@@ -297,7 +297,7 @@
     "ziel": "gicht-1.jpg",
     "datei": "Gicht im Roentgenbild Grosszehengrundgelenk 85M - CR schraeg - 001.jpg",
     "zuschnitt": [
-      0.0,
+      0,
       0.15,
       0.7,
       0.7
@@ -337,9 +337,9 @@
     "ziel": "khk-1.jpg",
     "datei": "High degree stenosis in proximal LAD.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
+      0,
+      0,
+      1,
       0.8
     ],
     "autokontrast": true
@@ -348,9 +348,9 @@
     "ziel": "khk-2.jpg",
     "datei": "FInal result after angioplasty and stent placement.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
+      0,
+      0,
+      1,
       0.8
     ],
     "autokontrast": true
@@ -362,7 +362,7 @@
       0.06,
       0.2,
       0.78,
-      1.0
+      1
     ]
   },
   {
@@ -424,7 +424,7 @@
       0.04,
       0.12,
       0.9,
-      1.0
+      1
     ],
     "farbe": true
   },
@@ -478,7 +478,7 @@
     "zuschnitt": [
       0.05,
       0.15,
-      1.0,
+      1,
       0.92
     ],
     "farbe": true
@@ -499,8 +499,8 @@
     "datei": "Psoriasis in elbow.jpg",
     "zuschnitt": [
       0.2,
-      0.0,
-      1.0,
+      0,
+      1,
       0.85
     ],
     "farbe": true
@@ -510,7 +510,7 @@
     "datei": "Luszczyca paznokcia.jpg",
     "zuschnitt": [
       0.15,
-      0.0,
+      0,
       0.9,
       0.75
     ],
@@ -520,10 +520,10 @@
     "ziel": "akne-1.jpg",
     "datei": "Backacne.JPG",
     "zuschnitt": [
-      0.0,
+      0,
       0.12,
-      1.0,
-      1.0
+      1,
+      1
     ],
     "farbe": true
   },
@@ -531,9 +531,9 @@
     "ziel": "akne-2.jpg",
     "datei": "Acne vulgaris on a very oily skin.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
+      0,
+      0,
+      1,
       0.72
     ],
     "farbe": true
@@ -577,7 +577,7 @@
     "zuschnitt": [
       0.05,
       0.1,
-      1.0,
+      1,
       0.85
     ],
     "farbe": true
@@ -587,7 +587,7 @@
     "datei": "Herpes labialis - opryszczka wargowa.jpg",
     "zuschnitt": [
       0.1,
-      0.0,
+      0,
       0.9,
       0.75
     ],
@@ -598,9 +598,9 @@
     "datei": "Cold sore.jpg",
     "zuschnitt": [
       0.15,
-      0.0,
-      1.0,
-      1.0
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -621,7 +621,7 @@
     "zuschnitt": [
       0.22,
       0.25,
-      1.0,
+      1,
       0.85
     ],
     "farbe": true
@@ -630,9 +630,9 @@
     "ziel": "weisser-hautkrebs-1.jpg",
     "datei": "Aktinische Keratosen am Handrücken, sog. Feldkanzerisierung, ©WIKIDERM.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
+      0,
+      0,
+      1,
       0.95
     ],
     "farbe": true
@@ -665,7 +665,7 @@
     "zuschnitt": [
       0.08,
       0.1,
-      1.0,
+      1,
       0.92
     ],
     "farbe": true
@@ -675,7 +675,7 @@
     "datei": "Schürfwunde Ellbogen.jpg",
     "zuschnitt": [
       0.05,
-      0.0,
+      0,
       0.85,
       0.72
     ],
@@ -889,9 +889,9 @@
     "ziel": "magenspiegelung-2.jpg",
     "datei": "Gastroscope.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
+      0,
+      0,
+      1,
       0.86
     ],
     "farbe": true
@@ -922,9 +922,9 @@
     "ziel": "bronchoskopie-1.jpg",
     "datei": "Bronkoskop.jpg",
     "zuschnitt": [
-      0.0,
+      0,
       0.05,
-      1.0,
+      1,
       0.92
     ],
     "farbe": true
@@ -934,8 +934,8 @@
     "datei": "Bronchialdivertikel an Carina 72W - CT KM axial LF und Volumen Rendering Virtuelle Broncho - 001.jpg",
     "zuschnitt": [
       0.52,
-      0.0,
-      1.0,
+      0,
+      1,
       0.8
     ],
     "farbe": true
@@ -955,10 +955,10 @@
     "ziel": "verbrennung-2.jpg",
     "datei": "Brandwond-graad2.JPG",
     "zuschnitt": [
-      0.0,
-      0.0,
+      0,
+      0,
       0.79,
-      1.0
+      1
     ],
     "farbe": true
   },
@@ -966,9 +966,9 @@
     "ziel": "verbrennung-3.jpg",
     "datei": "Deep2nd body.jpg",
     "zuschnitt": [
-      0.0,
+      0,
       0.08,
-      1.0,
+      1,
       0.92
     ],
     "farbe": true
@@ -989,7 +989,7 @@
     "datei": "Internal carotid artery stenosis in ultrasound near occlusion.jpg",
     "zuschnitt": [
       0.2,
-      0.0,
+      0,
       0.69,
       0.48
     ],
@@ -999,9 +999,9 @@
     "ziel": "karotisstenose-2.jpg",
     "datei": "Carotid Plaque.jpg",
     "zuschnitt": [
-      0.0,
+      0,
       0.03,
-      1.0,
+      1,
       0.97
     ],
     "farbe": true
@@ -1020,7 +1020,7 @@
     "ziel": "kraetze-1.jpg",
     "datei": "Scabies hand and fingers 1.jpg",
     "zuschnitt": [
-      0.0,
+      0,
       0.2,
       0.9,
       0.75
@@ -1093,10 +1093,10 @@
     "ziel": "eierstockzyste-2.jpg",
     "datei": "LargeLeftOvCyst5cm.png",
     "zuschnitt": [
-      0.0,
+      0,
       0.17,
-      1.0,
-      1.0
+      1,
+      1
     ]
   },
   {
@@ -1113,9 +1113,9 @@
     "ziel": "ganglion-1.jpg",
     "datei": "Ganglion-cyst.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
+      0,
+      0,
+      1,
       0.62
     ],
     "farbe": true
@@ -1166,10 +1166,10 @@
     "ziel": "abszess-1.jpg",
     "datei": "Cutaneous abscess MRSA staphylococcus aureus 7826 lores.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1177,10 +1177,10 @@
     "ziel": "eingewachsener-zehennagel-1.jpg",
     "datei": "Ingrown nail 002 cropped.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1188,10 +1188,10 @@
     "ziel": "kopflaeuse-1.jpg",
     "datei": "Male human head louse.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1199,10 +1199,10 @@
     "ziel": "kopflaeuse-2.jpg",
     "datei": "Human head louse egg.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1210,10 +1210,10 @@
     "ziel": "impetigo-1.jpg",
     "datei": "Impetigo elbow.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1221,10 +1221,10 @@
     "ziel": "dupuytren-1.jpg",
     "datei": "Dupuytren's2010.JPG",
     "zuschnitt": [
-      0.0,
+      0,
       0.05,
-      1.0,
-      1.0
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1243,10 +1243,10 @@
     "ziel": "raynaud-1.jpg",
     "datei": "Raynaud-Syndrom.JPG",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1254,10 +1254,10 @@
     "ziel": "divertikulitis-1.jpg",
     "datei": "Diverticulosis (two diverticula) 02.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
+      0,
+      0,
       0.97,
-      1.0
+      1
     ],
     "farbe": true
   },
@@ -1276,10 +1276,10 @@
     "ziel": "pfeiffersches-druesenfieber-1.jpg",
     "datei": "Mono tonsils.JPG",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1297,20 +1297,20 @@
     "ziel": "epilepsie-1.jpg",
     "datei": "EEG Absence seizure.png",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ]
   },
   {
     "ziel": "insektenstich-allergie-1.jpg",
     "datei": "Wespenstich.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1341,9 +1341,9 @@
     "datei": "Kolon-transversum.jpg",
     "zuschnitt": [
       0.12,
-      0.0,
-      1.0,
-      1.0
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1352,8 +1352,8 @@
     "datei": "Ulcerative colitis.jpg",
     "zuschnitt": [
       0.3,
-      0.0,
-      1.0,
+      0,
+      1,
       0.86
     ],
     "farbe": true
@@ -1362,10 +1362,10 @@
     "ziel": "magengeschwuer-1.jpg",
     "datei": "Gastric Ulcer Antrum.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1373,10 +1373,10 @@
     "ziel": "aortenstenose-1.jpg",
     "datei": "Aortic stenosis rotated.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1384,9 +1384,9 @@
     "ziel": "bauchaortenaneurysma-1.jpg",
     "datei": "US normal abdominal aorta.JPG",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
+      0,
+      0,
+      1,
       0.9
     ]
   },
@@ -1394,30 +1394,30 @@
     "ziel": "bauchaortenaneurysma-2.jpg",
     "datei": "Ultrasonography of abdominal aortic aneurysm in axial plane.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ]
   },
   {
     "ziel": "lungenembolie-1.jpg",
     "datei": "SaddlePE.PNG",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ]
   },
   {
     "ziel": "grauer-star-1.jpg",
     "datei": "Cataract (28464844371).png",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1425,10 +1425,10 @@
     "ziel": "gruener-star-1.jpg",
     "datei": "Glaukompapille2.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1436,10 +1436,10 @@
     "ziel": "makuladegeneration-1.jpg",
     "datei": "Fundus photograph-normal retina EDA06.JPG",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1447,10 +1447,10 @@
     "ziel": "makuladegeneration-2.jpg",
     "datei": "Intermediate age related macular degeneration.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1458,10 +1458,10 @@
     "ziel": "nagelpilz-1.jpg",
     "datei": "Toefungus.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1469,9 +1469,9 @@
     "ziel": "seborrhoisches-ekzem-1.jpg",
     "datei": "Seborrhoeic dermatitis highres.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
+      0,
+      0,
+      1,
       0.72
     ],
     "farbe": true
@@ -1480,10 +1480,10 @@
     "ziel": "kleiepilz-1.jpg",
     "datei": "Tinea versicolor1.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1491,10 +1491,10 @@
     "ziel": "vitiligo-1.jpg",
     "datei": "Vitiligo2.JPG",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1502,10 +1502,10 @@
     "ziel": "aphthen-mundgeruch-1.jpg",
     "datei": "Aphthous ulcers on lip.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1513,10 +1513,10 @@
     "ziel": "kinderkrankheiten-1.jpg",
     "datei": "Hand foot and mouth disease.JPG",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1524,10 +1524,10 @@
     "ziel": "kinderkrankheiten-2.jpg",
     "datei": "Chickenpox Adult back (cropped).jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1535,10 +1535,10 @@
     "ziel": "kinderkrankheiten-3.jpg",
     "datei": "Photo of childhood rash obtained from measles.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   },
@@ -1546,10 +1546,349 @@
     "ziel": "umknicken-1.jpg",
     "datei": "Sprained foot.jpg",
     "zuschnitt": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "tuberkulose-1.jpg",
+    "datei": "Tuberculosis-x-ray.jpg",
+    "zuschnitt": [
+      0.1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "ziel": "insektenstiche-1.jpg",
+    "datei": "Cimex lectularius.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "insektenstiche-2.jpg",
+    "datei": "2015.11.26.192551 Cimex lectularius bites.jpg",
+    "zuschnitt": [
+      0.25,
+      0,
+      0.92,
+      0.85
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "insektenstiche-3.jpg",
+    "datei": "Flea Bites on the Lower Leg 02.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "allergietest-1.jpg",
+    "datei": "Pricktest 1.jpg",
+    "zuschnitt": [
+      0.05,
+      0.12,
+      1,
+      0.88
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "allergietest-pflaster-1.jpg",
+    "datei": "Epikutanni-test.jpg",
+    "zuschnitt": [
+      0.08,
+      0.1,
+      0.95,
+      0.95
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "herzschrittmacher-1.jpg",
+    "datei": "St Jude Medical pacemaker in hand.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "herzschrittmacher-2.jpg",
+    "datei": "Pacemaker.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "ziel": "gehoergangsentzuendung-1.jpg",
+    "datei": "Otitis externa.jpg",
+    "zuschnitt": [
+      0.12,
+      0.02,
+      0.82,
+      0.95
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "heiserkeit-1.jpg",
+    "datei": "Vocal folds-201611.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "roeschenflechte-1.jpg",
+    "datei": "Pityriasisrosa.png",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      0.9
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "roeschenflechte-2.jpg",
+    "datei": "Heraldpatch.png",
+    "zuschnitt": [
+      0,
+      0.15,
+      1,
+      0.75
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "acne-inversa-1.jpg",
+    "datei": "Hidradenitis suppurativa (stage II) in axilla.jpg",
+    "zuschnitt": [
+      0.3,
+      0.15,
+      1,
+      0.8
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "roentgen-ct-mrt-1.jpg",
+    "datei": "Normal posteroanterior (PA) chest radiograph (X-ray).jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "ziel": "roentgen-ct-mrt-2.jpg",
+    "datei": "CT of a normal abdomen and pelvis, axial plane 47.png",
+    "zuschnitt": [
+      0,
+      0,
+      0.6,
+      0.9
+    ]
+  },
+  {
+    "ziel": "roentgen-ct-mrt-3.jpg",
+    "datei": "Knee MRI PD TSE FS Sagittal.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "ziel": "urintest-1.jpg",
+    "datei": "Comp.Urine.Test.Strip.jpg",
+    "zuschnitt": [
+      0.2,
+      0.08,
+      0.85,
+      0.92
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "mundsoor-1.jpg",
+    "datei": "Human tongue infected with oral candidiasis.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "mundsoor-2.jpg",
+    "datei": "Oral thrush Aphthae Candida albicans. PHIL 1217 lores.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "skoliose-1.jpg",
+    "datei": "Scoliosis (15-year-old).jpg",
+    "zuschnitt": [
+      0.285,
+      0.235,
+      0.785,
+      0.9
+    ]
+  },
+  {
+    "ziel": "skoliose-2.jpg",
+    "datei": "Wiki pre-op.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "ziel": "rippenprellung-1.jpg",
+    "datei": "Rippenserienfraktur Röntgen Thorax.jpg",
+    "zuschnitt": [
+      0.01,
+      0.01,
+      0.99,
+      0.93
+    ]
+  },
+  {
+    "ziel": "multiple-sklerose-1.jpg",
+    "datei": "MSMRI.png",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "ziel": "darmpolypen-1.jpg",
+    "datei": "Colon-Polyp.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "darmpolypen-2.jpg",
+    "datei": "Adenomatous polyps By Kuyohong.jpg",
+    "zuschnitt": [
+      0,
+      0.3,
+      1,
+      0.98
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "offenes-bein-1.jpg",
+    "datei": "Chronic venous insufficiency & Venous ulcer.jpg",
+    "zuschnitt": [
+      0.19,
+      0.17,
+      0.95,
+      0.7
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "pneumothorax-1.jpg",
+    "datei": "09-01-Pneumothorax.png",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "ziel": "lungenrundherd-1.jpg",
+    "datei": "Solitary pulmonary nodule CT arrow.jpg",
+    "zuschnitt": [
+      0.03,
+      0.13,
+      0.97,
+      0.84
+    ]
+  },
+  {
+    "ziel": "sarkoidose-1.jpg",
+    "datei": "Pulmonale Sarkoidose 37M - CR pa und CT coronar - 001.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      0.5,
+      1
+    ]
+  },
+  {
+    "ziel": "sarkoidose-2.jpg",
+    "datei": "Pulmonale Sarkoidose 37M - CR pa und CT coronar - 001.jpg",
+    "zuschnitt": [
+      0.52,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "ziel": "muttermale-1.jpg",
+    "datei": "Normal mole.jpg",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "farbe": true
+  },
+  {
+    "ziel": "lipom-1.jpg",
+    "datei": "LipomaBack.JPG",
+    "zuschnitt": [
+      0,
+      0,
+      1,
+      1
     ],
     "farbe": true
   }

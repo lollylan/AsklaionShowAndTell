@@ -1,0 +1,65 @@
+/* Bewegungen der Zeichnungen aus daten/gelenke-weitere.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* meniskusschaden-uebungen: der Unterschenkel hebt sich langsam bis zur Streckung und sinkt wieder. */
+  .aufkblatt__bild .meniskusschaden-uebungen-bein {
+    transform-box: view-box;
+    transform-origin: 330px 262px;
+    animation: meniskusschaden-uebungen-bein 5s ease-in-out 0.8s infinite;
+  }
+
+  /* golferellenbogen-uebungen: die Hand mit der Flasche sinkt ganz langsam und wird rasch wieder angehoben. */
+  .aufkblatt__bild .golferellenbogen-uebungen-hand {
+    transform-box: view-box;
+    transform-origin: 430px 580px;
+    animation: golferellenbogen-uebungen-hand 6s ease-in-out 0.8s infinite;
+  }
+
+  /* Schmerzstellen (Sehnenfach, Ellenbogen, Vorfuß): pochen ruhig, ohne zu flackern. */
+  .aufkblatt__bild .sehnenscheidenentzuendung-schmerz,
+  .aufkblatt__bild .golferellenbogen-schmerz,
+  .aufkblatt__bild .morton-neurom-schmerz {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: gelenke-weitere-pochen 2.8s ease-in-out 1s infinite;
+  }
+}
+
+@keyframes meniskusschaden-uebungen-bein {
+  0%,
+  8% {
+    transform: rotate(80deg);
+  }
+  45%,
+  70% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(80deg);
+  }
+}
+
+@keyframes gelenke-weitere-pochen {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+/* 0–10 %: oben, bis 70 %: langsam sinken, kurz halten, dann rasch zurück nach oben. */
+@keyframes golferellenbogen-uebungen-hand {
+  0%,
+  10% {
+    transform: rotate(-70deg);
+  }
+  70%,
+  85% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-70deg);
+  }
+}

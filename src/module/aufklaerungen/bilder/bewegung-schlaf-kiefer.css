@@ -1,0 +1,94 @@
+/* Bewegungen der Zeichnungen aus daten/schlaf-kiefer.ts (Präfix = Dateiname der Zeichnung). */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* schnarchen: das Gaumensegel flattert leicht, der Schall schwillt an und ab. */
+  .aufkblatt__bild .schnarchen-gaumen {
+    transform-box: fill-box;
+    transform-origin: 0% 0%;
+    animation: schnarchen-gaumen 0.7s ease-in-out 0.8s infinite alternate;
+  }
+  .aufkblatt__bild .schnarchen-schall {
+    animation: schnarchen-schall 3.2s ease-in-out 0.8s infinite;
+  }
+
+  /* schlaflabor-zuhause: das Lämpchen am Gerät leuchtet ruhig auf und ab. */
+  .aufkblatt__bild .schlaflabor-zuhause-lampe {
+    animation: schlaflabor-zuhause-lampe 2.4s ease-in-out 4.5s infinite;
+  }
+
+  /* kieferschmerz-knirschen: um das überlastete Gelenk breitet sich ein Ring aus. */
+  .aufkblatt__bild .kieferschmerz-knirschen-ring-form {
+    animation: kieferschmerz-knirschen-ring 2.6s ease-out 0.8s infinite;
+  }
+
+  /* kieferschmerz-knirschen-schiene: ohne Schiene reibt die untere Zahnreihe hin und her. */
+  .aufkblatt__bild .kieferschmerz-knirschen-schiene-reiben {
+    animation: kieferschmerz-knirschen-schiene-reiben 1.6s ease-in-out 0.6s infinite alternate;
+  }
+
+  /* kieferschmerz-knirschen-selbst: die Zähne lösen sich voneinander und bleiben locker. */
+  .aufkblatt__bild .kieferschmerz-knirschen-selbst-unten {
+    animation: kieferschmerz-knirschen-selbst-unten 6s ease-in-out 0.6s infinite;
+  }
+}
+
+@keyframes schnarchen-gaumen {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes schnarchen-schall {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes schlaflabor-zuhause-lampe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes kieferschmerz-knirschen-ring {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes kieferschmerz-knirschen-schiene-reiben {
+  from {
+    transform: translateX(-9px);
+  }
+  to {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes kieferschmerz-knirschen-selbst-unten {
+  0%,
+  12% {
+    transform: translateY(-40px);
+  }
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+}

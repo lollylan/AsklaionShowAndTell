@@ -3892,5 +3892,974 @@
       "Einige Tage nach dem Umknicken: Der Knöchel ist geschwollen, darunter hat sich ein blauvioletter Bluterguss gebildet.",
       "Das Blut stammt aus den gezerrten oder eingerissenen Bändern. Es sackt langsam nach unten und verblasst in zwei bis drei Wochen."
     ]
+  },
+  "tuberkulose": {
+    "nach": "tests",
+    "titel": "So sieht Tuberkulose im Röntgenbild aus",
+    "kurz": "Röntgenbild",
+    "aufnahmen": [
+      {
+        "datei": "tuberkulose-1.jpg",
+        "titel": "Fortgeschrittene Tuberkulose der Lunge",
+        "art": "Röntgen",
+        "urheber": "CDC (Centers for Disease Control and Prevention)",
+        "lizenz": "Public Domain, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Tuberculosis-x-ray.jpg",
+        "marken": [
+          {
+            "x": 0.3,
+            "y": 0.2,
+            "text": "Entzündung mit Hohlräumen"
+          },
+          {
+            "x": 0.24,
+            "y": 0.56,
+            "text": "Luft in der Lunge: dunkel"
+          },
+          {
+            "x": 0.58,
+            "y": 0.62,
+            "text": "Herz"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Gesunde Lunge ist voller Luft und im Röntgenbild dunkel. Entzündetes Gewebe erscheint hell und fleckig.",
+      "Bei Tuberkulose sitzen die Veränderungen oft oben in der Lunge. Hier ist die Krankheit schon weit fortgeschritten: Im hellen Bereich sind dunkle Hohlräume entstanden.",
+      "So ausgeprägt ist der Befund selten. Oft sind es nur kleine Flecken, und manchmal braucht es zusätzlich eine Computertomografie."
+    ]
+  },
+  "insektenstiche": {
+    "nach": "bettwanzen",
+    "titel": "So sehen Bettwanzen und ihre Stiche aus",
+    "kurz": "Fotos",
+    "aufnahmen": [
+      {
+        "datei": "insektenstiche-1.jpg",
+        "titel": "Bettwanze",
+        "art": "Foto",
+        "urheber": "CDC / Weltgesundheitsorganisation",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Cimex_lectularius.jpg",
+        "marken": [
+          {
+            "x": 0.56,
+            "y": 0.47,
+            "text": "flach, rotbraun, 5 bis 6 mm"
+          }
+        ]
+      },
+      {
+        "datei": "insektenstiche-2.jpg",
+        "titel": "Stiche von Bettwanzen",
+        "art": "Foto",
+        "urheber": "Hermann Luyken",
+        "lizenz": "CC0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:2015.11.26.192551_Cimex_lectularius_bites.jpg",
+        "marken": [
+          {
+            "x": 0.4,
+            "y": 0.75,
+            "text": "Stiche in einer Reihe"
+          },
+          {
+            "x": 0.62,
+            "y": 0.34,
+            "text": "Gruppe"
+          }
+        ]
+      },
+      {
+        "datei": "insektenstiche-3.jpg",
+        "titel": "Zum Vergleich: Flohstiche",
+        "art": "Foto",
+        "urheber": "Maslesha",
+        "lizenz": "CC BY 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Flea_Bites_on_the_Lower_Leg_02.jpg",
+        "marken": [
+          {
+            "x": 0.56,
+            "y": 0.32,
+            "text": "kleine rote Punkte"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Eine erwachsene Bettwanze ist flach, oval und rotbraun, etwa so groß wie ein Apfelkern.",
+      "Die Stiche sind rote, juckende Quaddeln. Oft liegen mehrere dicht nebeneinander oder in einer Reihe.",
+      "Flohstiche sind kleiner und sitzen in Gruppen, meist an Knöcheln und Unterschenkeln."
+    ]
+  },
+  "urintest": {
+    "nach": "felder",
+    "titel": "So sieht ein Teststreifen aus",
+    "kurz": "Foto",
+    "aufnahmen": [
+      {
+        "datei": "urintest-1.jpg",
+        "titel": "Zwei Teststreifen im Vergleich",
+        "art": "Foto",
+        "urheber": "J3D3",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Comp.Urine.Test.Strip.jpg",
+        "marken": [
+          {
+            "x": 0.33,
+            "y": 0.353,
+            "text": "Eiweiß"
+          },
+          {
+            "x": 0.33,
+            "y": 0.525,
+            "text": "Blut"
+          },
+          {
+            "x": 0.33,
+            "y": 0.7,
+            "text": "Ketone"
+          },
+          {
+            "x": 0.33,
+            "y": 0.876,
+            "text": "Zucker"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Jedes Feld auf dem Streifen prüft einen anderen Stoff. Nach dem Eintauchen verändert sich die Farbe.",
+      "Rechts ein unauffälliger Streifen, links sind mehrere Felder verfärbt, am stärksten Ketone und Zucker.",
+      "Je stärker die Verfärbung, desto mehr von dem Stoff ist im Urin.",
+      "Abgelesen wird nach ein bis zwei Minuten, mit dem Auge an einer Farbtafel oder mit einem Gerät."
+    ]
+  },
+  "allergietest": {
+    "nach": "prick",
+    "titel": "So sieht ein Pricktest aus",
+    "kurz": "Foto Pricktest",
+    "aufnahmen": [
+      {
+        "datei": "allergietest-1.jpg",
+        "titel": "Pricktest am Unterarm",
+        "art": "Foto",
+        "urheber": "Sciencia58",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Pricktest_1.jpg",
+        "marken": [
+          {
+            "x": 0.33,
+            "y": 0.46,
+            "text": "Haut rötet sich"
+          },
+          {
+            "x": 0.82,
+            "y": 0.48,
+            "text": "Tropfen mit Allergen"
+          },
+          {
+            "x": 0.5,
+            "y": 0.63,
+            "text": "Beschriftung der Felder"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Hier liegen die Tropfen noch auf der Haut. Jedes Feld ist mit dem Stift beschriftet, damit jede Reaktion dem richtigen Allergen zugeordnet werden kann.",
+      "An einigen Stellen rötet sich die Haut schon. Dort entsteht in den nächsten Minuten eine Quaddel.",
+      "Gemessen wird am Ende der Durchmesser der Quaddel. Ab etwa drei Millimetern gilt die Stelle als positiv."
+    ]
+  },
+  "allergietest--pflaster": {
+    "nach": "pflaster",
+    "titel": "So sieht ein Pflastertest aus",
+    "kurz": "Foto Pflastertest",
+    "aufnahmen": [
+      {
+        "datei": "allergietest-pflaster-1.jpg",
+        "titel": "Testpflaster auf dem Rücken",
+        "art": "Foto",
+        "urheber": "Jan Polák",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Epikutanni-test.jpg",
+        "marken": [
+          {
+            "x": 0.455,
+            "y": 0.33,
+            "text": "Kammer mit Teststoff"
+          },
+          {
+            "x": 0.74,
+            "y": 0.44,
+            "text": "Markierung mit Stift"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Die Pflaster kleben in Streifen auf dem oberen Rücken. Jede runde Kammer enthält einen anderen Stoff.",
+      "Die Stellen werden mit einem Stift markiert, damit man sie nach dem Abnehmen wiederfindet.",
+      "Lösen sich Pflaster vorzeitig, sagen Sie bitte Bescheid."
+    ]
+  },
+  "pneumothorax": {
+    "nach": "was",
+    "titel": "So sieht ein Lungenkollaps im Röntgenbild aus",
+    "kurz": "Röntgen",
+    "aufnahmen": [
+      {
+        "datei": "pneumothorax-1.jpg",
+        "titel": "Lungenkollaps im Röntgenbild",
+        "art": "Röntgen",
+        "urheber": "Hellerhoff",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:09-01-Pneumothorax.png",
+        "marken": [
+          {
+            "x": 0.2,
+            "y": 0.33,
+            "text": "Nur Luft, keine Lungenzeichnung"
+          },
+          {
+            "x": 0.33,
+            "y": 0.63,
+            "text": "Zusammengefallene Lunge"
+          },
+          {
+            "x": 0.78,
+            "y": 0.45,
+            "text": "Entfaltete Lunge"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Im Röntgenbild erscheint Luft schwarz. Auf der kranken Seite, hier links im Bild, ist die Brusthälfte fast ganz schwarz: Dort ist nur noch Luft.",
+      "Die zusammengefallene Lunge liegt als heller Klumpen neben dem Herzen.",
+      "Auf der anderen Seite ist die Lunge entfaltet. Dort reicht die feine Zeichnung der Lungengefäße bis an die Rippen heran.",
+      "Ein so großer Kollaps wird in der Klinik mit einer Drainage behandelt. Kleine Formen zeigen oft nur einen schmalen Luftsaum am Rand."
+    ]
+  },
+  "lungenrundherd": {
+    "nach": "rundherd",
+    "titel": "So sieht ein Rundherd im CT aus",
+    "kurz": "CT-Bild",
+    "aufnahmen": [
+      {
+        "datei": "lungenrundherd-1.jpg",
+        "titel": "Rundherd im CT",
+        "art": "CT",
+        "urheber": "Lourens Willekes, Cherif Boutros, Michael A. Goldfarb",
+        "lizenz": "CC BY 2.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Solitary_pulmonary_nodule_CT_arrow.jpg",
+        "marken": [
+          {
+            "x": 0.79,
+            "y": 0.38,
+            "text": "Rundherd"
+          },
+          {
+            "x": 0.5,
+            "y": 0.36,
+            "text": "Herz und große Gefäße"
+          },
+          {
+            "x": 0.27,
+            "y": 0.6,
+            "text": "Lunge: schwarz, voller Luft"
+          },
+          {
+            "x": 0.49,
+            "y": 0.76,
+            "text": "Wirbelsäule"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Das CT zeigt den Brustkorb in Scheiben, so als würden Sie von den Füßen her in den Körper schauen.",
+      "Die Lungen sind schwarz, weil sie voller Luft sind. In der Mitte liegen hell das Herz und die großen Gefäße, hinten die Wirbelsäule.",
+      "Der Rundherd ist der kleine helle Fleck mitten im schwarzen Lungengewebe, hier mit einem Pfeil markiert.",
+      "Ob ein solcher Fleck harmlos ist, lässt sich dem einzelnen Bild oft nicht ansehen. Deshalb zählen Größe, Form und der Vergleich über die Zeit."
+    ]
+  },
+  "sarkoidose": {
+    "nach": "diagnose",
+    "titel": "Sarkoidose im Röntgenbild und im CT",
+    "kurz": "Röntgen",
+    "aufnahmen": [
+      {
+        "datei": "sarkoidose-1.jpg",
+        "titel": "Röntgenbild bei ausgeprägter Sarkoidose",
+        "art": "Röntgen",
+        "urheber": "Hellerhoff",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Pulmonale_Sarkoidose_37M_-_CR_pa_und_CT_coronar_-_001.jpg",
+        "marken": [
+          {
+            "x": 0.25,
+            "y": 0.42,
+            "text": "Feine Fleckchen in der ganzen Lunge"
+          },
+          {
+            "x": 0.6,
+            "y": 0.72,
+            "text": "Herz"
+          }
+        ]
+      },
+      {
+        "datei": "sarkoidose-2.jpg",
+        "titel": "Dieselbe Lunge im CT",
+        "art": "CT",
+        "urheber": "Hellerhoff",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Pulmonale_Sarkoidose_37M_-_CR_pa_und_CT_coronar_-_001.jpg",
+        "marken": [
+          {
+            "x": 0.2,
+            "y": 0.4,
+            "text": "Viele kleine Knötchen"
+          },
+          {
+            "x": 0.49,
+            "y": 0.24,
+            "text": "Luftröhre"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Diese Aufnahmen zeigen eine ausgeprägte Sarkoidose der Lunge. Im Röntgenbild sind beide Lungen von feinen hellen Fleckchen durchsetzt.",
+      "Im CT derselben Lunge sieht man die Fleckchen genauer: Es sind unzählige kleine Entzündungsknötchen.",
+      "Bei vielen Betroffenen ist der Befund viel milder. Oft sind nur die Lymphknoten zwischen den Lungenflügeln vergrößert, und die Lunge selbst sieht normal aus.",
+      "Bilder allein beweisen die Sarkoidose nicht. Sie werden immer zusammen mit Beschwerden, Blutwerten und meist einer Gewebeprobe beurteilt."
+    ]
+  },
+  "mundsoor": {
+    "nach": "was",
+    "titel": "So sieht Mundsoor aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "mundsoor-1.jpg",
+        "titel": "Beläge auf der Zunge",
+        "art": "Foto",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Human_tongue_infected_with_oral_candidiasis.jpg",
+        "marken": [
+          {
+            "x": 0.35,
+            "y": 0.45,
+            "text": "weißlicher Belag"
+          },
+          {
+            "x": 0.2,
+            "y": 0.69,
+            "text": "gerötete Schleimhaut"
+          }
+        ]
+      },
+      {
+        "datei": "mundsoor-2.jpg",
+        "titel": "Beläge am Gaumen",
+        "art": "Foto",
+        "urheber": "CDC",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Oral_thrush_Aphthae_Candida_albicans._PHIL_1217_lores.jpg",
+        "marken": [
+          {
+            "x": 0.72,
+            "y": 0.42,
+            "text": "weißliche Beläge"
+          },
+          {
+            "x": 0.45,
+            "y": 0.28,
+            "text": "gerötete Schleimhaut"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Auf der Zunge liegt ein dicker, weißlicher Belag. Er sieht aus wie Reste von Milch oder Quark, lässt sich aber nicht wegspülen.",
+      "Auch am Gaumen und an den Wangen können Beläge sitzen. Dazwischen ist die Schleimhaut gerötet.",
+      "Wischt man die Beläge ab, kommt darunter rote, wunde Schleimhaut zum Vorschein."
+    ]
+  },
+  "darmpolypen": {
+    "nach": "abtragung",
+    "titel": "So sieht ein Polyp bei der Spiegelung aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "darmpolypen-1.jpg",
+        "titel": "Polyp im Dickdarm",
+        "art": "Endoskopie",
+        "urheber": "Kuyohong (邱鈺鋒)",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Colon-Polyp.jpg",
+        "marken": [
+          {
+            "x": 0.72,
+            "y": 0.45,
+            "text": "Polyp"
+          },
+          {
+            "x": 0.2,
+            "y": 0.3,
+            "text": "gesunde Schleimhaut"
+          }
+        ]
+      },
+      {
+        "datei": "darmpolypen-2.jpg",
+        "titel": "Polyp an einem Stiel",
+        "art": "Endoskopie",
+        "urheber": "Kuyohong (邱鈺鋒)",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Adenomatous_polyps_By_Kuyohong.jpg",
+        "marken": [
+          {
+            "x": 0.5,
+            "y": 0.42,
+            "text": "Kopf des Polypen"
+          },
+          {
+            "x": 0.5,
+            "y": 0.82,
+            "text": "Stiel"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "So sieht ein Polyp durch die Kamera aus: eine rundliche Vorwölbung auf der glatten, rosafarbenen Darmschleimhaut.",
+      "Manche Polypen sitzen an einem Stiel. Um ihn wird beim Abtragen die Drahtschlinge gelegt und zugezogen.",
+      "Ob ein Polyp harmlos ist oder eine Vorstufe, lässt sich mit dem Auge nicht sicher sagen. Das klärt erst das Labor."
+    ]
+  },
+  "herzschrittmacher": {
+    "nach": "was",
+    "titel": "So sieht ein Schrittmacher aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "herzschrittmacher-1.jpg",
+        "titel": "Schrittmacher mit Sonde in der Hand",
+        "art": "Foto",
+        "urheber": "Steven Fruitsmaak",
+        "lizenz": "CC BY 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:St_Jude_Medical_pacemaker_in_hand.jpg",
+        "marken": [
+          {
+            "x": 0.42,
+            "y": 0.55,
+            "text": "Gerät mit Batterie"
+          },
+          {
+            "x": 0.47,
+            "y": 0.41,
+            "text": "Anschluss"
+          },
+          {
+            "x": 0.66,
+            "y": 0.31,
+            "text": "Sonde"
+          },
+          {
+            "x": 0.42,
+            "y": 0.72,
+            "text": "Spitze, liegt im Herzen"
+          }
+        ]
+      },
+      {
+        "datei": "herzschrittmacher-2.jpg",
+        "titel": "Schrittmacher im Röntgenbild",
+        "art": "Röntgen",
+        "urheber": "Lucien Monfils",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Pacemaker.jpg",
+        "marken": [
+          {
+            "x": 0.18,
+            "y": 0.47,
+            "text": "Schrittmacher"
+          },
+          {
+            "x": 0.38,
+            "y": 0.25,
+            "text": "Sonden"
+          },
+          {
+            "x": 0.35,
+            "y": 0.7,
+            "text": "Spitze im Vorhof"
+          },
+          {
+            "x": 0.68,
+            "y": 0.88,
+            "text": "Spitze in der Herzkammer"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Das Gerät ist flach, glatt und passt gut in eine Hand. Im Gehäuse stecken die Batterie und die Elektronik.",
+      "Oben wird die Sonde angeschlossen, ein dünnes, biegsames Kabel. Ihre Spitze liegt später im Herzen.",
+      "Im Röntgenbild sieht man das Gerät unter dem Schlüsselbein und die Sonden, die in einem Bogen bis ins Herz ziehen. Hier sind es zwei: eine im Vorhof, eine in der Herzkammer."
+    ]
+  },
+  "muttermale": {
+    "nach": "auffaellig",
+    "titel": "So sehen harmlose Muttermale aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "muttermale-1.jpg",
+        "titel": "Vier harmlose Muttermale mit Lineal",
+        "art": "Foto",
+        "urheber": "National Cancer Institute (NCI Visuals Online)",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Normal_mole.jpg",
+        "marken": [
+          {
+            "x": 0.21,
+            "y": 0.25,
+            "text": "klein und flach"
+          },
+          {
+            "x": 0.21,
+            "y": 0.83,
+            "text": "rund, gleichmäßig braun"
+          },
+          {
+            "x": 0.77,
+            "y": 0.79,
+            "text": "erhaben und heller"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Vier harmlose Muttermale, daneben jeweils ein Lineal mit Millimetern.",
+      "Sie sind rund oder oval, gleichmäßig gefärbt und scharf begrenzt.",
+      "Mit den Jahren werden manche Muttermale erhaben und heller. Auch das ist normal, solange es langsam geschieht."
+    ]
+  },
+  "lipom": {
+    "nach": "was",
+    "titel": "So sieht ein Lipom aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "lipom-1.jpg",
+        "titel": "Zwei Lipome am Rücken",
+        "art": "Foto",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:LipomaBack.JPG",
+        "marken": [
+          {
+            "x": 0.47,
+            "y": 0.42,
+            "text": "weiche Vorwölbung"
+          },
+          {
+            "x": 0.25,
+            "y": 0.11,
+            "text": "zweites Lipom"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Zwei Lipome am Rücken: weiche, rundliche Vorwölbungen unter der Haut.",
+      "Die Haut darüber sieht ganz normal aus. Sie ist nicht gerötet und hat keine Pore.",
+      "Diese Lipome sind schon recht groß; die meisten sind deutlich kleiner. So große Knoten werden vor einer Entscheidung genauer untersucht, etwa mit Ultraschall oder MRT."
+    ]
+  },
+  "gehoergangsentzuendung": {
+    "nach": "was",
+    "titel": "So sieht eine Gehörgangsentzündung aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "gehoergangsentzuendung-1.jpg",
+        "titel": "Entzündeter Gehörgang von außen",
+        "art": "Foto",
+        "urheber": "Klaus D. Peter, Wiehl",
+        "lizenz": "CC BY 3.0 DE, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Otitis_externa.jpg",
+        "marken": [
+          {
+            "x": 0.42,
+            "y": 0.46,
+            "text": "Eingang zugeschwollen"
+          },
+          {
+            "x": 0.51,
+            "y": 0.56,
+            "text": "Haut gerötet, nässt"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Der Eingang des Gehörgangs ist gerötet und so geschwollen, dass man kaum noch hineinsehen kann.",
+      "Die Haut glänzt feucht, weil Flüssigkeit austritt. Oft bilden sich daraus gelbliche Krusten.",
+      "Der kleine Knorpel vor dem Gehörgang ist mit entzündet. Deshalb schmerzt schon leichter Druck darauf."
+    ]
+  },
+  "heiserkeit": {
+    "nach": "behandlung",
+    "titel": "So sieht der Kehlkopf bei der Spiegelung aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "heiserkeit-1.jpg",
+        "titel": "Gesunde Stimmlippen, beim Atmen geöffnet",
+        "art": "Endoskopie",
+        "urheber": "melvil",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Vocal_folds-201611.jpg",
+        "marken": [
+          {
+            "x": 0.36,
+            "y": 0.36,
+            "text": "Stimmlippe"
+          },
+          {
+            "x": 0.47,
+            "y": 0.52,
+            "text": "Stimmritze, dahinter die Luftröhre"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Bei der Kehlkopfspiegelung schaut die HNO-Praxis mit einem Spiegel oder einer dünnen Kamera von oben auf die Stimmlippen.",
+      "Hier sind sie gesund: zwei helle, glatte Bänder. Beim Atmen stehen sie auseinander, beim Sprechen legen sie sich aneinander und schwingen.",
+      "So lassen sich Schwellungen, Knötchen, eine Lähmung oder andere Veränderungen direkt erkennen."
+    ]
+  },
+  "roeschenflechte": {
+    "nach": "was",
+    "titel": "So sieht die Röschenflechte aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "roeschenflechte-1.jpg",
+        "titel": "Ausschlag am Rücken",
+        "art": "Foto",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Pityriasisrosa.png",
+        "marken": [
+          {
+            "x": 0.66,
+            "y": 0.55,
+            "text": "ovaler, rosaroter Fleck"
+          },
+          {
+            "x": 0.22,
+            "y": 0.34,
+            "text": "weitere Flecken"
+          }
+        ]
+      },
+      {
+        "datei": "roeschenflechte-2.jpg",
+        "titel": "Mutterfleck aus der Nähe",
+        "art": "Foto",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Heraldpatch.png",
+        "marken": [
+          {
+            "x": 0.32,
+            "y": 0.51,
+            "text": "roter, schuppender Rand"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Am Rücken sehen Sie viele ovale, rosarote Flecken. Sie liegen schräg zur Wirbelsäule, ähnlich wie die Zweige eines Tannenbaums. Die kleinen dunkelbraunen Punkte sind gewöhnliche Muttermale.",
+      "Der Mutterfleck ist größer als die übrigen Flecken. Sein Rand ist kräftiger rot und schuppt fein, die Mitte ist blasser.",
+      "Auf dunklerer Haut wirken die Flecken eher bräunlich oder violett als rosa."
+    ]
+  },
+  "acne-inversa": {
+    "nach": "was",
+    "titel": "So kann Akne inversa aussehen",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "acne-inversa-1.jpg",
+        "titel": "Akne inversa in der Achsel",
+        "art": "Foto",
+        "urheber": "Ziyad Alharbi, Jens Kauczok, Norbert Pallua",
+        "lizenz": "CC BY 2.5, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Hidradenitis_suppurativa_(stage_II)_in_axilla.jpg",
+        "marken": [
+          {
+            "x": 0.48,
+            "y": 0.65,
+            "text": "entzündeter Knoten"
+          },
+          {
+            "x": 0.22,
+            "y": 0.76,
+            "text": "Rötung und Narbenstränge"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Das Foto zeigt eine Achsel mit Akne inversa der mittleren Stufe.",
+      "Zu sehen sind einzelne rötlich-violette, entzündete Knoten und dazwischen gerötete, strangförmige Narben.",
+      "Von außen wirkt das oft harmloser, als es sich anfühlt: Die Knoten liegen tief und schmerzen stark."
+    ]
+  },
+  "multiple-sklerose": {
+    "nach": "diagnose",
+    "titel": "So sieht MS im MRT aus",
+    "kurz": "MRT",
+    "aufnahmen": [
+      {
+        "datei": "multiple-sklerose-1.jpg",
+        "titel": "Kernspintomografie des Kopfes",
+        "art": "MRT",
+        "urheber": "James Heilman, MD",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:MSMRI.png",
+        "marken": [
+          {
+            "x": 0.28,
+            "y": 0.335,
+            "text": "Entzündungsherd"
+          },
+          {
+            "x": 0.685,
+            "y": 0.33,
+            "text": "Entzündungsherd"
+          },
+          {
+            "x": 0.55,
+            "y": 0.5,
+            "text": "Hirnkammer, normal"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Das Bild zeigt einen Schnitt durch den Kopf, aufgenommen in der Kernspintomografie.",
+      "Die hellen Flecken sind Entzündungsherde. Typisch ist, dass sie verstreut an mehreren Stellen liegen. Die große helle Form in der Mitte ist normal: Das sind die Hirnkammern mit Nervenwasser.",
+      "Nicht jeder Herd macht Beschwerden. Deshalb zeigt das MRT oft mehr, als man spürt, und dient auch zur Kontrolle der Behandlung."
+    ]
+  },
+  "skoliose": {
+    "nach": "erkennen",
+    "titel": "So sieht eine Skoliose im Röntgenbild aus",
+    "kurz": "Röntgen",
+    "aufnahmen": [
+      {
+        "datei": "skoliose-1.jpg",
+        "titel": "Wirbelsäule von vorn, Alter 15 Jahre",
+        "art": "Röntgen",
+        "urheber": "JanDerChemiker",
+        "lizenz": "CC BY-SA 3.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Scoliosis_(15-year-old).jpg",
+        "marken": [
+          {
+            "x": 0.45,
+            "y": 0.22,
+            "text": "Bogen zur Seite"
+          },
+          {
+            "x": 0.62,
+            "y": 0.58,
+            "text": "Gegenbogen"
+          }
+        ]
+      },
+      {
+        "datei": "skoliose-2.jpg",
+        "titel": "Starke Skoliose vor einer Operation",
+        "art": "Röntgen",
+        "urheber": "Silverjonny",
+        "lizenz": "Public Domain",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Wiki_pre-op.jpg",
+        "marken": [
+          {
+            "x": 0.55,
+            "y": 0.39,
+            "text": "Bogen zur Seite"
+          },
+          {
+            "x": 0.39,
+            "y": 0.71,
+            "text": "Gegenbogen"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Geröntgt wird im Stehen. Bei einer Skoliose verläuft die Wirbelsäule nicht gerade, sondern in einem Bogen zur Seite.",
+      "Oft gibt es zwei Bögen: einen im Brustbereich und einen Gegenbogen weiter unten. So bleibt der Kopf ungefähr über dem Becken.",
+      "Die Ärztin oder der Arzt misst im Bild den Winkel des Bogens. Er entscheidet mit, wie behandelt wird."
+    ]
+  },
+  "rippenprellung": {
+    "titel": "So sehen Rippenbrüche im Röntgenbild aus",
+    "kurz": "Röntgen",
+    "aufnahmen": [
+      {
+        "datei": "rippenprellung-1.jpg",
+        "titel": "Mehrere gebrochene Rippen",
+        "art": "Röntgen",
+        "urheber": "Sjoehest",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Rippenserienfraktur_Röntgen_Thorax.jpg",
+        "marken": [
+          {
+            "x": 0.75,
+            "y": 0.44,
+            "text": "gebrochene Rippen"
+          },
+          {
+            "x": 0.24,
+            "y": 0.36,
+            "text": "unverletzte Seite"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Bei diesem Unfall sind mehrere Rippen nebeneinander gebrochen. Die Bruchenden sind gegeneinander verschoben.",
+      "So schwere Verletzungen werden im Krankenhaus behandelt.",
+      "Ein einzelner feiner Rippenbruch ist im Röntgenbild oft gar nicht zu sehen. Das Bild zeigt vor allem, ob die Lunge verletzt ist."
+    ],
+    "nach": "was"
+  },
+  "roentgen-ct-mrt": {
+    "nach": "mrt",
+    "titel": "So sehen die Bilder aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "roentgen-ct-mrt-1.jpg",
+        "titel": "Röntgen: Brustkorb",
+        "art": "Röntgen",
+        "urheber": "Mikael Häggström",
+        "lizenz": "CC0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+        "marken": [
+          {
+            "x": 0.25,
+            "y": 0.45,
+            "text": "Lunge, dunkel"
+          },
+          {
+            "x": 0.62,
+            "y": 0.68,
+            "text": "Herz, hell"
+          }
+        ]
+      },
+      {
+        "datei": "roentgen-ct-mrt-2.jpg",
+        "titel": "CT: Schnitt durch den Bauch",
+        "art": "CT",
+        "urheber": "Mikael Häggström",
+        "lizenz": "CC0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:CT_of_a_normal_abdomen_and_pelvis,_axial_plane_47.png",
+        "marken": [
+          {
+            "x": 0.35,
+            "y": 0.42,
+            "text": "Leber"
+          },
+          {
+            "x": 0.74,
+            "y": 0.45,
+            "text": "Magen"
+          },
+          {
+            "x": 0.54,
+            "y": 0.66,
+            "text": "Wirbel"
+          }
+        ]
+      },
+      {
+        "datei": "roentgen-ct-mrt-3.jpg",
+        "titel": "MRT: Knie von der Seite",
+        "art": "MRT",
+        "urheber": "Ptrump16",
+        "lizenz": "CC BY-SA 4.0",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Knee_MRI_PD_TSE_FS_Sagittal.jpg",
+        "marken": [
+          {
+            "x": 0.44,
+            "y": 0.44,
+            "text": "Oberschenkel"
+          },
+          {
+            "x": 0.42,
+            "y": 0.555,
+            "text": "Knorpel"
+          },
+          {
+            "x": 0.51,
+            "y": 0.66,
+            "text": "Schienbein"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Das Röntgenbild zeigt alles übereinander, wie einen Schatten: Knochen und Herz hell, die luftgefüllte Lunge dunkel.",
+      "Das CT zeigt eine einzelne Scheibe des Körpers, hier quer durch den Bauch. So lassen sich die Organe getrennt beurteilen.",
+      "Die MRT zeigt Weichteile besonders genau, hier Knorpel, Menisken und Muskeln am Knie.",
+      "Alle drei Bilder sind Beispiele. Ihre eigenen Bilder beurteilt die Radiologie zusammen mit Ihren Beschwerden."
+    ]
+  },
+  "offenes-bein": {
+    "nach": "was",
+    "titel": "So sieht ein offenes Bein aus",
+    "kurz": "Im Bild",
+    "aufnahmen": [
+      {
+        "datei": "offenes-bein-1.jpg",
+        "titel": "Venöses offenes Bein am Knöchel",
+        "art": "Foto",
+        "urheber": "Ashashyou",
+        "lizenz": "CC BY-SA 4.0, zugeschnitten",
+        "quelle": "https://commons.wikimedia.org/wiki/File:Chronic_venous_insufficiency_%26_Venous_ulcer.jpg",
+        "marken": [
+          {
+            "x": 0.29,
+            "y": 0.47,
+            "text": "offene Wunde"
+          },
+          {
+            "x": 0.62,
+            "y": 0.57,
+            "text": "dunkel verfärbte Haut"
+          }
+        ]
+      }
+    ],
+    "saetze": [
+      "Die Wunde liegt nahe am Knöchel, mitten in dunkel verfärbter, verhärteter Haut.",
+      "Der Wundgrund ist rosarot, am Rand liegen gelbliche Beläge. Sie werden beim Verbandwechsel entfernt.",
+      "Die dunkle Farbe entsteht über Jahre durch den Blutstau in den Venen. Auf heller Haut wirkt sie eher braun."
+    ]
   }
 }
