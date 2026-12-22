@@ -41,6 +41,7 @@ Einstellungen über Umgebungsvariablen:
 from __future__ import annotations
 
 import io
+import math
 import os
 import platform
 import sys
@@ -80,6 +81,24 @@ def lies_wav(daten: bytes) -> np.ndarray:
     return ton
 
 
+def sicherheit(no_speech_prob: float, avg_logprob: float) -> dict[str, float]:
+    """Sicherheitswerte eines Abschnitts, immer als echte Zahlen.
+
+    Bei stark übersteuertem Ton verrechnet sich Whisper: avg_logprob ist dann NaN und der Text
+    Unsinn („!“). JSON kennt kein NaN, die Antwort würde scheitern. Solche Abschnitte gelten
+    als Stille, damit sie überall herausfallen.
+    """
+    if not math.isfinite(avg_logprob):
+        return {"no_speech_prob": 1.0, "avg_logprob": -100.0}
+    # NaN heißt hier nur: Das Modell kennt kein Zeichen für Stille.
+    stille = float(no_speech_prob) if math.isfinite(no_speech_prob) else 0.0
+    return {"no_speech_prob": stille, "avg_logprob": float(avg_logprob)}
+
+
+def wahrscheinlichkeit(wert: float) -> float:
+    return float(wert) if math.isfinite(wert) else 0.0
+
+
 class MlxWhisper:
     """Apple-Chip: mlx-whisper."""
 
@@ -116,10 +135,9 @@ class MlxWhisper:
         segmente = [
             {
                 "text": s["text"],
-                "no_speech_prob": float(s.get("no_speech_prob", 0.0)),
-                "avg_logprob": float(s.get("avg_logprob", 0.0)),
+                **sicherheit(s.get("no_speech_prob", 0.0), s.get("avg_logprob", 0.0)),
                 "words": [
-                    {"word": w["word"], "probability": float(w["probability"])}
+                    {"word": w["word"], "probability": wahrscheinlichkeit(w["probability"])}
                     for w in s.get("words", [])
                 ],
             }
@@ -157,10 +175,9 @@ class FasterWhisper:
         segmente = [
             {
                 "text": s.text,
-                "no_speech_prob": float(s.no_speech_prob),
-                "avg_logprob": float(s.avg_logprob),
+                **sicherheit(s.no_speech_prob, s.avg_logprob),
                 "words": [
-                    {"word": w.word, "probability": float(w.probability)} for w in (s.words or [])
+                    {"word": w.word, "probability": wahrscheinlichkeit(w.probability)} for w in (s.words or [])
                 ],
             }
             for s in roh
