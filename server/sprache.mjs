@@ -41,6 +41,7 @@ const SPRACHNAMEN = {
   zh: 'Chinese (Simplified)',
   ja: 'Japanese',
   ko: 'Korean',
+  hi: 'Hindi',
   // Nur im Dolmetscher (DOLMETSCHER_SPRACHEN in src/sprachen/sprachen.ts).
   es: 'Spanish',
   it: 'Italian',
@@ -52,7 +53,6 @@ const SPRACHNAMEN = {
   hu: 'Hungarian',
   cs: 'Czech',
   vi: 'Vietnamese',
-  hi: 'Hindi',
   sq: 'Albanian',
   ur: 'Urdu',
   ta: 'Tamil',

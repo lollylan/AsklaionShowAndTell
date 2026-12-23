@@ -27,7 +27,7 @@ Steuerung zeigt unter der Vorschau an, wie viele Texte des aktuellen Bilds noch 
   „Ви“, Rumänisch „dumneavoastră“, Türkisch „siz“, Polnisch neutrale Höflichkeitsformen
   („Proszę…“, „Należy…“, unpersönlich) statt „Pan/Pani“, Chinesisch „您“, Japanisch です/ます-Form,
   Koreanisch höfliche 합니다/해요-Form, Arabisch einfaches Hocharabisch (فصحى), Persisch höflich
-  mit „شما“.
+  mit „شما“, Hindi „आप“ (Alltagshindi mit üblichen Lehnwörtern, kein Amtshindi).
 - **Bruchstücke:** Manche Schlüssel sind Teile eines Satzes, die die App zusammensetzt (sie beginnen
   oder enden z. B. mit „, “, „:“, „(“, „–“ oder einem Leerzeichen-Wort wie „für“). Diese Ränder
   beibehalten und das Bruchstück so übersetzen, dass es an derselben Stelle passt.
@@ -40,8 +40,8 @@ Steuerung zeigt unter der Vorschau an, wie viele Texte des aktuellen Bilds noch 
   E-Rezept) sinngemäß übersetzen und beim ersten Vorkommen den deutschen Begriff in Klammern
   ergänzen, z. B. „health insurance (Krankenkasse)“ – der Patient begegnet ihm auf Papieren.
 - **Zahlen und Einheiten** wie im Original; Dezimalkomma nach Zielsprache (Englisch 1.5,
-  Französisch 1,5 usw.). Zahlen nicht in andere Ziffernsysteme umschreiben (auch Arabisch und
-  Persisch: westliche Ziffern 0–9 behalten, damit Werte mit den Befunden übereinstimmen).
+  Französisch 1,5 usw.). Zahlen nicht in andere Ziffernsysteme umschreiben (auch Arabisch,
+  Persisch und Hindi: westliche Ziffern 0–9 behalten, damit Werte mit den Befunden übereinstimmen).
 - **Ausgabe:** gültiges JSON, UTF-8, dieselben Schlüssel in derselben Reihenfolge, jeder Wert
   gefüllt. Prüfen mit `node -e "JSON.parse(require('fs').readFileSync('<datei>','utf8'))"`.
 
@@ -52,6 +52,6 @@ Bayern“, „Paschto, Dari“), stehen nicht wörtlich im Wörterbuch. Dafür g
 `{0}`, `{1}` (Reisemodul: `texte/<code>/muster-reise.json`, Logik in `src/sprachen/muster.ts`).
 Die Lücken werden gefüllt: deutsche Zahlen in Landesschreibweise, Wörter über das Wörterbuch,
 Listen mit Komma Glied für Glied. Geht ein Teil nicht auf, bleibt der ganze Text deutsch.
-In der Zielschablone zusätzlich: `{0*100}` (Zahl mal 100, für 万/億/만) und
+In der Zielschablone zusätzlich: `{0*100}` (Zahl mal 100, für 万/億/만; `{0*0.1}` für करोड़) und
 `[0:one=…;few=…;many=…;other=…]` (Wort nach der Pluralregel der Sprache für Lücke 0).
 Listen mit Komma aus lauter bekannten Gliedern werden auch ohne Schablone übersetzt.

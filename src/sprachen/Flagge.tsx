@@ -87,6 +87,23 @@ const ZEICHNUNG: Record<FlaggenId, ReactNode> = {
       <path d={stern(10, 9, 1, 20)} fill="#ffff00" />
     </>
   ),
+  in: (
+    <>
+      {quer(['#ff9933', '#fff', '#138808'])}
+      <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth="0.5" />
+      <path
+        d={Array.from({ length: 12 }, (_, i) => {
+          const w = (i * Math.PI) / 12;
+          const x = 2.6 * Math.cos(w);
+          const y = 2.6 * Math.sin(w);
+          return `M${(15 - x).toFixed(2)},${(10 - y).toFixed(2)}L${(15 + x).toFixed(2)},${(10 + y).toFixed(2)}`;
+        }).join('')}
+        stroke="#000080"
+        strokeWidth="0.2"
+      />
+      <circle cx="15" cy="10" r="0.5" fill="#000080" />
+    </>
+  ),
   jp: (
     <>
       <rect width="30" height="20" fill="#fff" />

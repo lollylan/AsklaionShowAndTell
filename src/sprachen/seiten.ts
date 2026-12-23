@@ -39,6 +39,8 @@ const WOERTER: Record<string, Seitenwoerter> = {
     // „오른쪽“ wird zusammengeschrieben.
     sonder: [[/\{(?:be|ge)\} 쪽/g, ['오른쪽', '왼쪽']]],
   },
+  // {be}/{ge} steht in den Schablonen immer vor „करवट“ (weiblich).
+  hi: { richtung: ['दाईं ओर', 'बाईं ओर'], seite: ['दाईं', 'बाईं'] },
 };
 
 const PLATZ = /\{(b|g|be|ge)\}/;

@@ -8,6 +8,7 @@
 //   - Kurzes ohne Wörter (Steckertypen „G/D“) bleibt, wie es ist.
 // In der Zielschablone außerdem:
 //   {0*100}   Zahl vorher mal 100 (Chinesisch/Japanisch/Koreanisch zählen in 万/億: 71,6 Mio. = 7160万)
+//   {0*0.1}   ebenso für Hindi (करोड़ = 10 Mio.: 71,6 Mio. = 7.16 करोड़)
 //   [0:one=раз;few=раза;many=раз;other=раза]   Wort nach der Pluralregel der Sprache für Lücke 0
 // Lässt sich ein Teil nicht übersetzen, gilt die Schablone als nicht getroffen – der Text bleibt
 // dann ganz deutsch statt halb übersetzt.
@@ -57,7 +58,7 @@ function schreibeZahl(z: { wert: number; stellen: number }, code: string, mal = 
   });
 }
 
-const ZIEL = /\{(\d)(?:\*(\d+))?\}|\[(\d):([^\]]+)\]/g;
+const ZIEL = /\{(\d)(?:\*([\d.]+))?\}|\[(\d):([^\]]+)\]/g;
 
 const LISTENZEICHEN: Record<string, string> = { zh: '、', ja: '、', ar: '، ', fa: '، ' };
 const HAT_WORT = /[A-Za-zÄÖÜäöüß]{3,}/;

@@ -19,7 +19,8 @@ export type FlaggenId =
   | 'ro'
   | 'cn'
   | 'jp'
-  | 'kr';
+  | 'kr'
+  | 'in';
 
 export interface Sprache {
   /** BCP-47-Code, landet als lang-Attribut im Dokument. */
@@ -51,6 +52,7 @@ export const SPRACHEN: Sprache[] = [
   { code: 'zh', name: 'Chinesisch', eigen: '中文', richtung: 'ltr', flagge: 'cn' },
   { code: 'ja', name: 'Japanisch', eigen: '日本語', richtung: 'ltr', flagge: 'jp' },
   { code: 'ko', name: 'Koreanisch', eigen: '한국어', richtung: 'ltr', flagge: 'kr' },
+  { code: 'hi', name: 'Hindi', eigen: 'हिन्दी', richtung: 'ltr', flagge: 'in' },
 ];
 
 /**
@@ -71,7 +73,6 @@ export const DOLMETSCHER_SPRACHEN: Sprache[] = (
     { code: 'hu', name: 'Ungarisch', eigen: 'Magyar' },
     { code: 'cs', name: 'Tschechisch', eigen: 'Čeština' },
     { code: 'vi', name: 'Vietnamesisch', eigen: 'Tiếng Việt' },
-    { code: 'hi', name: 'Hindi', eigen: 'हिन्दी' },
     { code: 'sq', name: 'Albanisch', eigen: 'Shqip', eingeschraenkt: true },
     { code: 'ur', name: 'Urdu', eigen: 'اردو', richtung: 'rtl', eingeschraenkt: true },
     { code: 'ta', name: 'Tamil', eigen: 'தமிழ்', eingeschraenkt: true },

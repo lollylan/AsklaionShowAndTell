@@ -234,6 +234,9 @@ function schreibeLaender() {
   const laender = require(path.join(WURZEL, 'src/module/reiseimpfung/daten/laender.json')).laender;
   const iso = require('i18n-iso-countries');
   for (const code of sprachen()) {
+    // Hindi: Die Namen in i18n-iso-countries sind teils falsch (Französisch-Polynesien als Guayana);
+    // texte/hi/laender.json stammt aus Intl.DisplayNames und bleibt, wie es ist.
+    if (code === 'hi') continue;
     try {
       iso.registerLocale(require(`i18n-iso-countries/langs/${code}.json`));
     } catch {

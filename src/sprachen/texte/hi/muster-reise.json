@@ -1,0 +1,18 @@
+{
+ "{0} Milliarden": "{0*100} करोड़",
+ "{0} Millionen": "{0*0.1} करोड़",
+ "{0} km²": "{0} km²",
+ "etwa so groß wie {0}": "लगभग {0} जितना बड़ा",
+ "etwa {0}-mal so groß wie {1}": "{1} से लगभग {0} गुना बड़ा",
+ "{0} Amtssprachen, u. a. {1}": "{0} राजभाषाएँ, जिनमें {1} शामिल",
+ "Deutsche Stecker passen meist nicht (Steckdosen Typ {0}). Einen Reiseadapter mitnehmen.": "जर्मन प्लग अक्सर नहीं लगते (सॉकेट टाइप {0})। ट्रैवल एडॉप्टर साथ ले जाएँ।",
+ "Deutsche Stecker passen meist nicht. Einen Reiseadapter mitnehmen.": "जर्मनी के प्लग आमतौर पर नहीं लगते। ट्रैवल अडैप्टर साथ ले जाएँ।",
+ "Flagge von {0}": "{0} का झंडा",
+ "{0} – {1}": "{0} – {1}",
+ "Malariakarte {0}": "मलेरिया का नक्शा: {0}",
+ "Malaria-Verbreitungskarte {0}": "मलेरिया के फैलाव का नक्शा: {0}",
+ "Temperatur zwischen {0} und {1} Grad, am meisten Regen im {2}": "तापमान {0} से {1} डिग्री के बीच, सबसे ज़्यादा बारिश: {2}",
+ "siSwati": "siSwati",
+ "isiXhosa": "isiXhosa",
+ "isiZulu": "isiZulu"
+}

@@ -186,7 +186,7 @@
 /* ---------- Sprachraum: Bühne und Handzettel in der gewählten Sprache ---------- */
 
 /* Schriften je Schrift-System. Merriweather und Arial decken Latein und Kyrillisch ab;
-   für Arabisch, Persisch und Ostasiatisch nehmen wir die Windows-Systemschriften. */
+   für Arabisch, Persisch, Ostasiatisch und Hindi nehmen wir die Windows-Systemschriften. */
 [data-sprachraum]:lang(ar),
 [data-sprachraum]:lang(fa) {
   --schrift-titel: 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif;
@@ -208,13 +208,18 @@
   --schrift-text: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 }
 
+[data-sprachraum]:lang(hi) {
+  --schrift-titel: 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif;
+  --schrift-text: 'Nirmala UI', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif;
+}
+
 /* Die Schriftvariablen greifen nur, wo sie verwendet werden – Elemente mit eigener
    font-family erben sie so mit. */
-[data-sprachraum]:is(:lang(ar), :lang(fa), :lang(zh), :lang(ja), :lang(ko)) * {
+[data-sprachraum]:is(:lang(ar), :lang(fa), :lang(zh), :lang(ja), :lang(ko), :lang(hi)) * {
   font-family: var(--schrift-text);
 }
 
-[data-sprachraum]:is(:lang(ar), :lang(fa), :lang(zh), :lang(ja), :lang(ko))
+[data-sprachraum]:is(:lang(ar), :lang(fa), :lang(zh), :lang(ja), :lang(ko), :lang(hi))
   :is(h1, h2, h3, h4) {
   font-family: var(--schrift-titel);
 }
@@ -254,7 +259,7 @@
   transform: scaleX(-1);
 }
 
-/* CJK braucht etwas mehr Zeilenabstand und keinen engen Buchstabenabstand. */
-[data-sprachraum]:is(:lang(zh), :lang(ja), :lang(ko)) * {
+/* CJK und Devanagari vertragen keinen veränderten Buchstabenabstand. */
+[data-sprachraum]:is(:lang(zh), :lang(ja), :lang(ko), :lang(hi)) * {
   letter-spacing: 0;
 }
